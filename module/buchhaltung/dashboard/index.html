@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>x-media Buchhaltung</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243347; --line:#334155;
+    --txt:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8;
+    --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --violet:#a78bfa;
+    --music:#38bdf8; --event:#f59e0b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+       background:var(--bg);color:var(--txt);padding-bottom:40px}
+  a{color:var(--accent)}
+  header{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.95);
+         backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+         padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
+  .htop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{font-weight:700;font-size:17px;letter-spacing:.3px}
+  .brand small{color:var(--muted);font-weight:500}
+  .hbtn{background:var(--card2);border:1px solid var(--line);color:var(--txt);
+        border-radius:8px;padding:7px 11px;font-size:13px;cursor:pointer}
+  .hbtn:active{transform:scale(.96)}
+  .wrap{max-width:760px;margin:0 auto;padding:14px 12px}
+  /* KPIs */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+  .kpi b{display:block;font-size:19px}
+  .kpi span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .kpi.on{outline:2px solid var(--accent)}
+  /* tabs */
+  .tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tab{white-space:nowrap;background:var(--card);border:1px solid var(--line);color:var(--muted);
+       border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;font-weight:600}
+  .tab.on{background:var(--accent);color:#04283a;border-color:var(--accent)}
+  /* cards */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .crow{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .cleft{flex:1;min-width:0}
+  .who{font-weight:700;font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}
+  .betrag{font-weight:800;font-size:17px;white-space:nowrap;flex:0 0 auto}
+  .meta{color:var(--muted);font-size:12.5px;margin-top:3px}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+  .bdg{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--line)}
+  .bdg.music{color:var(--music);border-color:#0e5a7a;background:#0b2b3a}
+  .bdg.event{color:var(--event);border-color:#7a5410;background:#3a2c0b}
+  .bdg.faellig{color:var(--amber);border-color:#7a5410;background:#3a2c0b}
+  .notiz{font-size:12.5px;color:#cbd5e1;margin-top:8px;line-height:1.45;
+         max-height:0;overflow:hidden;transition:max-height .25s}
+  .notiz.open{max-height:600px}
+  .toglink{font-size:12px;color:var(--accent);cursor:pointer;margin-top:6px;display:inline-block}
+  .toglink-block{display:block;width:100%;text-align:left;background:none;border:none;color:var(--accent);
+                 font-size:12.5px;cursor:pointer;margin-top:10px;padding:6px 0}
+  .note{width:100%;min-height:58px;background:var(--card2);border:1px solid var(--line);color:var(--txt);
+        border-radius:8px;padding:9px;font-size:13px;margin-top:4px;font-family:inherit;resize:vertical}
+  .pdfbtn{width:100%;margin-top:10px;color:var(--accent);border-color:#0e5a7a}
+  .pdfbox{margin-top:8px}
+  .pdflink{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);padding:8px 0}
+  .pdfframe{width:100%;height:62vh;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:6px}
+  /* controls */
+  .ctrls{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:none}
+  .ctrls.open{display:block}
+  .ctrl-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:0 0 5px}
+  .seg{display:flex;gap:6px;margin-bottom:10px}
+  .seg button{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--muted);
+              border-radius:8px;padding:8px;font-size:13px;font-weight:600;cursor:pointer}
+  .seg button.on-music{background:#0b2b3a;color:var(--music);border-color:#0e5a7a}
+  .seg button.on-event{background:#3a2c0b;color:var(--event);border-color:#7a5410}
+  select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);
+         border-radius:8px;padding:10px;font-size:14px;margin-bottom:6px}
+  .hint{font-size:11.5px;color:var(--muted);margin-bottom:10px}
+  .actions{display:flex;gap:8px;margin-top:12px}
+  .act{flex:1;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;color:#fff}
+  .act:active{transform:scale(.97)}
+  .act.ok{background:var(--green)} .act.no{background:var(--red)}
+  /* Primärer Freigeben-Button — prominent */
+  .act.primary{display:block;width:100%;border:none;border-radius:12px;padding:15px;margin-top:14px;
+               font-size:16px;font-weight:800;color:#04220f;background:var(--green);cursor:pointer;
+               box-shadow:0 2px 12px rgba(34,197,94,.30)}
+  .act.primary:active{transform:scale(.98)}
+  /* Sekundäre, kleinere Aktionen */
+  .actions2{display:flex;gap:8px;margin-top:8px}
+  .act2{flex:1;border-radius:9px;padding:9px 8px;font-size:12.5px;font-weight:600;cursor:pointer;
+        background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+  .act2:active{transform:scale(.97)}
+  .act2.rej{color:#fca5a5;border-color:#7a1f1f}
+  .act2.done{color:#cbd5e1}
+  .empty{text-align:center;color:var(--muted);padding:50px 20px;font-size:14px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+         background:#0b3a1e;border:1px solid var(--green);color:#c6f6d5;
+         padding:11px 18px;border-radius:10px;font-size:13.5px;z-index:50;
+         opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+  .toast.err{background:#3a0b0b;border-color:var(--red);color:#fecaca}
+  .toast.show{opacity:1}
+  /* login */
+  #login{max-width:360px;margin:16vh auto 0;padding:26px 22px;background:var(--card);
+         border:1px solid var(--line);border-radius:16px}
+  #login h1{font-size:19px;margin:0 0 4px} #login p{color:var(--muted);font-size:13px;margin:0 0 18px}
+  #login input{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);
+               border-radius:9px;padding:12px;font-size:15px;margin-bottom:10px}
+  #login button{width:100%;background:var(--accent);color:#04283a;border:none;border-radius:9px;
+                padding:13px;font-size:15px;font-weight:700;cursor:pointer}
+  .lerr{color:var(--red);font-size:13px;margin-top:8px;min-height:18px}
+  .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);
+        border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .hidden{display:none!important}
+  /* SEPA – Zahlung vormerken */
+  .bdg.sepa{color:#86efac;border-color:#166534;background:#0b3a1e}
+  .act.primary.sepa{background:var(--event);color:#2a1a02;box-shadow:0 2px 12px rgba(245,158,11,.30)}
+  .sepaform{margin-top:12px;padding:12px;border:1px solid #7a5410;border-radius:12px;background:#221a0a}
+  .sepaform label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:9px 0 4px}
+  .sepaform input,.sepaform textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);
+        border-radius:8px;padding:9px;font-size:14px;font-family:inherit}
+  .sepaform .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .sepaform .g2{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+  .sepaform .fm{font-size:11.5px;margin-top:3px;color:var(--muted)}
+  .sepaform .fm.err{color:#fca5a5} .sepaform .fm.ok{color:#86efac}
+  .sepaform input.bad{border-color:var(--red)}
+  .sepaform input.pdf{border-color:#a78bfa;box-shadow:0 0 0 1px #a78bfa inset}
+  .spi{font-size:12px;line-height:1.45;border-radius:8px;padding:8px 10px;margin:8px 0 2px}
+  .spi.lauf{background:#0b2b3a;border:1px solid #0e5a7a;color:#bae6fd}
+  .spi.ok{background:#1f1a3a;border:1px solid #4c3a8a;color:#ddd6fe}
+  .spi.warn{background:#3a2c0b;border:1px solid #7a5410;color:#fde68a}
+  .spi.err{background:#3a0b0b;border:1px solid #7a1f1f;color:#fecaca;font-weight:600}
+  @media (max-width:480px){.sepaform .g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <h1>x-media Buchhaltung</h1>
+  <p>Bitte anmelden, um Belege freizugeben.</p>
+  <input id="email" type="email" placeholder="E-Mail" autocomplete="username" value="info@xmedia24.com">
+  <input id="pw" type="password" placeholder="Passwort" autocomplete="current-password">
+  <button id="loginBtn" onclick="doLogin()">Anmelden</button>
+  <div class="lerr" id="lerr"></div>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <div class="htop">
+      <div class="brand">x-media <small>Buchhaltung</small></div>
+      <div style="display:flex;gap:6px">
+        <a class="hbtn" href="https://pilot.xmedia24.com" style="text-decoration:none">← Aufgaben</a>
+        <a class="hbtn" href="sepa.html" style="text-decoration:none">💶 SEPA<span id="sepaN"></span></a>
+        <button class="hbtn" onclick="load()">↻</button>
+        <button class="hbtn" onclick="doLogout()">Abmelden</button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs" id="tabs"></div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="sepa-kern.js?v=20261004a"></script>
+<script src="sepa-pdf.js?v=20261004a"></script>
+<script>
+const SUPA_URL = "https://hsvpjtpzsnfdpibdkxut.supabase.co";
+const SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzdnBqdHB6c25mZHBpYmRreHV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0NDUzMjIsImV4cCI6MjA5MDAyMTMyMn0.dcxdX7TDrr2X1Atk_Oaw7V-D6d4GD2auRKZx0TL4xOk";
+const sb = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+
+const BOXES = [
+  ["rechnungseingang","Rechnungseingang (offen, zu zahlen)"],
+  ["bank","Bank (Lastschrift / EC-Karte)"],
+  ["kreditkarte_master","Kreditkarte Master"],
+  ["kasse","Kasse (nur Barzahlung)"],
+  ["rechnungsausgang","Rechnungsausgang (eigene Rg)"],
+];
+const EVENT_FOLDER = {
+  rechnungseingang:"Dropbox → XE offene Eingangsrechnungen",
+  bank:"Dropbox → XE Master",
+  kreditkarte_master:"Dropbox → XE Master",
+  kasse:"Dropbox → XE Kassenbelege",
+  rechnungsausgang:"Dropbox → XE offene Ausgangsrechnungen",
+};
+
+let VIEW = "offen";
+let ROWS = [];
+const draft = {}; // id -> {firma, box}
+
+const VIEWS = {
+  offen:        {label:"Offen", statuses:["warte_bestaetigung","klassifiziert","eingegangen"]},
+  zurueck:      {label:"Zurückgestellt", statuses:["zurueckgestellt"]},
+  geroutet:     {label:"Geroutet", statuses:["verarbeitet"]},
+  archiv:       {label:"Archiv", statuses:["archiviert","zurueckgewiesen"]},
+  fehler:       {label:"Fehler", statuses:["fehler"]},
+};
+
+function toast(msg,isErr){const t=document.getElementById('toast');t.textContent=msg;
+  t.className='toast show'+(isErr?' err':'');setTimeout(()=>t.className='toast',2600);}
+function euro(v){return v==null?'–':Number(v).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';}
+function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function faelligOf(notizen){const m=(notizen||'').match(/F(?:ä|ae)llig:\s*([^|]+)/i);return m?m[1].trim():'';}
+
+async function doLogin(){
+  const btn=document.getElementById('loginBtn');const err=document.getElementById('lerr');
+  err.textContent='';btn.innerHTML='<span class="spin"></span>';
+  const {error}=await sb.auth.signInWithPassword({
+    email:document.getElementById('email').value.trim(),
+    password:document.getElementById('pw').value});
+  btn.textContent='Anmelden';
+  if(error){err.textContent='Anmeldung fehlgeschlagen: '+error.message;return;}
+  showApp();
+}
+async function doLogout(){await sb.auth.signOut();location.reload();}
+
+function showApp(){
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  load();
+}
+
+async function load(){
+  const {data,error}=await sb.from('bh_belege')
+    .select('id,firma,absender_name,rechnungsnummer,betrag_brutto,rechnungsdatum,datev_kategorie,status,notizen,typ,pdf_storage_path,dirk_entscheidung')
+    .order('rechnungsdatum',{ascending:false,nullsFirst:false})
+    .order('created_at',{ascending:false});
+  if(error){toast('Ladefehler: '+error.message,true);return;}
+  ROWS=data||[];
+  renderKpis();renderTabs();renderList();
+  sepaZaehler();
+}
+async function sepaZaehler(){
+  const el=document.getElementById('sepaN');
+  try{const {count,error}=await sb.from('bh_zahlungen').select('id',{count:'exact',head:true}).eq('status','vorgemerkt');
+      el.textContent=(!error&&count)?' ('+count+')':'';}catch(e){el.textContent='';}
+}
+
+function countFor(v){return ROWS.filter(r=>VIEWS[v].statuses.includes(r.status)).length;}
+function sumFor(v){return ROWS.filter(r=>VIEWS[v].statuses.includes(r.status))
+  .reduce((a,r)=>a+(Number(r.betrag_brutto)||0),0);}
+
+function renderKpis(){
+  const k=document.getElementById('kpis');
+  const cfg=[["offen","Offen"],["zurueck","Zurück"],["geroutet","Geroutet"],["archiv","Archiv"]];
+  k.innerHTML=cfg.map(([v,lbl])=>`<div class="kpi ${VIEW===v?'on':''}" onclick="setView('${v}')">
+    <b>${countFor(v)}</b><span>${lbl}</span></div>`).join('');
+}
+function renderTabs(){
+  const t=document.getElementById('tabs');
+  t.innerHTML=Object.keys(VIEWS).map(v=>{
+    const n=countFor(v);
+    return `<button class="tab ${VIEW===v?'on':''}" onclick="setView('${v}')">${VIEWS[v].label} (${n})</button>`;
+  }).join('');
+}
+function setView(v){VIEW=v;renderKpis();renderTabs();renderList();window.scrollTo(0,0);}
+
+function renderList(){
+  const el=document.getElementById('list');
+  const rows=ROWS.filter(r=>VIEWS[VIEW].statuses.includes(r.status));
+  const editable = (VIEW==='offen'||VIEW==='zurueck');
+  if(VIEW==='offen'){
+    const s=sumFor('offen');
+    el.innerHTML=`<div class="meta" style="margin:-4px 0 10px">${rows.length} Belege · Summe ${euro(s)}</div>`
+      + (rows.length>1?`<button class="act2 done" style="width:100%;margin-bottom:14px;padding:11px" onclick="erledigtAlle()">Alle ${rows.length} als erledigt markieren</button>`:'');
+  } else el.innerHTML='';
+  if(!rows.length){el.innerHTML+=`<div class="empty">Keine Belege in dieser Ansicht 🎉</div>`;return;}
+  el.innerHTML+=rows.map(r=>card(r,editable)).join('');
+}
+
+function card(r,editable){
+  const f=draft[r.id]?.firma||r.firma;
+  const box=draft[r.id]?.box||r.datev_kategorie||'rechnungseingang';
+  const fael=faelligOf(r.notizen);
+  const boxLabel = f==='event' ? (EVENT_FOLDER[box]||box) : (BOXES.find(b=>b[0]===box)?.[1]||box);
+  return `<div class="card">
+    <div class="crow">
+      <div class="cleft">
+        <div class="who">${esc(r.absender_name)||'—'}</div>
+        <div class="meta">${esc(r.rechnungsnummer)||'ohne Nr.'} ${r.rechnungsdatum?'· Rg '+r.rechnungsdatum:''}</div>
+      </div>
+      <div class="betrag">${euro(r.betrag_brutto)}</div>
+    </div>
+    <div class="badges">
+      <span class="bdg ${f}">${f==='event'?'x-media event':'x-media music'}</span>
+      <span class="bdg">${esc(boxLabel)}</span>
+      ${fael?`<span class="bdg faellig">Fällig: ${esc(fael)}</span>`:''}
+      ${r.dirk_entscheidung==='sepa_vorgemerkt'?'<span class="bdg sepa">💶 SEPA vorgemerkt</span>':''}
+      ${r.dirk_entscheidung==='sepa_exportiert'?'<span class="bdg sepa">💶 per SEPA beauftragt</span>':''}
+      ${r.dirk_entscheidung==='sepa_abgelegt'?'<span class="bdg sepa">💶 per SEPA bezahlt · in Dropbox abgelegt</span>':''}
+    </div>
+    <span class="toglink" onclick="toggleNotiz('${r.id}')">Details ▾</span>
+    <div class="notiz" id="n_${r.id}">${esc(r.notizen)}</div>
+    ${r.pdf_storage_path?`<button class="act2 pdfbtn" onclick="pdfPreview('${r.id}','${(r.pdf_storage_path||'').replace(/'/g,"\\\\'")}')">📄 Rechnung ansehen</button><div class="pdfbox" id="pdf_${r.id}" data-open="0"></div>`:''}
+    ${editable?`
+    <button class="toglink-block" onclick="toggleCtrl('${r.id}')">✎ Firma / Box ändern · Notiz für Claude ▾</button>
+    <div class="ctrls" id="c_${r.id}">
+      <div class="ctrl-label">Firma (Empfänger)</div>
+      <div class="seg">
+        <button id="fm_${r.id}" class="${f==='music'?'on-music':''}" onclick="setFirma('${r.id}','music')">x-media music</button>
+        <button id="fe_${r.id}" class="${f==='event'?'on-event':''}" onclick="setFirma('${r.id}','event')">x-media event</button>
+      </div>
+      <div class="ctrl-label">Box / Ziel</div>
+      <select id="bx_${r.id}" onchange="setBox('${r.id}',this.value)">
+        ${BOXES.map(b=>`<option value="${b[0]}" ${b[0]===box?'selected':''}>${b[1]}</option>`).join('')}
+      </select>
+      <div class="hint" id="hint_${r.id}">${f==='event'?'Event → '+(EVENT_FOLDER[box]||box):'music → DATEV-Uploadmail'}</div>
+      <div class="ctrl-label" style="margin-top:12px">Notiz / Grund (optional — sieht Claude &amp; lernt daraus)</div>
+      <textarea class="note" id="note_${r.id}" placeholder="z. B. an music adressiert, aber von event bezahlt – interne Gegenrechnung folgt"></textarea>
+    </div>
+    <div id="act_${r.id}">${actionsHtml(r,f,box)}</div>`:''}
+  </div>`;
+}
+
+function istSepaFall(f,box){return f==='event'&&box==='rechnungseingang'&&!!window.SEPA;}
+function actionsHtml(r,f,box){
+  const std=`
+    <div class="actions2">
+      <button class="act2 done" onclick="erledigt('${r.id}')">Erledigt · schon verbucht</button>
+      <button class="act2 rej" onclick="ablehnen('${r.id}')">Ablehnen</button>
+    </div>`;
+  if(istSepaFall(f,box)) return `
+    <button class="act primary sepa" onclick="sepaFormAuf('${r.id}')">💶 Zahlung vormerken (SEPA)</button>
+    <div id="sf_${r.id}"></div>
+    <div class="actions2">
+      <button class="act2" onclick="freigeben('${r.id}')">Stattdessen an Dropbox</button>
+    </div>`+std;
+  return `
+    <button class="act primary" onclick="freigeben('${r.id}')">✓ Freigeben &amp; an ${f==='event'?'Dropbox':'DATEV'} senden</button>`+std;
+}
+function aktRefresh(id){
+  const r=ROWS.find(x=>x.id===id);const d=draft[id]||{};
+  const f=d.firma||r.firma;const box=d.box||r.datev_kategorie||'rechnungseingang';
+  const el=document.getElementById('act_'+id);if(el)el.innerHTML=actionsHtml(r,f,box);
+}
+
+/* ---------- SEPA: Zahlung vormerken (statt Dropbox) ----------
+   Beim Öffnen wird die angehängte Rechnung automatisch gelesen (sepa-pdf.js, nur im Browser).
+   Reihenfolge: Rechnung > Beleg-Daten > Notiz. Felder, die du schon angefasst hast, bleiben. */
+const SP_STOPP={};      // id -> rote Warnungen aus der Rechnung (Lastschrift, schon bezahlt …)
+let EIGENE_IBANS=null;  // eigene Konten aus früheren Läufen – nie als Empfänger übernehmen
+async function eigeneIbans(){
+  if(EIGENE_IBANS)return EIGENE_IBANS;
+  try{const {data}=await sb.from('bh_sepa_laeufe').select('auftraggeber_iban').limit(50);
+      EIGENE_IBANS=[...new Set((data||[]).map(x=>x.auftraggeber_iban).filter(Boolean))];}
+  catch(e){EIGENE_IBANS=[];}
+  return EIGENE_IBANS;
+}
+// „Marc Lamerz <info@…>“ → „Marc Lamerz“; reine Mailadresse → leer (dann zählt nur die Rechnung)
+function nameAusAbsender(a){
+  let t=String(a||'').replace(/<[^>]*>/g,'').replace(/["“”]/g,'').trim();
+  return /@/.test(t)?'':t;
+}
+function sepaFormAuf(id){
+  const box=document.getElementById('sf_'+id);
+  if(box.innerHTML){box.innerHTML='';return;}
+  const S=window.SEPA;const r=ROWS.find(x=>x.id===id);
+  const n=S.ausNotizLesen(r.notizen);
+  const betrag=r.betrag_brutto!=null?Number(r.betrag_brutto).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}):'';
+  const v=(s)=>String(s||'').replace(/"/g,'&quot;');
+  const mitPdf=!!(r.pdf_storage_path&&window.SEPA_PDF);
+  delete SP_STOPP[id];
+  box.innerHTML=`<div class="sepaform" data-lauf="${Date.now()}">
+    <div class="meta" style="margin:0 0 4px">Wird für den nächsten Wochenlauf vorgemerkt. Es geht <b>kein</b> Geld raus und nichts nach Dropbox.</div>
+    <div id="sp_info_${id}">${mitPdf?'<div class="spi lauf">⏳ Lese die Rechnung … Name, IBAN und BIC werden gleich eingetragen.</div>':'<div class="spi warn">Kein Rechnungs-PDF am Beleg – bitte Name und IBAN aus der Rechnung eintragen.</div>'}</div>
+    <label>Empfänger (Kontoinhaber)</label><input id="sp_name_${id}" value="${v(nameAusAbsender(r.absender_name))}" oninput="this.dataset.hand=1;sepaCheck('${id}')">
+    <div class="g2">
+      <div><label>IBAN</label><input id="sp_iban_${id}" class="mono" value="${v(n.iban?S.ibanFormat(n.iban):'')}" oninput="this.dataset.hand=1;sepaCheck('${id}')" autocomplete="off"></div>
+      <div><label>BIC (optional)</label><input id="sp_bic_${id}" class="mono" value="${v(n.bic)}" oninput="this.dataset.hand=1;sepaCheck('${id}')" autocomplete="off"></div>
+    </div>
+    <div class="fm" id="sp_ibanmsg_${id}">${n.iban?'IBAN aus der Notiz gelesen':''}</div>
+    <div class="g2">
+      <div><label>Betrag EUR</label><input id="sp_betrag_${id}" inputmode="decimal" value="${v(betrag)}" oninput="this.dataset.hand=1;sepaCheck('${id}')"></div>
+      <div><label>Fällig</label><input id="sp_faellig_${id}" type="date" value="${v(n.faellig)}" oninput="this.dataset.hand=1"></div>
+    </div>
+    <label>Rechnungsnummer</label><input id="sp_rg_${id}" value="${v(r.rechnungsnummer)}" oninput="this.dataset.hand=1;sepaCheck('${id}')">
+    <label>Verwendungszweck</label><input id="sp_zweck_${id}" placeholder="optional – Rechnungsnummer wird automatisch vorangestellt" oninput="sepaCheck('${id}')">
+    <div class="fm" id="sp_msg_${id}"></div>
+    <button class="act primary sepa" style="margin-top:10px" onclick="sepaVormerken('${id}')">✓ Vormerken</button>
+  </div>`;
+  sepaCheck(id);
+  if(mitPdf) sepaAusRechnung(id,r,n,box.firstElementChild.dataset.lauf);
+}
+async function sepaAusRechnung(id,r,notiz,lauf){
+  const S=window.SEPA;const info=document.getElementById('sp_info_'+id);
+  const nochOffen=()=>{const f=document.querySelector('#sf_'+id+' .sepaform');return f&&f.dataset.lauf===lauf;};
+  let res;
+  try{
+    const {data:blob,error}=await sb.storage.from('belege').download(r.pdf_storage_path);
+    if(error||!blob)throw new Error('PDF nicht gefunden');
+    const buf=await blob.arrayBuffer();
+    res=await window.SEPA_PDF.rechnungAuslesen(buf,await eigeneIbans(),(p,n)=>{
+      if(nochOffen())info.innerHTML=`<div class="spi lauf">🔎 Name/IBAN stehen nur als Bild in der Rechnung – lese das Bild${n>1?` (Seite ${p}/${n})`:''} … dauert ein paar Sekunden.</div>`;});
+  }catch(e){
+    if(nochOffen())info.innerHTML=`<div class="spi warn">Rechnung konnte nicht gelesen werden (${String(e.message||e).replace(/</g,'&lt;')}). Bitte „📄 Rechnung ansehen“ und Name/IBAN abtippen.</div>`;
+    return;
+  }
+  if(!nochOffen())return;
+  const el=k=>document.getElementById('sp_'+k+'_'+id);
+  const gesetzt=[];
+  const setz=(k,wert,label)=>{const e=el(k);if(!wert||e.dataset.hand)return;e.value=wert;e.classList.add('pdf');gesetzt.push(label+(res.ocrFelder.includes(k==='rg'?'rechnungsnr':k)?' (aus Bild)':''));};
+  const hinweise=[];
+  if(res.textLeer&&!res.ocrFelder.length){
+    info.innerHTML='<div class="spi warn">Die Rechnung enthält keinen lesbaren Text – bitte Name und IBAN von Hand eintragen.</div>';return;
+  }
+  setz('name',res.name,'Name');
+  if(res.iban){
+    if(notiz.iban&&notiz.iban!==res.iban&&!el('iban').dataset.hand)
+      hinweise.push(['warn',`In der Notiz stand eine andere IBAN (${S.ibanFormat(notiz.iban)}). Eingetragen ist die aus der Rechnung.`]);
+    setz('iban',S.ibanFormat(res.iban),'IBAN');
+    if(!el('bic').dataset.hand){el('bic').value='';el('bic').classList.remove('pdf');}
+    setz('bic',res.bic,'BIC');
+  }
+  // Betrag: der Beleg-Betrag bleibt, die Rechnung dient zur Kontrolle
+  const cDb=S.betragInCent(el('betrag').value),cPdf=S.betragInCent(res.betrag);
+  if(!(cDb>0))setz('betrag',res.betrag,'Betrag');
+  else if(cPdf>0&&cPdf!==cDb)hinweise.push(['warn',`Auf der Rechnung steht als Betrag ${S.centAlsEuro(cPdf)}, im Beleg ${S.centAlsEuro(cDb)}. Bitte prüfen, welcher stimmt.`]);
+  if(!el('rg').value.trim())setz('rg',res.rechnungsnr,'Rg-Nr.');
+  setz('faellig',res.faellig,'Fällig');
+  const stopp=res.warnungen.filter(w=>/LASTSCHRIFT|schon bezahlt|eigene IBAN/.test(w));
+  if(stopp.length)SP_STOPP[id]=stopp;
+  res.warnungen.forEach(w=>hinweise.push([stopp.includes(w)?'err':'warn','⚠ '+w]));
+  const fehlt=[];if(!el('name').value.trim())fehlt.push('Name');if(!el('iban').value.trim())fehlt.push('IBAN');
+  info.innerHTML=
+    (gesetzt.length?`<div class="spi ok">📄 Aus der Rechnung eingetragen: <b>${gesetzt.join(', ')}</b> (violett umrandet). Kurz mit der Rechnung vergleichen – vor allem Name und IBAN, die Bank gleicht beides ab.</div>`
+                   :'<div class="spi warn">In der Rechnung nichts Verwertbares gefunden.</div>')+
+    (res.ocrFelder.length?'<div class="spi warn">🔎 Teile wurden per Texterkennung aus dem <b>Bild</b> gelesen – bitte Zeichen für Zeichen vergleichen.</div>':'')+
+    hinweise.map(([k,t])=>`<div class="spi ${k}">${t.replace(/</g,'&lt;')}</div>`).join('')+
+    (fehlt.length?`<div class="spi warn">Nicht gefunden: <b>${fehlt.join(', ')}</b> – bitte über „📄 Rechnung ansehen“ nachtragen.</div>`:'');
+  sepaCheck(id);
+}
+function sepaWerte(id){
+  const g=k=>(document.getElementById('sp_'+k+'_'+id)||{}).value||'';
+  return {name:g('name').trim(),iban:g('iban'),bic:g('bic'),betrag:g('betrag'),
+          rechnungsnr:g('rg').trim(),zweck:g('zweck').trim(),faellig:g('faellig')};
+}
+function sepaCheck(id){
+  const S=window.SEPA;const z=sepaWerte(id);const p=S.zahlungPruefen(z);
+  const ib=S.ibanPruefen(z.iban);const im=document.getElementById('sp_ibanmsg_'+id);
+  document.getElementById('sp_iban_'+id).classList.toggle('bad',!!(z.iban&&ib));
+  if(z.iban){im.className='fm '+(ib?'err':'ok');im.textContent=ib||'✓ IBAN gültig – bitte trotzdem mit der Rechnung vergleichen';}
+  const m=document.getElementById('sp_msg_'+id);const vz=S.verwendungszweck(z);
+  if(p.fehler.length){m.className='fm err';m.textContent=p.fehler.join(' · ');}
+  else{m.className='fm ok';m.textContent='Bank sieht: „'+vz+'" · '+S.centAlsEuro(S.betragInCent(z.betrag));}
+  return p;
+}
+async function sepaVormerken(id){
+  const S=window.SEPA;const p=sepaCheck(id);
+  if(p.fehler.length){toast(p.fehler[0],true);return;}
+  if(SP_STOPP[id]&&!confirm('Achtung – laut Rechnung:\n\n'+SP_STOPP[id].join('\n')+'\n\nTrotzdem zur Überweisung vormerken?'))return;
+  const z=sepaWerte(id);const r=ROWS.find(x=>x.id===id);
+  const {data:ins,error:e1}=await sb.from('bh_zahlungen').insert({
+    beleg_id:id,firma:'event',empfaenger:S.sepaText(z.name),iban:S.ibanNorm(z.iban),bic:S.bicNorm(z.bic)||null,
+    betrag:S.betragInCent(z.betrag)/100,verwendungszweck:S.verwendungszweck(z),
+    rechnungsnummer:z.rechnungsnr||null,faellig:z.faellig||null}).select('id').single();
+  if(e1){toast(/bh_zahlungen_ein_aktiver/.test(e1.message)?'Für diesen Beleg ist schon eine Zahlung vorgemerkt':'Fehler: '+e1.message,true);return;}
+  const d=draft[id]||{};
+  const {error:e2}=await sb.from('bh_belege').update({status:'archiviert',firma:'event',
+    datev_kategorie:d.box||r.datev_kategorie||'rechnungseingang',
+    dirk_entscheidung:'sepa_vorgemerkt',dirk_kommentar:getNote(id),dirk_entschieden_am:new Date().toISOString()}).eq('id',id);
+  if(e2){await sb.from('bh_zahlungen').update({status:'storniert',notiz:'Beleg-Update fehlgeschlagen'}).eq('id',ins.id);
+    toast('Fehler: '+e2.message,true);return;}
+  delete draft[id];
+  toast('💶 Vorgemerkt für den Wochenlauf');
+  await load();
+}
+
+function toggleNotiz(id){document.getElementById('n_'+id).classList.toggle('open');}
+function toggleCtrl(id){document.getElementById('c_'+id).classList.toggle('open');}
+function setFirma(id,f){draft[id]={...(draft[id]||{}),firma:f,box:draft[id]?.box};
+  const r=ROWS.find(x=>x.id===id);if(!draft[id].box)draft[id].box=r.datev_kategorie||'rechnungseingang';
+  document.getElementById('fm_'+id).className=f==='music'?'on-music':'';
+  document.getElementById('fe_'+id).className=f==='event'?'on-event':'';
+  updateHint(id);aktRefresh(id);}
+function setBox(id,v){draft[id]={...(draft[id]||{}),box:v};updateHint(id);aktRefresh(id);}
+function updateHint(id){const d=draft[id]||{};const r=ROWS.find(x=>x.id===id);
+  const f=d.firma||r.firma;const box=d.box||r.datev_kategorie||'rechnungseingang';
+  document.getElementById('hint_'+id).textContent=f==='event'?('Event → '+(EVENT_FOLDER[box]||box)):'music → DATEV-Uploadmail';}
+
+function getNote(id){const el=document.getElementById('note_'+id);return el&&el.value.trim()?el.value.trim():null;}
+async function freigeben(id){
+  const r=ROWS.find(x=>x.id===id);const d=draft[id]||{};
+  const firma=d.firma||r.firma;const box=d.box||r.datev_kategorie||'rechnungseingang';
+  let ent='freigegeben';
+  if(firma!==r.firma) ent='firma_geaendert';
+  else if(box!==(r.datev_kategorie||'rechnungseingang')) ent='box_geaendert';
+  await save(id,{status:'verarbeitet',firma,datev_kategorie:box,dirk_kommentar:getNote(id),
+    dirk_entscheidung:ent,dirk_entschieden_am:new Date().toISOString()},
+    firma==='event'?'Freigegeben → Dropbox (nächster Lauf)':'Freigegeben → DATEV (nächster Lauf)');
+}
+async function erledigt(id){
+  await save(id,{status:'archiviert',dirk_entscheidung:'schon_erledigt',
+    dirk_kommentar:getNote(id),dirk_entschieden_am:new Date().toISOString()},'Als erledigt archiviert');
+}
+async function ablehnen(id){
+  let grund=getNote(id);
+  if(!grund){grund=prompt('Grund der Ablehnung (kurz — sieht Claude):');if(grund===null)return;}
+  await save(id,{status:'zurueckgewiesen',dirk_entscheidung:'abgelehnt',
+    dirk_kommentar:grund,dirk_entschieden_am:new Date().toISOString()},'Abgelehnt – Grund gespeichert');
+}
+async function erledigtAlle(){
+  const rows=ROWS.filter(r=>VIEWS['offen'].statuses.includes(r.status));
+  if(!rows.length)return;
+  if(!confirm(rows.length+' Belege als ERLEDIGT archivieren?\n\nNur bestätigen, wenn wirklich alle in dieser Liste schon verbucht sind. Belege, die ich noch senden soll, vorher einzeln mit „Noch offen: senden" behandeln.'))return;
+  const ids=rows.map(r=>r.id);
+  const {error}=await sb.from('bh_belege').update({status:'archiviert',dirk_entscheidung:'schon_erledigt',
+    dirk_entschieden_am:new Date().toISOString()}).in('id',ids);
+  if(error){toast('Fehler: '+error.message,true);return;}
+  toast(rows.length+' als erledigt archiviert');
+  await load();
+}
+const signedCache={};
+async function pdfPreview(id,path){
+  const box=document.getElementById('pdf_'+id);
+  if(box.dataset.open==='1'){box.innerHTML='';box.dataset.open='0';return;}
+  box.innerHTML='<div class="meta" style="padding:8px 0">Lade Vorschau…</div>';
+  let url=signedCache[path];
+  if(!url){
+    const {data,error}=await sb.storage.from('belege').createSignedUrl(path,600);
+    if(error||!data){box.innerHTML='<div class="meta" style="color:var(--red);padding:8px 0">PDF nicht gefunden.</div>';return;}
+    url=data.signedUrl;signedCache[path]=url;
+  }
+  box.innerHTML='<a class="pdflink" href="'+url+'" target="_blank" rel="noopener">↗ In neuem Tab öffnen (empfohlen am iPhone)</a>'
+    +'<iframe class="pdfframe" src="'+url+'"></iframe>';
+  box.dataset.open='1';
+}
+async function save(id,patch,okMsg){
+  const {error}=await sb.from('bh_belege').update(patch).eq('id',id);
+  if(error){toast('Fehler: '+error.message,true);return;}
+  delete draft[id];
+  toast(okMsg);
+  await load();
+}
+
+// session bootstrap
+sb.auth.getSession().then(({data})=>{ if(data.session) showApp(); });
+</script>
+</body>
+</html>

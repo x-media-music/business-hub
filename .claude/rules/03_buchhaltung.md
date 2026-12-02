@@ -190,16 +190,80 @@ Teilnehmer: <Name (Firma); Name (Firma)>
 Anlass: <konkreter Anlass>
 ```
 
-**Ablauf im Hub:**
-1. Mail mit Betreff `BEWIRTUNG …` erkennen (in rechnung@ / info@).
-2. Angaben aus dem Body + den Scan (PDF/Bild-Anhang) ziehen.
-3. `python3 scripts/bewirtung.py --scan <datei> --datum … --ort … --betrag … --zahlweg <bar|ec> --firma <music|event> --teilnehmer … --anlass …`
-   → erzeugt **Zusatzblatt + Scan als EIN PDF** in `module/buchhaltung/bewirtung/`.
-4. Routing:
-   - **music, bar → Kasse** `868708a5-cb99-4ab3-ae70-0c71199e0f8a@uploadmail.datev.de`
-   - **music, EC → Bank** `06aa928a-7817-4bcf-a4ef-c2185efe6c35@uploadmail.datev.de`
-   - **event → Dropbox** (Zielordner noch zu hinterlegen — bis dahin lokal in `module/buchhaltung/bewirtung/` ablegen und Dirk informieren)
-5. Weiterleitung/Ablage **nur nach OWNER-GATE**. Fehlt eine Pflichtangabe (Teilnehmer/Anlass) → bei Dirk nachfragen, nicht raten.
+### Ablauf im Hub — über die Buchhaltungs-App (seit 11.09.2026)
+
+**Bewirtungsbelege laufen wie jeder andere Beleg durch die App, nicht per Direktversand
+an DATEV.** Dirks Anweisung vom 11.09.2026: *„Bitte Bewirtungsbelege in Zukunft über die
+Buchhaltung App ziehen — dann kann ich da noch Veränderungen vornehmen und du brauchst
+nicht zu viel zurückfragen."*
+
+1. `bh_ingest.py` erkennt die Mail am Betreff (`bewirtung`) in rechnung@ / info@.
+2. Der Hub zieht die Angaben aus dem **Mailtext** (führend) und dem Beleg-PDF (Rückfall für
+   Datum, Betrag, Rechnungsnummer), baut das **Zusatzblatt** (§ 4 Abs. 5 EStG) und merged
+   es mit dem Scan zu **einem PDF**.
+3. Der Beleg landet in `bh_belege` mit `typ='bewirtung'`, `status='warte_bestaetigung'`
+   → in der App unter **„Wartend"**. Die Zielbox ist aus dem Zahlweg vorbelegt:
+   **bar → Kasse**, **EC → Bank** (music) bzw. die entsprechenden Dropbox-Ordner (event).
+4. **Dirk korrigiert in der App** (Firma, Box, Betrag) und gibt frei oder lehnt ab.
+5. `bh_send.py` liefert nach der Freigabe aus — music an die Uploadmail, event nach Dropbox.
+   Die App-Freigabe **ist** das OWNER-GATE, kein zusätzliches Chat-Gate.
+
+**Nicht mehr nachfragen, sondern anlegen und warnen.** Unsichere oder fehlende Angaben
+schreibt der Hub als `⚠️`-Hinweis in die `notizen` des Belegs (in der App sichtbar) und in
+den Report — Dirk entscheidet dort. Konkret:
+
+| Fall | Verhalten |
+|---|---|
+| Zahlweg fehlt in Betreff **und** Mailtext | aus dem Beleg geraten, Warnung „Box bitte prüfen" |
+| **Ort** fehlt im Mailtext | **nicht** per OCR raten — Zusatzblatt sagt „laut beigefügtem Beleg". Handy-Scans lesen falsch (11.09.2026: „Buschpilot" wurde als „Athoht,Magesko" gelesen) |
+| Datum fehlt | aus dem Beleg, sonst Maildatum. **Der Beleg-Parser erkennt seit 21.09.2026 auch ausgeschriebene Monate** (`21 September 2026`, `21. Sept. 2026`, `September 21, 2026`) sowie ISO (`2026-09-21`) — vorher nur `TT.MM.JJJJ`, deshalb kam beim Gottlieb-Bon vom 21.09.2026 die falsche Warnung „Datum weder im Mailtext noch im Beleg". Helfer: `datum_aus_text()` in `bh_ingest.py`; Zukunftsdaten und Zahlenketten wie Telefon-/Steuernummern werden verworfen. |
+| **Teilnehmer oder Anlass fehlt** | Pflichtangabe nach § 4 Abs. 5 EStG — Beleg wird angelegt, Warnung sagt „in der App ablehnen und nachreichen" |
+| kein Scan im Anhang | nicht verarbeitbar, nur im Report melden |
+
+Empfehlung an Dirk für sauberere Zusatzblätter: im iPhone-Kurzbefehl eine Zeile
+`Ort: <Gaststätte, Stadt>` mitdiktieren — dann steht der Ort korrekt auf dem Zusatzblatt.
+
+### ✍️ PFLICHT: Unterschrift **und** Firmenstempel auf jedem Bewirtungsbeleg (seit 21.09.2026)
+
+**Kein Bewirtungsbeleg verlässt den Hub ohne Unterschriftsbild und den zur Firma passenden
+Firmenstempel.** Beides ist verpflichtend — nicht „wenn die Datei zufällig da ist".
+
+Anlass: Dirk am 21.09.2026 — *„Du hast den Bewirtungsbeleg nicht unterschrieben. […] Bitte
+füge die Regel ein, dass bei einem Bewirtungsbeleg immer die Unterschrift und der passende
+Stempel dazugehört."* Bis dahin setzte `bh_signatur.py` nur die Unterschrift — und die war
+zusätzlich als optional dokumentiert.
+
+| Firma | Unterschrift | Firmenstempel |
+|---|---|---|
+| **music** | `module/signaturen/unterschrift_dirk.png` | `module/signaturen/stempel_music.png` |
+| **event** | `module/signaturen/unterschrift_dirk.png` | `module/signaturen/stempel_event.png` |
+
+**Wann gestempelt wird:** erst **nach** Dirks Freigabe in der App, durch `bh_send.py`
+(ruft `bh_signatur.stempeln()` auf). Das ist kein Versäumnis, sondern der rechtliche Kern:
+die App-Freigabe **ist** der Genehmigungsakt (BMF-Schreiben 30.06.2021), Unterschrift und
+Stempel dokumentieren ihn. Ein Beleg im Status „Wartend" ist deshalb korrekterweise noch blank.
+
+**Harte Regeln:**
+
+- Fehlt Unterschrift **oder** Stempel → `StempelFehler`; `bh_send.py` liefert **nicht** aus
+  und meldet es im Report. Lieber gar nichts an DATEV als ein Beleg ohne Unterschrift.
+- Das PDF im Supabase-Storage bleibt **unangetastet** — gestempelt wird nur die ausgehende
+  Kopie, damit der Hash weiter auf den freigegebenen Stand zeigt.
+- Neben Unterschrift und Stempel steht der **Genehmigungsvermerk** (Name · Freigabezeitpunkt ·
+  Beleg-ID · SHA256-Kurzhash · Rechtsgrundlage) sowie maschinell „Stuttgart, <Freigabedatum>".
+- Muster ansehen: `python3 scripts/bh_signatur.py <beleg.pdf> <out.pdf> music|event`
+
+Geometrie und Hintergrund: `module/buchhaltung/BEWIRTUNG_SIGNATUR.md`.
+⚠️ Wer die Positionen in `bewirtung.py` verschiebt, muss `bh_signatur.py` mitziehen.
+
+Routing-Referenz (setzt `bh_ingest.py` selbst, hier nur zum Nachlesen):
+**music bar → Kasse** `868708a5-cb99-4ab3-ae70-0c71199e0f8a@uploadmail.datev.de` ·
+**music EC → Bank** `06aa928a-7817-4bcf-a4ef-c2185efe6c35@uploadmail.datev.de` ·
+**event** → Dropbox `XE Kassenbelege` (bar) bzw. `XE bezahlte Eingangsrechnungen` (EC).
+
+`scripts/bewirtung.py` bleibt für **Einzelfälle von Hand** (Papierbeleg ohne Mail,
+Nachträge). Es erzeugt nur das PDF in `module/buchhaltung/bewirtung/` — ein Versand daraus
+bleibt OWNER-GATE-pflichtig.
 
 ---
 

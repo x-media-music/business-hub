@@ -1,0 +1,8 @@
+{
+  "userIgnoreFilters": [
+    "backups/",
+    "logs/",
+    "Ansicht Dokumente/"
+  ],
+  "alwaysUpdateLinks": true
+}

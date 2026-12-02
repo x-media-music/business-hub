@@ -54,3 +54,4 @@ Blatt-für-Blatt-Freigabe und offene Prüfpunkte:
 | 20.08.2026 | Dirk | Sammelrechnung „Wohnzimmerkonzerte September 2026" an rechnungen@rothaus.de |
 | 20.08.2026 | Fam. Fenster | **Absage für den 10.09.** — Werbeaspekt/Party- und Trinkkultur im eigenen öffentlichen Umfeld nicht darstellbar |
 | 21.08.2026 | Dirk / Hub | Antwort an Fam. Fenster gesendet (Absage angenommen). Ersatztermin klärt **Dirk mit Tristan per WhatsApp** — Vorgang im Hub geschlossen. |
+| 21.09.2026 | Dirk | Sammelrechnung „Wohnzimmerkonzerte Oktober 2026" an `rechnungen@rothaus.de` (info@ Sent UID 5470, 12:51), mit dem Hinweis „bitte erst wie vertraglich vereinbart zum Monatsanfang Oktober überweisen". Zahlungsüberwachung: Pilot #190, Backstop 07.10.2026. Betrag/Rechnungsnummer im Hub nicht erfasst (Anhang nicht ausgelesen). |

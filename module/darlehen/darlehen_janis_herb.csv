@@ -3,4 +3,6 @@ Datum;Vorgang;Betrag;Beleg;Notiz
 11.05.2026;TILGUNG;800,00;RG 04/2026;Durch Verrechnung mit Rechnung 04/2026
 31.05.2026;TILGUNG;450,00;RG 05/2026;Durch Verrechnung mit Rechnung 05/2026
 30.07.2026;TILGUNG;600,00;;Verrechnung - Rechnungsbezug bitte nachtragen
-31.08.2026;TILGUNG;150,00;RG August 2026 (2.);VORGEMERKT — Verrechnung mit 2. August-Rechnung (rechnung@ UID 637 vom 30.08.2026). Zahlung noch nicht erfolgt: bei Überweisung Datum auf den Zahltag korrigieren.
+31.08.2026;TILGUNG;150,00;RG August 2026 (2.);Verrechnung mit 2. August-Rechnung (rechnung@ UID 637 vom 30.08.2026). Zahltag 31.08.2026 von Dirk bestaetigt (02.10.2026).
+30.09.2026;TILGUNG;950,00;RG 13/2026;Einbehalt bei Ueberweisung 2.000 EUR (Rechnung 2.950 EUR). Zahltag 30.09.2026 von Dirk bestaetigt (02.10.2026).
+31.10.2026;TILGUNG;1095,62;RG 14/2026;Schlusszahlung: Restschuld 1.092,84 + Zinsen 31 Tage 2,78 = Darlehen vollstaendig getilgt. Einbehalt bei Ueberweisung der RG 14/2026 (2.500 EUR). Zahltag 31.10.2026 laut Dirk.

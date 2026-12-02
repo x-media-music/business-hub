@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F3F5F4">
+<meta name="apple-mobile-web-app-title" content="Pilot">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Pilot</title>
+<style>
+:root{
+  --bg:#F3F5F4; --card:#FFFFFF; --sunk:#F8FAF9; --chip:#EEF1EF; --line:#DCE2DE; --line2:#CBD3CE;
+  --txt:#16201B; --txt2:#3F4A45; --muted:#5B6761;
+  --acc:#0E6B5C; --acc-on:#FFFFFF; --acc-soft:#E9F4F1; --acc-line:#CBE5DE;
+  --hart:#9F1C14; --hart-b:#FDECEA; --hart-l:#F3B8B2;
+  --blue:#1D4ED8; --blue-t:#1E40AF; --blue-b:#E6EDFB; --blue-l:#BFD0F5; --blue-soft:#F3F7FE;
+  --gelb-t:#6B4E0A; --gelb-b:#FDF6E3; --gelb-l:#F0DFAE;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0F1513; --card:#18201D; --sunk:#141B18; --chip:#232D29; --line:#2A3531; --line2:#38443F;
+    --txt:#E4EBE7; --txt2:#C3CDC8; --muted:#94A39B;
+    --acc:#3FB89E; --acc-on:#0B1210; --acc-soft:#16302A; --acc-line:#22473E;
+    --hart:#F59A92; --hart-b:#3A1714; --hart-l:#6B2A24;
+    --blue:#6E96F5; --blue-t:#A9C1FA; --blue-b:#1A2747; --blue-l:#2C4378; --blue-soft:#141F38;
+    --gelb-t:#F2D58A; --gelb-b:#33290F; --gelb-l:#5A4820;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden;max-width:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))}
+.hin{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+.logo{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:13px;color:var(--muted)}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:600;cursor:pointer}
+.btn:focus-visible,.tab:focus-visible,.opt:focus-visible,.cardhead:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-on)}
+.ghost{border-color:transparent;background:transparent;color:var(--txt2);font-weight:500;padding:0 10px}
+.signal{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 22%,transparent)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--chip);border-radius:12px;padding:4px;margin-top:6px}
+.tab{min-width:0;min-height:48px;border:0;border-radius:9px;background:transparent;color:var(--txt2);font-size:11.5px;font-weight:600;cursor:pointer;display:grid;justify-items:center;align-content:center;row-gap:3px;padding:3px 2px;line-height:1.1;-webkit-appearance:none;appearance:none}
+.tl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--card);color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.badge{font-size:10px;padding:1px 6px;border-radius:999px;background:var(--line);color:var(--txt2)}
+.tab[aria-selected="true"] .badge{background:var(--acc);color:var(--acc-on)}
+main{display:flex;flex-direction:column;gap:22px;padding-top:16px}
+.sec{display:flex;flex-direction:column;gap:10px}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}
+.sectitle{margin:0;font-size:15px;font-weight:700}
+.secsub{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card.next{border:2px solid var(--acc);box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 14%,transparent)}
+.card.ready{border:2px solid var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 15%,transparent)}
+.cardhead{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:14px 16px 8px;width:100%;cursor:pointer}
+.aktion{font-size:17px;font-weight:650;line-height:1.3}
+.wer{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;line-height:1;padding:5px 8px;border-radius:999px;background:var(--chip);color:var(--txt2);white-space:nowrap}
+.chip.hart{background:var(--hart-b);color:var(--hart);font-weight:600}
+.chip.neu{background:var(--blue-b);color:var(--blue-t);font-weight:600}
+.chip.ok{background:var(--acc-soft);color:var(--acc);font-weight:600}
+.warum{margin:0;padding:0 16px 10px;font-size:13px;color:var(--txt2)}
+.detail{display:flex;flex-direction:column;gap:8px;padding:10px 16px 12px;border-top:1px solid var(--chip)}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.txt{margin:0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.verlauf{display:flex;flex-direction:column;gap:6px}
+.vz{display:flex;gap:10px;font-size:13px}.vz span:first-child{color:var(--muted);min-width:78px;flex:none}
+.vz span:last-child{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.act{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px;align-items:center}
+.box{margin:0 16px 14px;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:var(--sunk);border:1px solid var(--line)}
+.box.gelb{background:var(--gelb-b);border-color:var(--gelb-l);color:var(--gelb-t);font-size:13px}
+.box.blau{background:var(--blue-soft);border-color:var(--blue-l)}
+.box.gruen{background:var(--acc-soft);border-color:var(--acc-line);font-size:13px}
+textarea{width:100%;min-height:84px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-size:15px;resize:vertical}
+iframe.entwurf{width:100%;height:340px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.rowtop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rowt{font-size:14px;font-weight:600}
+.rows{font-size:12px;color:var(--muted)}
+.opt{min-height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--txt2);font-size:12px;font-weight:600;cursor:pointer}
+.opt[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-on)}
+.toast{position:fixed;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:612px;margin:0 auto;background:#16201B;color:#fff;border-radius:12px;padding:12px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:20}
+.login{max-width:360px;margin:16vh auto 0;padding:0 16px;display:flex;flex-direction:column;gap:10px}
+.login input{min-height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card)}
+.rec{background:var(--hart-b);border-color:var(--hart-l);color:var(--hart)}
+.pegel{height:6px;border-radius:3px;background:var(--chip);overflow:hidden}.pegel>div{height:100%;width:0;background:var(--acc);transition:width .08s}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="login" class="login" hidden>
+  <div class="logo">Pilot</div>
+  <div class="sub">Anmelden wie in der Buchhaltungs-App.</div>
+  <label class="lbl" for="mail">E-Mail</label><input id="mail" type="email" autocomplete="username">
+  <label class="lbl" for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password">
+  <button class="btn pri" id="loginBtn">Anmelden</button>
+  <div class="sub" id="loginMsg"></div>
+</div>
+
+<div id="app" hidden>
+  <header><div class="hin">
+    <div class="hrow">
+      <span class="logo">Pilot</span>
+      <div class="hbtns">
+        <button class="btn signal" id="readyBtn" hidden onclick="zuReady()"></button>
+        <button class="btn" onclick="abrufen()" aria-label="Wächter jetzt abrufen">↻ Abrufen</button>
+        <button class="btn pri" id="neuBtn" aria-expanded="false" onclick="neuToggle()">+ Neu</button>
+      </div>
+    </div>
+    <div class="sub" id="stand">lädt …</div>
+    <div id="neuPanel" hidden></div>
+    <div class="tabs" role="tablist" aria-label="Bereiche" id="tabs"></div>
+  </div></header>
+  <div class="wrap"><main id="main"></main>
+    <div class="sub" style="text-align:center;padding:24px 0">
+      <a href="index.html" style="color:var(--muted)">Alte Ansicht</a> · <a href="#" onclick="abmelden();return false" style="color:var(--muted)">Abmelden</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL = "https://hsvpjtpzsnfdpibdkxut.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzdnBqdHB6c25mZHBpYmRreHV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0NDUzMjIsImV4cCI6MjA5MDAyMTMyMn0.dcxdX7TDrr2X1Atk_Oaw7V-D6d4GD2auRKZx0TL4xOk";
+const sb = window.supabase.createClient(SB_URL, SB_KEY);
+const VERSION = "neu-28.11.e";
+const LAGEBILD = "https://claude.ai/artifact/Ja4p3KF9qZMKvUH9wE55DP";
+const BUCH_KAT = ["zahlung","buchhaltung","steuer"];
+
+let AUFG = [], VERL = {}, ANH = {}, TAB = "jetzt", ERLEDIGT = [];
+const OPEN = new Set(); let SNOOZE = null, AUFTRAG = null, MORE = false, BUCHOPEN = false, CLAUDEOPEN = false;
+const DRAFT = {}, CLEAN = {}, ARM = {}, HTMLCACHE = {};
+let NEU = { open:false, text:"", ziel:"hub", wann:"heute" };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso = d => { const t = new Date(d); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); return t.toISOString().slice(0,10); };
+const heute = () => iso(new Date());
+const plus = n => { const t = new Date(); t.setDate(t.getDate() + n); return iso(t); };
+const naechsterMontag = () => { const t = new Date(); const d = t.getDay(); t.setDate(t.getDate() + ((8 - d) % 7 || 7)); return iso(t); };
+const dm = s => s ? s.slice(8,10) + "." + s.slice(5,7) + "." : "";
+const dmz = s => { if (!s) return ""; const d = new Date(s); return d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"}) + " " + d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}); };
+const tage = s => Math.round((new Date(s + "T00:00:00") - new Date(heute() + "T00:00:00")) / 864e5);
+
+function toast(t, ms){ document.querySelectorAll(".toast").forEach(e=>e.remove());
+  const e = document.createElement("div"); e.className = "toast"; e.setAttribute("role","status"); e.textContent = t;
+  document.body.appendChild(e); setTimeout(()=>e.remove(), ms || 3800); }
+
+/* ---------- Login ---------- */
+async function start(){
+  const { data } = await sb.auth.getSession();
+  if (data.session){ $("#login").hidden = true; $("#app").hidden = false; laden(); }
+  else { $("#login").hidden = false; $("#app").hidden = true; }
+}
+$("#loginBtn").onclick = async () => {
+  $("#loginMsg").textContent = "…";
+  const { error } = await sb.auth.signInWithPassword({ email: $("#mail").value.trim(), password: $("#pw").value });
+  $("#loginMsg").textContent = error ? "Anmeldung fehlgeschlagen: " + error.message : "";
+  if (!error) start();
+};
+$("#pw").addEventListener("keydown", e => { if (e.key === "Enter") $("#loginBtn").click(); });
+async function abmelden(){ await sb.auth.signOut(); location.reload(); }
+
+/* ---------- Laden ---------- */
+async function laden(still){
+  const { data: a, error } = await sb.from("pilot_aufgaben").select("*").in("status", ["offen","warten"])
+    .order("faellig", { ascending: true, nullsFirst: false }).order("id");
+  if (error){ toast("Fehler beim Laden: " + error.message); return; }
+  AUFG = a || [];
+  { const ab = new Date(heute() + "T00:00:00").toISOString();
+    const { data: e } = await sb.from("pilot_aufgaben").select("id,titel,naechster_schritt,ebene,kategorie,erledigt_am,status")
+      .in("status", ["erledigt","verworfen"]).gte("erledigt_am", ab).order("erledigt_am", { ascending:false });
+    ERLEDIGT = e || []; }
+  const ids = AUFG.map(x => x.id);
+  VERL = {}; ANH = {};
+  if (ids.length){
+    const { data: v } = await sb.from("pilot_verlauf").select("*").in("aufgabe_id", ids).order("erstellt_am");
+    (v||[]).forEach(e => (VERL[e.aufgabe_id] = VERL[e.aufgabe_id] || []).push(e));
+    const { data: an } = await sb.from("pilot_anhaenge").select("*").in("aufgabe_id", ids).order("erstellt_am", { ascending:false });
+    (an||[]).forEach(x => (ANH[x.aufgabe_id] = ANH[x.aufgabe_id] || []).push(x));
+  }
+  $("#stand").textContent = new Date().toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit"}) +
+    " · Stand " + new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}) + " · v" + VERSION;
+  zeichne();
+}
+setInterval(() => {
+  if (document.hidden || $("#app").hidden) return;
+  const f = document.activeElement; if (f && (f.tagName === "TEXTAREA" || f.tagName === "INPUT")) return;
+  laden(true);
+}, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("#app").hidden) laden(true); });
+
+/* ---------- Einordnen ---------- */
+function teile(a){ const t = a.titel || ""; const i = t.indexOf(" — "); return i > 0 ? [t.slice(0,i), t.slice(i+3)] : ["", t]; }
+const aktionVon = a => a.naechster_schritt || teile(a)[1] || a.titel;
+const werVon = a => a.ebene === "eigen" ? "Nur für Dich" : (teile(a)[0] || a.kategorie || "Aufgabe");
+const istBuch = a => BUCH_KAT.includes(a.kategorie);
+const istHart = a => a.frist_art === "hart" || (!a.frist_art && a.kategorie === "frist");
+function rangVon(a){
+  if (a.rang) return a.rang;
+  if (istHart(a) && a.faellig && tage(a.faellig) <= 3) return 2;
+  if (a.aufwand_min && a.aufwand_min <= 10) return 3;
+  return 4;
+}
+function letzterDirk(a){ const v = (VERL[a.id] || []).filter(e => e.autor === "dirk"); return v[v.length-1]; }
+function freigegeben(a){ const v = VERL[a.id] || []; const l = v[v.length-1];
+  return l && l.autor === "dirk" && /^ja raus/i.test(l.text || "") ? l : null; }
+function entwurfAnhang(a){ return (ANH[a.id] || []).find(x => /html/.test(x.mime || "") || /\.html?$/i.test(x.dateiname || "")); }
+function gateHash(a){ const m = [...String(a.bezug || "").matchAll(/Gate-Hash\s*:?\s*([0-9a-f]{32})/g)]; return m.length ? m[m.length-1][1] : null; }
+function istReady(a){ return a.entwurf_status === "fertig"; }
+
+function gruppen(){
+  const h = heute();
+  const aufr = AUFG.filter(a => a.aufraeum_vorschlag);
+  const rest = AUFG.filter(a => !a.aufraeum_vorschlag);
+  const mine = rest.filter(a => a.ball_bei === "dirk");
+  const spaeter = mine.filter(a => a.sichtbar_ab && a.sichtbar_ab > h).sort((x,y) => x.sichtbar_ab.localeCompare(y.sichtbar_ab));
+  const jetztAlle = mine.filter(a => !(a.sichtbar_ab && a.sichtbar_ab > h));
+  const buch = jetztAlle.filter(istBuch);
+  const jetzt = jetztAlle.filter(a => !istBuch(a));
+  const warten = rest.filter(a => a.ball_bei === "extern").sort((x,y) => (x.faellig||"9").localeCompare(y.faellig||"9"));
+  const claude = rest.filter(a => a.ball_bei === "claude" && a.ebene !== "eigen");
+  const inArbeit = jetzt.filter(a => !istReady(a) && (a.entwurf_status === "arbeitet" || freigegeben(a)));
+  const ready = jetzt.filter(istReady);
+  const normal = jetzt.filter(a => !istReady(a) && !inArbeit.includes(a));
+  const byRang = (x,y) => rangVon(x) - rangVon(y) || (x.faellig||"9").localeCompare(y.faellig||"9") || x.id - y.id;
+  normal.sort(byRang);
+  let next = normal.filter(a => rangVon(a) === 1).slice(0,1);
+  if (!next.length && normal.length && rangVon(normal[0]) <= 2) next = [normal[0]];
+  const nid = next.length ? next[0].id : null;
+  const wichtig = normal.filter(a => a.id !== nid && rangVon(a) <= 2);
+  const schnell = normal.filter(a => a.id !== nid && rangVon(a) === 3);
+  const weitere = normal.filter(a => a.id !== nid && rangVon(a) >= 4);
+  return { aufr, spaeter, buch, warten, claude, inArbeit, ready, next, wichtig, schnell, weitere, jetztN: ready.length + normal.length };
+}
+
+/* ---------- Zeichnen ---------- */
+function zeichne(){
+  const g = gruppen();
+  const tabs = [["jetzt","Jetzt",g.jetztN],["arbeit","In Arbeit",g.inArbeit.length + g.claude.length],["spaeter","Später",g.spaeter.length],["warten","Warten",g.warten.length],["aufr","Aufräumen",g.aufr.length]];
+  $("#tabs").innerHTML = tabs.map(t => `<button class="tab" role="tab" aria-selected="${TAB===t[0]}" onclick="setTab('${t[0]}')"><span class="tl">${t[1]}</span><span class="badge">${t[2]}</span></button>`).join("");
+  const rb = $("#readyBtn");
+  rb.hidden = !g.ready.length; rb.textContent = "● " + (g.ready.length === 1 ? "Entwurf fertig" : g.ready.length + " Entwürfe fertig");
+  document.title = g.ready.length ? "(" + g.ready.length + ") Pilot" : "Pilot";
+  let h = "";
+  if (TAB === "jetzt") h = zeichneJetzt(g);
+  if (TAB === "arbeit") h = zeichneArbeit(g);
+  if (TAB === "spaeter") h = zeichneSpaeter(g);
+  if (TAB === "warten") h = zeichneWarten(g);
+  if (TAB === "aufr") h = zeichneAufr(g);
+  $("#main").innerHTML = h;
+  fuelleEntwuerfe();
+}
+function setTab(t){ TAB = t; SNOOZE = null; AUFTRAG = null; zeichne(); window.scrollTo(0,0); }
+function sektion(titel, sub, items, klasse){
+  if (!items.length) return "";
+  return `<section class="sec"><div class="sechead"><h2 class="sectitle">${titel}</h2><span class="secsub">${sub}</span></div>${items.map(a => karte(a, klasse)).join("")}</section>`;
+}
+function zeichneJetzt(g){
+  let h = "";
+  h += sektion("Bereit zur Freigabe", g.ready.length + (g.ready.length === 1 ? " Entwurf" : " Entwürfe"), g.ready, "ready");
+  h += sektion("Als Nächstes", "eine Sache", g.next, "next");
+  h += sektion("Heute wichtig", g.wichtig.length + " offen", g.wichtig);
+  h += sektion("Schnell erledigt", "unter 10 Minuten", g.schnell);
+  if (g.weitere.length){
+    h += MORE ? sektion("Weitere", g.weitere.length + " offen", g.weitere) : "";
+    h += `<button class="btn" style="width:100%" onclick="MORE=!MORE;zeichne()">${MORE ? "Weitere ausblenden" : "Weitere anzeigen (" + g.weitere.length + ")"}</button>`;
+  }
+  if (!g.ready.length && !g.next.length && !g.wichtig.length && !g.schnell.length && !g.weitere.length)
+    h += `<div class="box gruen">Für heute ist bei Dir nichts offen.</div>`;
+  if (g.buch.length){
+    h += `<section class="sec"><button class="btn" style="width:100%;display:flex;justify-content:space-between;align-items:center" aria-expanded="${BUCHOPEN}" onclick="BUCHOPEN=!BUCHOPEN;zeichne()"><span>Buchhaltung &amp; Zahlungen (${g.buch.length})</span><span class="sub">läuft über die Buchhaltungs-App</span></button>` +
+      (BUCHOPEN ? g.buch.map(a => `<div class="row"><span class="rowt">${esc(aktionVon(a))}</span><span class="rows">${esc(werVon(a))} · #${a.id}</span><div><button class="btn" onclick="erledigt(${a.id})">✓ Erledigt</button></div></div>`).join("") : "") + `</section>`;
+  }
+  return h;
+}
+function karte(a, klasse){
+  const offen = OPEN.has(a.id), ready = istReady(a), arbeitet = a.entwurf_status === "arbeitet";
+  const fg = freigegeben(a), ent = entwurfAnhang(a);
+  const opts = Array.isArray(a.optionen) ? a.optionen : [];
+  const chips = [];
+  if (a.faellig || a.frist_art) chips.push(istHart(a) ? `<span class="chip hart">${a.faellig ? (tage(a.faellig) < 0 ? "Frist " + dm(a.faellig) + " – vorbei" : "Frist " + dm(a.faellig)) : "feste Frist"}</span>` : (a.faellig ? `<span class="chip">Wunsch ${tage(a.faellig) <= 0 ? "heute" : dm(a.faellig)}</span>` : ""));
+  if (a.aufwand_min) chips.push(`<span class="chip">${a.aufwand_min} Min</span>`);
+  if (a.neu_seit) chips.push(`<span class="chip neu">${esc(a.neu_text || "Neue Antwort")}</span>`);
+  if (fg) chips.push(`<span class="chip ok">Freigegeben</span>`);
+  let h = `<article class="card ${ready ? "ready" : (klasse || "")}">
+    <button class="cardhead" aria-expanded="${offen}" onclick="auf(${a.id})">
+      <span class="aktion">${esc(aktionVon(a))}</span>
+      <span class="wer">${esc(werVon(a))} · #${a.id}</span>
+      <span class="chips">${chips.join("")}</span>
+    </button>`;
+  if (a.warum) h += `<p class="warum"><b>Warum jetzt:</b> ${esc(a.warum)}</p>`;
+  if (fg) h += `<div class="box gruen">Freigegeben am ${dmz(fg.erstellt_am)}. Claude sendet beim nächsten Lauf und schiebt den Vorgang dann nach „Warten“.</div>`;
+  if (arbeitet) h += `<div class="box gelb" role="status"><b>Claude arbeitet an Deinem Auftrag …</b> Sobald der Entwurf fertig ist, leuchtet die Karte blau, oben erscheint „Entwurf fertig“ und Du bekommst eine Push-Nachricht.</div>`;
+  if (ready && ent) h += `<div class="box blau"><span class="lbl" style="color:var(--blue-t)">Entwurf · bereit zur Freigabe</span>${mailKopf(a)}<iframe class="entwurf" sandbox referrerpolicy="no-referrer" title="Entwurf" data-pfad="${esc(ent.pfad)}"></iframe></div>`;
+  if (offen){
+    h += `<div class="detail">`;
+    if (a.beschreibung) h += `<span class="lbl">Hintergrund</span><p class="txt">${esc(a.beschreibung)}</p>`;
+    if (!ready && ent) h += `<span class="lbl">Entwurf</span>${mailKopf(a)}<iframe class="entwurf" sandbox referrerpolicy="no-referrer" title="Entwurf" data-pfad="${esc(ent.pfad)}"></iframe>`;
+    const v = VERL[a.id] || [];
+    if (v.length) h += `<span class="lbl">Verlauf</span><div class="verlauf">${v.slice(-8).map(e => `<div class="vz"><span>${dmz(e.erstellt_am)}</span><span>${e.autor === "dirk" ? "<b>Du:</b> " : ""}${esc(e.text)}</span></div>`).join("")}</div>`;
+    if (a.bezug) h += `<span class="lbl">Bezug</span><span class="rows" style="overflow-wrap:anywhere">${esc(a.bezug)}</span>`;
+    h += `</div>`;
+  }
+  if (!fg && !arbeitet){
+    h += `<div class="act">`;
+    if (ready){
+      h += `<button class="btn pri" onclick="freigeben(${a.id})">${ARM[a.id] === "frei" ? "Wirklich senden" : "Freigeben &amp; senden"}</button>
+            <button class="btn" onclick="aendern(${a.id})">Ändern …</button>
+            <button class="btn ghost" onclick="verwerfen(${a.id})">Verwerfen</button>`;
+    } else {
+      if (opts.length) h += opts.map((o,i) => `<button class="btn ${i === 0 ? "pri" : ""}" onclick="waehle(${a.id},${i})">${esc(o)}</button>`).join("");
+      else if (a.kategorie === "freigabe") h += `<button class="btn pri" onclick="freigeben(${a.id})">${ARM[a.id] === "frei" ? (ent ? "Wirklich senden" : "Wirklich freigeben") : (ent ? "Entwurf freigeben" : "Freigeben")}</button>`;
+      else h += `<button class="btn pri" onclick="erledigt(${a.id})">${ARM[a.id] === "erl" ? "Wirklich erledigt?" : "✓ Erledigt"}</button>`;
+      if (opts.length || a.kategorie === "freigabe") h += `<button class="btn" onclick="erledigt(${a.id})">${ARM[a.id] === "erl" ? "Wirklich erledigt?" : "✓ Erledigt"}</button>`;
+      h += `<button class="btn" aria-expanded="${AUFTRAG === a.id}" onclick="auftragToggle(${a.id})">✎ Auftrag geben</button>
+            <button class="btn ghost" aria-expanded="${SNOOZE === a.id}" onclick="SNOOZE=SNOOZE===${a.id}?null:${a.id};AUFTRAG=null;zeichne()">Später …</button>`;
+    }
+    h += `</div>`;
+  }
+  if (SNOOZE === a.id) h += `<div class="act"><span class="sub" style="width:100%">Ausblenden bis …</span>
+      <button class="btn" onclick="spaeter(${a.id},'${plus(1)}')">Morgen</button>
+      <button class="btn" onclick="spaeter(${a.id},'${plus(3)}')">In 3 Tagen</button>
+      <button class="btn" onclick="spaeter(${a.id},'${naechsterMontag()}')">Montag</button>
+      <input type="date" aria-label="Datum wählen" min="${plus(1)}" onchange="if(this.value)spaeter(${a.id},this.value)" style="min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--card);padding:0 10px"></div>`;
+  if (AUFTRAG === a.id) h += `<div class="box">
+      <label class="lbl" for="auf${a.id}">Auftrag an Claude zu dieser Aufgabe</label>
+      <textarea id="auf${a.id}" oninput="DRAFT[${a.id}]=this.value" placeholder="z. B. Schreib eine Mail, dass … (Mikrofon der Tastatur zum Diktieren)">${esc(DRAFT[a.id] || "")}</textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" onclick="auftragSenden(${a.id})">An Claude geben</button>
+      <button class="btn" id="recA${a.id}" onclick="aufnahme('auftrag',${a.id})">🎤 Als Sprachnachricht</button></div>
+      <div class="pegel" id="pegA${a.id}" hidden><div></div></div>
+      <span class="sub">Claude bereitet das vor und legt es Dir hier zur Freigabe vor. Gesendet wird erst nach Deinem Ja.</span></div>`;
+  return h + `</article>`;
+}
+function mailKopf(a){
+  const b = a.beschreibung || "";
+  const an = (b.match(/^An:\s*(.+)$/m) || [])[1], be = (b.match(/^Betreff:\s*(.+)$/m) || [])[1];
+  if (!an && !be) return "";
+  return `<div class="rows" style="color:var(--txt2)">${an ? "<b>An:</b> " + esc(an) + "<br>" : ""}${be ? "<b>Betreff:</b> " + esc(be) : ""}</div>`;
+}
+function zeichneArbeit(g){
+  const fg = g.inArbeit.filter(a => freigegeben(a)), auf = g.inArbeit.filter(a => !freigegeben(a));
+  const zeile = (a, status, knopf) => `<div class="row"><div class="rowtop"><span class="rowt">${esc(aktionVon(a))}</span><span class="rows">#${a.id}</span></div>
+      <span class="rows">${esc(werVon(a))}</span><span class="rows" style="color:var(--txt2)">${status}</span>${knopf ? `<div>${knopf}</div>` : ""}</div>`;
+  let h = `<p class="txt" style="color:var(--muted)">Hier liegt alles, was Du schon abgegeben hast und was Claude noch ausführen muss. Es kommt nur zurück nach „Jetzt“, wenn Du wieder dran bist – z. B. wenn ein Entwurf fertig ist.</p>`;
+  if (fg.length) h += `<section class="sec"><div class="sechead"><h2 class="sectitle">Freigegeben – wird gesendet</h2><span class="secsub">${fg.length}</span></div>` +
+    fg.map(a => zeile(a, "Freigegeben am " + dmz(freigegeben(a).erstellt_am) + ". Claude sendet beim nächsten Lauf, danach steht der Vorgang unter „Warten“.",
+      `<button class="btn" onclick="zurueckziehen(${a.id})">${ARM[a.id] === "zur" ? "Wirklich zurückziehen?" : "Freigabe zurückziehen"}</button>`)).join("") + `</section>`;
+  if (auf.length) h += `<section class="sec"><div class="sechead"><h2 class="sectitle">Claude arbeitet an Deinem Auftrag</h2><span class="secsub">${auf.length}</span></div>` +
+    auf.map(a => { const d = letzterDirk(a); return zeile(a, (d ? "Dein Auftrag (" + dmz(d.erstellt_am) + "): „" + esc((d.text || "").replace(/^AUFTRAG:\s*/, "").slice(0, 140)) + "“" : "Auftrag ist bei Claude.") + " Ist der Entwurf fertig, kommt die Karte blau zurück nach „Jetzt“.",
+      `<button class="btn ghost" onclick="auftragStopp(${a.id})">Auftrag zurückziehen</button>`); }).join("") + `</section>`;
+  if (g.claude.length) h += `<section class="sec"><div class="sechead"><h2 class="sectitle">Claude kümmert sich</h2><span class="secsub">${g.claude.length}</span></div>` +
+    g.claude.map(a => zeile(a, (a.quelle === "dirk" ? "Von Dir abgegeben" : "Hub-Aufgabe") + (a.erstellt_am ? " · seit " + dm(a.erstellt_am.slice(0,10)) : "") + (a.faellig ? " · Ziel " + dm(a.faellig) : ""), "")).join("") + `</section>`;
+  if (ERLEDIGT.length) h += `<section class="sec"><div class="sechead"><h2 class="sectitle">Heute abgehakt</h2><span class="secsub">${ERLEDIGT.length}</span></div>` +
+    ERLEDIGT.map(a => `<div class="row" style="background:var(--acc-soft);border-color:var(--acc-line)"><div class="rowtop"><span class="rowt">✓ ${esc(a.naechster_schritt || teile(a)[1] || a.titel)}</span><span class="rows">#${a.id}</span></div>
+      <div><button class="btn ghost" onclick="wiederauf(${a.id})">Rückgängig</button></div></div>`).join("") + `</section>`;
+  if (!fg.length && !auf.length && !g.claude.length && !ERLEDIGT.length) h += `<div class="box gruen">Gerade liegt nichts bei Claude.</div>`;
+  return h;
+}
+function zeichneSpaeter(g){
+  if (!g.spaeter.length) return `<div class="box gruen">Nichts zurückgestellt.</div>`;
+  return `<section class="sec"><div class="sechead"><h2 class="sectitle">Später</h2><span class="secsub">ausgeblendet bis zum Tag</span></div>
+    <p class="txt" style="color:var(--muted)">Diese Karten stören nicht. Am angegebenen Tag stehen sie von selbst wieder in „Jetzt“.</p>` +
+    g.spaeter.map(a => `<div class="row"><div class="rowtop"><span class="rowt">${esc(aktionVon(a))}</span><span class="chip">ab ${dm(a.sichtbar_ab)}</span></div>
+      <span class="rows">${esc(werVon(a))} · #${a.id}${istHart(a) && a.faellig ? " · Frist " + dm(a.faellig) : ""}</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="holen(${a.id})">Heute holen</button><button class="btn" onclick="erledigt(${a.id})">${ARM[a.id] === "erl" ? "Wirklich erledigt?" : "✓ Erledigt"}</button></div></div>`).join("") + `</section>`;
+}
+function zeichneWarten(g){
+  if (!g.warten.length) return `<div class="box gruen">Du wartest gerade auf niemanden.</div>`;
+  return `<section class="sec"><div class="sechead"><h2 class="sectitle">Warten auf andere</h2><span class="secsub">${g.warten.length} Vorgänge</span></div>
+    <p class="txt" style="color:var(--muted)">Hier musst Du nichts tun. Kommt eine Antwort, holt Claude den Vorgang mit „Neue Antwort“ zurück nach „Jetzt“. Willst Du nicht länger warten: „Nachhaken“ – Claude schreibt eine kurze Nachfass-Mail und legt sie Dir zur Freigabe vor.</p>` +
+    g.warten.map(a => { const f = a.faellig && tage(a.faellig) <= 0;
+      let h = `<div class="row"><div class="rowtop"><span class="rowt">${esc(werVon(a))}</span><span class="chip ${f ? "hart" : ""}">${a.faellig ? (f ? "Nachfass fällig " + dm(a.faellig) : "Nachfass " + dm(a.faellig)) : "ohne Datum"}</span></div>
+      <span class="rows">${esc(aktionVon(a))} · #${a.id}</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ${f ? "pri" : ""}" onclick="nachhaken(${a.id})">Nachhaken</button>
+        <button class="btn" aria-expanded="${SNOOZE === a.id}" onclick="SNOOZE=SNOOZE===${a.id}?null:${a.id};AUFTRAG=null;zeichne()">Weiter warten …</button>
+        <button class="btn ghost" aria-expanded="${AUFTRAG === a.id}" onclick="auftragToggle(${a.id})">✎ Auftrag</button>
+      </div>`;
+      if (SNOOZE === a.id) h += `<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="sub" style="width:100%">Nachfass verschieben auf …</span>
+        <button class="btn" onclick="nachfassAm(${a.id},'${plus(3)}')">in 3 Tagen</button>
+        <button class="btn" onclick="nachfassAm(${a.id},'${plus(7)}')">in 1 Woche</button>
+        <button class="btn" onclick="nachfassAm(${a.id},'${plus(14)}')">in 2 Wochen</button>
+        <input type="date" aria-label="Datum wählen" min="${plus(1)}" onchange="if(this.value)nachfassAm(${a.id},this.value)" style="min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--card);padding:0 10px"></div>`;
+      if (AUFTRAG === a.id) h += `<label class="lbl" for="auf${a.id}">Auftrag an Claude zu diesem Vorgang</label>
+        <textarea id="auf${a.id}" oninput="DRAFT[${a.id}]=this.value" placeholder="z. B. Ruf mich daran am Montag nochmal, oder: frag nach, ob das Deal Memo diese Woche kommt">${esc(DRAFT[a.id] || "")}</textarea>
+        <div><button class="btn pri" onclick="auftragSenden(${a.id})">An Claude geben</button></div>`;
+      h += `<div style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--chip);padding-top:8px">
+        <button class="btn ghost" onclick="antwortDa(${a.id})">Antwort ist schon da</button>
+        <button class="btn ghost" onclick="erledigt(${a.id})">${ARM[a.id] === "erl" ? "Wirklich erledigt?" : "✓ Erledigt"}</button></div></div>`;
+      return h; }).join("") + `</section>`;
+}
+function nachhaken(id){
+  const a = AUFG.find(x => x.id === id);
+  tu(async () => { await verlauf(id, "AUFTRAG: Bitte bei " + werVon(a) + " nachhaken – kurze, freundliche Nachfass-Mail zum Stand als Entwurf vorlegen."); await setz(id, { ball_bei: "dirk", entwurf_status: "arbeitet" }); },
+     "Claude schreibt die Nachfass-Mail – liegt unter „In Arbeit“, Push kommt, wenn sie fertig ist.");
+}
+function nachfassAm(id, tag){ SNOOZE = null; tu(() => setz(id, { faellig: tag }), "Nachfass auf " + dm(tag) + " verschoben. Bis dahin wartet der Vorgang still."); }
+const OPT = [["erledigt","Erledigt"],["warten","Warten"],["spaeter","Später"],["streichen","Streichen"],["buchhaltung","Buchhaltung"]];
+function zeichneAufr(g){
+  if (!g.aufr.length) return `<div class="box gruen">Alles aufgeräumt.</div>`;
+  return `<section class="sec"><div class="sechead"><h2 class="sectitle">Einmal aufräumen</h2><span class="secsub">${g.aufr.length} alte Einträge</span></div>
+    <p class="txt" style="color:var(--muted)">Tipp bei jeder Aufgabe auf das, was passieren soll – es wird sofort ausgeführt und die Zeile verschwindet. Der markierte Knopf ist mein Vorschlag. Unten übernimmst Du alle übrigen Vorschläge auf einmal.</p>` +
+    g.aufr.map(a => { const cur = CLEAN[a.id] || a.aufraeum_vorschlag;
+      return `<div class="row"><div class="rowtop"><span class="rowt">${esc(werVon(a))}</span><span class="rows">${a.faellig ? "seit " + dm(a.faellig) : ""}</span></div>
+      <span class="rows">${esc(aktionVon(a))} · #${a.id}</span>${a.warum ? `<span class="rows" style="color:var(--txt2)">${esc(a.warum)}</span>` : ""}
+      <span class="rows">Vorschlag: <b>${(OPT.find(o => o[0] === a.aufraeum_vorschlag) || ["",""])[1]}</b> · ein Tipp führt es sofort aus</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${OPT.map(o => `<button class="opt" aria-pressed="${a.aufraeum_vorschlag === o[0]}" onclick="aufraeumEins(${a.id},'${o[0]}',this)">${o[1]}</button>`).join("")}</div></div>`; }).join("") +
+    `<button class="btn pri" style="width:100%" onclick="aufraeumen()">Alle restlichen Vorschläge übernehmen</button></section>`;
+}
+
+/* ---------- Entwürfe laden ---------- */
+async function fuelleEntwuerfe(){
+  document.querySelectorAll("iframe.entwurf[data-pfad]").forEach(async f => {
+    const p = f.dataset.pfad;
+    try {
+      if (HTMLCACHE[p] == null){
+        const { data, error } = await sb.storage.from("pilot-anhaenge").createSignedUrl(p, 3600);
+        if (error) throw error;
+        const r = await fetch(data.signedUrl); if (!r.ok) throw new Error("HTTP " + r.status);
+        HTMLCACHE[p] = await r.text();
+      }
+      f.srcdoc = HTMLCACHE[p];
+    } catch(e){ f.outerHTML = `<div class="rows">Entwurf konnte nicht geladen werden (${esc(e.message || e)}).</div>`; }
+  });
+}
+
+/* ---------- Aktionen ---------- */
+async function verlauf(id, text){ const { error } = await sb.from("pilot_verlauf").insert({ aufgabe_id: id, autor: "dirk", text }); if (error) throw error; }
+async function setz(id, row){ const { error } = await sb.from("pilot_aufgaben").update(row).eq("id", id); if (error) throw error; }
+async function tu(fn, ok){ try { await fn(); if (ok) toast(ok); } catch(e){ toast("Hat nicht geklappt: " + (e.message || e)); } await laden(); }
+
+function auf(id){
+  if (OPEN.has(id)) OPEN.delete(id); else { OPEN.add(id); const a = AUFG.find(x => x.id === id); if (a && a.neu_seit) { a.neu_seit = null; setz(id, { neu_seit: null }).catch(()=>{}); } }
+  zeichne();
+}
+function freigeben(id){
+  if (ARM[id] !== "frei"){ ARM[id] = "frei"; zeichne(); setTimeout(() => { if (ARM[id] === "frei"){ delete ARM[id]; zeichne(); } }, 6000); return; }
+  delete ARM[id];
+  const a = AUFG.find(x => x.id === id), hash = gateHash(a);
+  tu(async () => { await verlauf(id, "ja raus — Freigabe per Pilot" + (hash ? ", Gate-Hash " + hash : "")); if (a.entwurf_status) await setz(id, { entwurf_status: null }); },
+     "Freigegeben – liegt jetzt unter „In Arbeit“. Claude sendet beim nächsten Lauf.");
+}
+function waehle(id, i){
+  const a = AUFG.find(x => x.id === id), o = (a.optionen || [])[i];
+  tu(async () => { await verlauf(id, "Entscheidung: " + o + " — bitte umsetzen. Nur wenn eine Antwort nach außen nötig ist, als Entwurf vorlegen; ist danach nichts mehr zu tun, Aufgabe abschließen."); await setz(id, { entwurf_status: "arbeitet" }); },
+     "Notiert: „" + o + "“ – liegt unter „In Arbeit“, bis der Entwurf fertig ist.");
+}
+function erledigt(id){
+  if (ARM[id] !== "erl"){ ARM[id] = "erl"; zeichne(); setTimeout(() => { if (ARM[id] === "erl"){ delete ARM[id]; zeichne(); } }, 5000); return; }
+  delete ARM[id];
+  tu(async () => { await setz(id, { status: "erledigt", erledigt_am: new Date().toISOString(), entwurf_status: null, aufraeum_vorschlag: null });
+                   await verlauf(id, "Erledigt (im Pilot abgehakt, nichts versendet)."); }, "Abgehakt – steht unter „In Arbeit › Heute abgehakt“, falls Du es rückgängig machen willst.");
+}
+function wiederauf(id){ tu(async () => { await setz(id, { status: "offen", erledigt_am: null }); await verlauf(id, "Abhaken rückgängig gemacht – Aufgabe wieder offen."); }, "Wieder offen."); }
+function zurueckziehen(id){
+  if (ARM[id] !== "zur"){ ARM[id] = "zur"; zeichne(); setTimeout(() => { if (ARM[id] === "zur"){ delete ARM[id]; zeichne(); } }, 5000); return; }
+  delete ARM[id];
+  tu(() => verlauf(id, "Freigabe zurückgezogen — NICHT senden."), "Freigabe zurückgezogen. Die Karte steht wieder in „Jetzt“.");
+}
+function auftragStopp(id){ tu(async () => { await verlauf(id, "Auftrag zurückgezogen — bitte nicht weiter bearbeiten."); await setz(id, { entwurf_status: null }); }, "Auftrag zurückgezogen. Die Karte steht wieder in „Jetzt“."); }
+function spaeter(id, tag){ SNOOZE = null; tu(() => setz(id, { sichtbar_ab: tag }), "Ausgeblendet bis " + dm(tag) + "."); }
+function holen(id){ tu(() => setz(id, { sichtbar_ab: null }), "Steht wieder in „Jetzt“."); }
+function antwortDa(id){ tu(async () => { await setz(id, { ball_bei: "dirk", neu_seit: new Date().toISOString(), neu_text: "Antwort ist da" }); await verlauf(id, "Antwort ist da (im Pilot gemeldet) — bitte einarbeiten."); }, "Steht jetzt wieder in „Jetzt“."); }
+function auftragToggle(id){ AUFTRAG = AUFTRAG === id ? null : id; SNOOZE = null; zeichne(); if (AUFTRAG) setTimeout(() => { const t = document.getElementById("auf" + id); if (t) t.focus(); }, 30); }
+function auftragSenden(id){
+  const t = (DRAFT[id] || "").trim();
+  if (!t) return toast("Bitte kurz schreiben, was Claude tun soll.");
+  AUFTRAG = null;
+  tu(async () => { await verlauf(id, "AUFTRAG: " + t); await setz(id, { entwurf_status: "arbeitet", ball_bei: "dirk" }); DRAFT[id] = ""; },
+     "Auftrag ist bei Claude – die Karte liegt jetzt unter „In Arbeit“. Push kommt, sobald der Entwurf fertig ist.");
+}
+function aendern(id){ DRAFT[id] = "Änderung: "; AUFTRAG = id; zeichne(); setTimeout(() => { const t = document.getElementById("auf" + id); if (t){ t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 30); }
+function verwerfen(id){ tu(async () => { await verlauf(id, "Entwurf verworfen — bitte nicht senden."); await setz(id, { entwurf_status: null }); }, "Entwurf verworfen. Die Aufgabe bleibt offen."); }
+function zuReady(){ TAB = "jetzt"; zeichne(); window.scrollTo(0,0); }
+function abrufen(){ const w = window.open(LAGEBILD, "_blank"); if (!w) location.href = LAGEBILD; toast("Im Lagebild auf „Jetzt abrufen“ tippen – dann läuft der Wächter sofort.", 5000); }
+const AUFR_TEXT = {erledigt:"erledigt",streichen:"gestrichen",warten:"nach Warten (Nachfass in 7 Tagen)",spaeter:"um 7 Tage zurückgestellt",buchhaltung:"an die Buchhaltung"};
+function aufrRow(c){ const row = { aufraeum_vorschlag: null };
+  if (c === "erledigt") Object.assign(row, { status: "erledigt", erledigt_am: new Date().toISOString() });
+  if (c === "streichen") Object.assign(row, { status: "verworfen", erledigt_am: new Date().toISOString() });
+  if (c === "warten") Object.assign(row, { ball_bei: "extern", faellig: plus(7) });
+  if (c === "spaeter") Object.assign(row, { sichtbar_ab: plus(7) });
+  if (c === "buchhaltung") Object.assign(row, { kategorie: "buchhaltung" });
+  return row; }
+async function aufraeumEins(id, c, btn){
+  if (btn){ btn.disabled = true; btn.textContent = "…"; }
+  try { await setz(id, aufrRow(c)); await verlauf(id, "Aufräumen im Pilot: " + AUFR_TEXT[c] + "."); toast("#" + id + ": " + AUFR_TEXT[c] + "."); }
+  catch(e){ toast("Hat nicht geklappt: " + (e.message || e)); }
+  await laden();
+}
+async function aufraeumen(){
+  const g = gruppen();
+  try {
+    for (const a of g.aufr){
+      const c = a.aufraeum_vorschlag;
+      await setz(a.id, aufrRow(c));
+      await verlauf(a.id, "Aufräumen im Pilot: " + AUFR_TEXT[c] + ".");
+    }
+    toast("Aufgeräumt.");
+  } catch(e){ toast("Aufräumen hat nicht ganz geklappt: " + (e.message || e)); }
+  TAB = "jetzt"; await laden();
+}
+
+/* ---------- Neu ---------- */
+function neuToggle(){ NEU.open = !NEU.open; $("#neuBtn").setAttribute("aria-expanded", NEU.open); neuZeichnen(); if (NEU.open) setTimeout(() => $("#neuText") && $("#neuText").focus(), 30); }
+function neuZeichnen(){
+  const p = $("#neuPanel"); p.hidden = !NEU.open; if (!NEU.open){ p.innerHTML = ""; return; }
+  const o = (k, v, l) => `<button class="opt" aria-pressed="${NEU[k] === v}" onclick="NEU.${k}='${v}';neuZeichnen()">${l}</button>`;
+  p.innerHTML = `<div class="box" style="margin:8px 0 4px">
+    <label class="lbl" for="neuText">Neue Aufgabe oder Auftrag</label>
+    <textarea id="neuText" oninput="NEU.text=this.value" placeholder="z. B. Bei Tabea zwei Probentermine im Dezember vorschlagen">${esc(NEU.text)}</textarea>
+    <button class="btn" id="recN" onclick="aufnahme('neu')">🎤 Als Sprachnachricht aufnehmen</button>
+    <div class="pegel" id="pegN" hidden><div></div></div>
+    <span class="lbl">Für wen?</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${o("ziel","hub","An Claude")}${o("ziel","mich","Nur für mich")}</div>
+    <span class="sub">„An Claude“ deckt alles ab: Aufgaben, Mails und CRM. Claude entscheidet selbst, wo er arbeitet.</span>
+    <span class="lbl">Wann?</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${o("wann","heute","Heute")}${o("wann","morgen","Morgen")}${o("wann","montag","Ab Montag")}</div>
+    <div style="display:flex;gap:8px"><button class="btn pri" style="flex:1" onclick="neuSpeichern()">Speichern</button><button class="btn ghost" onclick="neuToggle()">Abbrechen</button></div>
+  </div>`;
+}
+function neuRow(titel, beschreibung){
+  const ab = NEU.wann === "morgen" ? plus(1) : (NEU.wann === "montag" ? naechsterMontag() : null);
+  const eigen = NEU.ziel === "mich";
+  return { titel, beschreibung, quelle: "dirk", typ: "aufgabe", ebene: eigen ? "eigen" : "hub",
+           ball_bei: eigen ? "dirk" : "claude", kategorie: "zuruf", prioritaet: "normal",
+           sichtbar_ab: ab, naechster_schritt: eigen ? titel : null };
+}
+async function neuSpeichern(){
+  const t = (NEU.text || "").trim();
+  if (!t) return toast("Bitte etwas eintippen oder eine Sprachnachricht aufnehmen.");
+  const titel = t.length > 120 ? t.slice(0, 117) + "…" : t;
+  const { error } = await sb.from("pilot_aufgaben").insert(neuRow(titel, t.length > 120 ? t : null));
+  if (error) return toast("Fehler: " + error.message);
+  toast(NEU.ziel === "mich" ? "Gespeichert, nur für Dich." : "Ist bei Claude – steht unter „In Arbeit“.");
+  NEU = { open:false, text:"", ziel:"hub", wann:"heute" }; $("#neuBtn").setAttribute("aria-expanded", false); neuZeichnen(); laden();
+}
+
+/* ---------- Sprachaufnahme (Neu oder Auftrag) ---------- */
+let REC = null, CHUNKS = [], RECSTART = 0, RECZIEL = null, ACTX = null, PTIMER = null, PMAX = 0;
+async function aufnahme(art, id){
+  const knopf = art === "neu" ? $("#recN") : document.getElementById("recA" + id);
+  const peg = art === "neu" ? $("#pegN") : document.getElementById("pegA" + id);
+  if (REC){ REC.stop(); if (knopf) knopf.textContent = "… wird gespeichert"; return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) return toast("Aufnahme geht in diesem Browser nicht – bitte das Mikrofon der Tastatur nutzen.");
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation:true, noiseSuppression:true, autoGainControl:true } });
+    RECZIEL = { art, id }; CHUNKS = []; RECSTART = Date.now(); PMAX = 0;
+    try { ACTX = new (window.AudioContext || window.webkitAudioContext)(); const an = ACTX.createAnalyser(); an.fftSize = 512;
+      ACTX.createMediaStreamSource(stream).connect(an); const buf = new Uint8Array(512); if (peg) peg.hidden = false;
+      PTIMER = setInterval(() => { an.getByteTimeDomainData(buf); let s = 0; for (const b of buf){ const v = (b-128)/128; s += v*v; }
+        const r = Math.sqrt(s/buf.length); PMAX = Math.max(PMAX, r); if (peg) peg.firstElementChild.style.width = Math.min(100, Math.round(r*400)) + "%"; }, 80); } catch(e){}
+    REC = new MediaRecorder(stream);
+    REC.ondataavailable = e => { if (e.data.size) CHUNKS.push(e.data); };
+    REC.onstop = () => aufnahmeSpeichern(stream);
+    REC.start();
+    if (knopf){ knopf.textContent = "■ Aufnahme beenden"; knopf.classList.add("rec"); }
+  } catch(e){ toast("Kein Mikrofon-Zugriff: " + e.message); }
+}
+async function aufnahmeSpeichern(stream){
+  stream.getTracks().forEach(t => t.stop());
+  if (PTIMER) clearInterval(PTIMER); try { ACTX && ACTX.close(); } catch(e){}
+  const sek = Math.round((Date.now() - RECSTART) / 1000), leise = PMAX < 0.02, z = RECZIEL;
+  REC = null; RECZIEL = null;
+  const typ = (CHUNKS[0] && CHUNKS[0].type) || "audio/mp4";
+  const blob = new Blob(CHUNKS, { type: typ });
+  const endung = typ.includes("webm") ? "webm" : (typ.includes("ogg") ? "ogg" : "m4a");
+  try {
+    let id = z.id;
+    if (z.art === "neu"){
+      const titel = "Sprachnachricht " + new Date().toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) + " (" + sek + " s)";
+      const row = neuRow(titel, "Sprachnachricht — Claude hört sie beim nächsten Lauf ab und schreibt den Inhalt hier hinein." + (leise ? "\n\nHinweis: Die Aufnahme war sehr leise." : ""));
+      row.kategorie = "sprachnachricht"; row.typ = "info";
+      const { data: a, error } = await sb.from("pilot_aufgaben").insert(row).select().single();
+      if (error) throw error; id = a.id;
+    }
+    const pfad = id + "/" + Date.now() + "_sprachnachricht." + endung;
+    const up = await sb.storage.from("pilot-anhaenge").upload(pfad, blob, { contentType: typ });
+    if (up.error) throw up.error;
+    await sb.from("pilot_anhaenge").insert({ aufgabe_id: id, pfad, dateiname: "sprachnachricht." + endung, mime: typ, groesse: blob.size, hochgeladen_von: "dirk" });
+    if (z.art === "auftrag"){
+      await verlauf(id, "AUFTRAG (Sprachnachricht, " + sek + " s, siehe Anhang)" + (leise ? " — Aufnahme war sehr leise" : "") + ".");
+      await setz(id, { entwurf_status: "arbeitet" }); AUFTRAG = null;
+      toast("Sprach-Auftrag ist bei Claude (" + sek + " s) – die Karte liegt unter „In Arbeit“.");
+    } else {
+      NEU = { open:false, text:"", ziel:"hub", wann:"heute" }; $("#neuBtn").setAttribute("aria-expanded", false); neuZeichnen();
+      toast("Sprachnachricht gespeichert (" + sek + " s)." + (leise ? " Sie war sehr leise." : ""));
+    }
+  } catch(e){ toast("Aufnahme konnte nicht gespeichert werden: " + (e.message || e)); }
+  laden();
+}
+
+start();
+</script>
+</body>
+</html>

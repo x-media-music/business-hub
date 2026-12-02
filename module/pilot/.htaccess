@@ -1,0 +1,11 @@
+# Business Pilot: Seite nie aus dem Browser-Cache zeigen (21.09.2026, #200)
+# Sonst zeigt Safari tagelang eine alte Fassung von index.html.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header unset Expires
+  </FilesMatch>
+</IfModule>
+<IfModule LiteSpeed>
+  CacheLookup off
+</IfModule>

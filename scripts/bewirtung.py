@@ -37,6 +37,18 @@ FIRMEN = {
 }
 ZAHLWEG = {"bar": "bar (Kasse)", "ec": "EC-/Girocard (Bank)"}
 
+# --- Geometrie des Unterschriftsblocks (Millimeter ab unterem Seitenrand, A4) -------------
+# FESTE Positionen: bh_signatur.py setzt Unterschriftsbild und Genehmigungsvermerk nach der
+# App-Freigabe als Overlay genau hierhin. Wird hier etwas verschoben, dort mitziehen.
+SEP_Y_MM = 84.0          # Trennlinie ueber dem Unterschriftsblock (Luft fuers Unterschriftsbild)
+SIG_LINE_Y_MM = 55.0     # Unterschriftslinie
+SIG_LABEL_Y_MM = 45.0    # Beschriftung unter der Linie
+SIG_X_MM = 120.0         # linker Rand Unterschriftsfeld
+SIG_W_MM = 65.0          # Breite Unterschriftsfeld (bis 15 mm vor dem rechten Rand)
+DATUM_X_MM = 25.0        # linker Rand "Ort, Datum"
+DATUM_W_MM = 70.0
+VERMERK_Y_MM = 34.0      # erste Zeile des elektronischen Genehmigungsvermerks
+
 
 def slug(s: str) -> str:
     s = re.sub(r"[^\w\s-]", "", s, flags=re.U).strip().replace(" ", "-")
@@ -47,6 +59,12 @@ def make_zusatzblatt(pdf_path: Path, a) -> None:
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import mm
     from reportlab.pdfgen import canvas
+
+    SEP_Y = SEP_Y_MM * mm
+    SIG_LINE_Y = SIG_LINE_Y_MM * mm
+    SIG_LABEL_Y = SIG_LABEL_Y_MM * mm
+    SIG_X, SIG_W = SIG_X_MM * mm, SIG_W_MM * mm
+    DATUM_X, DATUM_W = DATUM_X_MM * mm, DATUM_W_MM * mm
 
     c = canvas.Canvas(str(pdf_path), pagesize=A4)
     W, H = A4
@@ -87,14 +105,17 @@ def make_zusatzblatt(pdf_path: Path, a) -> None:
     field("Höhe der Aufwendungen:", a.betrag)
     field("Zahlweg:", ZAHLWEG.get(a.zahlweg.lower(), a.zahlweg))
 
-    y -= 8 * mm
-    c.line(x, y, W - 25 * mm, y)
-    y -= 16 * mm
+    # Trennlinie: normalerweise fest, bei ungewoehnlich langem Inhalt rutscht sie mit nach unten
+    sep_y = min(y - 8 * mm, SEP_Y)
+    c.line(x, sep_y, W - 25 * mm, sep_y)
+
+    # Unterschriftsblock: FESTE Position am Seitenfuss, unabhaengig vom Textfluss.
+    # Nur so kann bh_signatur.py den Stempel spaeter treffsicher setzen.
     c.setFont("Helvetica", 10)
-    c.drawString(x, y, "Ort, Datum")
-    c.drawString(x + 95 * mm, y, "Unterschrift Bewirtender")
-    c.line(x, y + 10 * mm, x + 70 * mm, y + 10 * mm)
-    c.line(x + 95 * mm, y + 10 * mm, W - 25 * mm, y + 10 * mm)
+    c.drawString(DATUM_X, SIG_LABEL_Y, "Ort, Datum")
+    c.drawString(SIG_X, SIG_LABEL_Y, "Unterschrift Bewirtender")
+    c.line(DATUM_X, SIG_LINE_Y, DATUM_X + DATUM_W, SIG_LINE_Y)
+    c.line(SIG_X, SIG_LINE_Y, SIG_X + SIG_W, SIG_LINE_Y)
 
     c.setFont("Helvetica-Oblique", 8)
     c.drawString(x, 18 * mm, "Automatisch erzeugt vom x-media Business-Hub. Beleg (Rechnung) ist auf den Folgeseiten beigefügt.")

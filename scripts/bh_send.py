@@ -7,6 +7,8 @@ Dirk gibt in der App frei (dirk_entscheidung='freigegeben'); DIESES Script
 liefert die freigegebenen, noch nicht ausgelieferten Belege aus:
   - firma=music -> Mail an die passende DATEV-Uploadmail (via send_email.py)
   - firma=event -> PDF-Kopie in den passenden Dropbox-Ordner
+  - firma=event, per SEPA-Lauf bezahlt (dirk_entscheidung='sepa_exportiert')
+      -> Dropbox/XE bezahlte Eingangsrechnungen, danach 'sepa_abgelegt' (seit 04.10.2026)
 
 Idempotent: Marker ist bh_belege.verarbeitet_am (NULL = noch nicht ausgeliefert).
 Nach Erfolg: verarbeitet_am=now + bh_protokoll-Eintrag.
@@ -18,7 +20,7 @@ Nur Vorbereiten ist frei; der Versand ist durch die App-Freigabe gedeckt
 (= das OWNER-GATE im neuen Modell).
 """
 from __future__ import annotations
-import os, sys, json, ssl, glob, hashlib, subprocess, urllib.request, urllib.parse
+import os, re, sys, json, ssl, glob, shutil, hashlib, subprocess, urllib.request, urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -200,11 +202,77 @@ def send_event(row, pdf_bytes, dry) -> tuple[bool, str]:
     dest.write_bytes(pdf_bytes)
     return True, f"-> Dropbox/{ordner}/{dest.name}"
 
+# ---------------------------------------------------------------------------
+# SEPA-bezahlte event-Rechnungen ablegen (seit 04.10.2026, Dirk: „Die bezahlten Belege
+# gehören in den Ordner XE bezahlte Eingangsrechnungen“).
+# Ablauf in der App: „Zahlung vormerken“ (Beleg -> archiviert, sepa_vorgemerkt) -> SEPA-Lauf
+# abschließen (-> sepa_exportiert). Hier: PDF nach XE bezahlte Eingangsrechnungen,
+# dann dirk_entscheidung='sepa_abgelegt'. Idempotent über diesen Wert.
+# Lag die Rechnung früher schon in „XE offene Eingangsrechnungen“ (alte Freigabe),
+# wird DIESE Datei verschoben statt eine zweite Kopie anzulegen.
+# ---------------------------------------------------------------------------
+SEPA_ZIEL = "XE bezahlte Eingangsrechnungen"
+
+def sepa_ablage(dry: bool) -> None:
+    st, rows = sb("GET", "/rest/v1/bh_belege?select=id,firma,typ,absender_name,absender_email,rechnungsnummer,"
+                  "rechnungsdatum,created_at,pdf_storage_path,notizen,verarbeitet_am"
+                  "&firma=eq.event&dirk_entscheidung=eq.sepa_exportiert&order=created_at")
+    if not isinstance(rows, list):
+        print("SEPA-Ablage: Fehler beim Laden:", rows); return
+    if not rows:
+        print("SEPA-Ablage: nichts abzulegen."); return
+    base = dropbox_event_base()
+    ziel = base / SEPA_ZIEL if base else None
+    if not ziel or not ziel.is_dir():
+        print(f"SEPA-Ablage: ⚠ {len(rows)} bezahlte Rechnung(en) warten — Ordner "
+              f"'{SEPA_ZIEL}' nicht erreichbar (Dropbox nicht gemountet?). Nichts verändert.")
+        return
+    print(f"SEPA-Ablage: {len(rows)} per SEPA bezahlte Rechnung(en){' (DRY-RUN)' if dry else ''}")
+    for row in rows:
+        rg = row.get("rechnungsnummer") or row["id"][:8]
+        # Empfänger aus der Zahlung = sauberer Name für den Dateinamen (Absender ist oft nur eine Mailadresse)
+        _, zs = sb("GET", f"/rest/v1/bh_zahlungen?select=empfaenger,lauf_id&beleg_id=eq.{row['id']}&status=eq.exportiert&limit=1")
+        z = zs[0] if isinstance(zs, list) and zs else {}
+        namensrow = dict(row, absender_name=z.get("empfaenger") or row.get("absender_name"))
+        alt = None
+        m = re.search(r"Dropbox/XE offene Eingangsrechnungen/([^|]+?\.pdf)", row.get("notizen") or "")
+        if m and base:
+            kand = base / "XE offene Eingangsrechnungen" / m.group(1).strip()
+            if kand.is_file(): alt = kand
+        dest = ziel / (alt.name if alt else clean_name(namensrow))
+        if dest.exists():
+            stem, n = dest.stem, 2
+            while dest.exists():
+                dest = ziel / f"{stem}_{n}.pdf"; n += 1
+        wie = "verschoben aus XE offene Eingangsrechnungen" if alt else "abgelegt"
+        if dry:
+            print(f"  [DRY] {rg:14} -> Dropbox/{SEPA_ZIEL}/{dest.name} ({wie})"); continue
+        try:
+            if alt:
+                shutil.move(str(alt), str(dest))
+            else:
+                if not row.get("pdf_storage_path"):
+                    print(f"  ⚠ {rg}: kein PDF im Storage — übersprungen"); continue
+                dest.write_bytes(storage_download(row["pdf_storage_path"]))
+        except Exception as e:
+            print(f"  ❌ {rg}: {e}"); continue
+        st_, cur = sb("GET", f"/rest/v1/bh_belege?select=notizen&id=eq.{row['id']}")
+        old = (cur[0].get("notizen") if isinstance(cur, list) and cur else "") or ""
+        patch = {"dirk_entscheidung": "sepa_abgelegt",
+                 "notizen": (old + f" | SEPA bezahlt -> Dropbox/{SEPA_ZIEL}/{dest.name} ({wie}) {now_iso()[:16]}").strip(" |")}
+        if not row.get("verarbeitet_am"):
+            patch["verarbeitet_am"] = now_iso()
+        sb("PATCH", f"/rest/v1/bh_belege?id=eq.{row['id']}", patch)
+        protokoll(row["id"], "verschoben", {"quelle": "bh_send/sepa", "ziel": f"Dropbox/{SEPA_ZIEL}/{dest.name}",
+                                            "wie": wie, "lauf_id": z.get("lauf_id")})
+        print(f"  ✅ event {rg:14} -> Dropbox/{SEPA_ZIEL}/{dest.name} ({wie})")
+
 def main():
     dry = "--dry-run" in sys.argv
+    sepa_ablage(dry)
     freigabe_in = "(" + ",".join(FREIGABE_WERTE) + ")"
-    st, alle = sb("GET", "/rest/v1/bh_belege?select=id,firma,absender_name,absender_email,rechnungsnummer,"
-                  "rechnungsdatum,created_at,"
+    st, alle = sb("GET", "/rest/v1/bh_belege?select=id,firma,typ,absender_name,absender_email,rechnungsnummer,"
+                  "rechnungsdatum,created_at,pdf_hash,"
                   "betrag_brutto,datev_kategorie,datev_email,dropbox_ordner,pdf_storage_path,zahlungsstatus,"
                   "dirk_entscheidung,dirk_entschieden_am"
                   f"&dirk_entscheidung=in.{freigabe_in}&verarbeitet_am=is.null&order=firma")
@@ -238,6 +306,23 @@ def main():
             pdf = storage_download(row["pdf_storage_path"])
         except Exception as e:
             print(f"  ⚠ {rg}: PDF-Download-Fehler {e}"); fail += 1; continue
+
+        # Bewirtungsbelege: Unterschrift + elektronischen Genehmigungsvermerk aufbringen.
+        # Erst NACH Dirks App-Freigabe — die Freigabe IST der Genehmigungsakt (BMF 30.06.2021).
+        # Das Original im Storage bleibt unangetastet; gestempelt wird nur die Kopie, die rausgeht.
+        stempel_vermerk = None
+        if str(row.get("typ") or "").lower() == "bewirtung":
+            try:
+                from bh_signatur import stempeln
+                pdf, stempel_vermerk = stempeln(pdf, row)
+                print(f"    ✍️  {rg}: {stempel_vermerk}")
+            except Exception as e:
+                print(f"  ❌ {rg}: Stempel fehlgeschlagen ({e}) — NICHT ausgeliefert. "
+                      f"Ein Bewirtungsbeleg geht nur mit Unterschrift + Firmenstempel + "
+                      f"Genehmigungsvermerk raus (Regel 03_buchhaltung.md, 21.09.2026)")
+                fail += 1
+                continue
+
         if row.get("firma") == "event":
             ok, msg = send_event(row, pdf, dry)
             aktion = "verschoben"
@@ -246,8 +331,13 @@ def main():
             aktion = "versendet"
         print(f"  {'✅' if ok else '❌'} {row.get('firma'):5} {rg:14} {msg}")
         if ok and not dry:
-            mark_done(row["id"], f"Hub ausgeliefert {msg}")
-            protokoll(row["id"], aktion, {"quelle": "bh_send", "ziel": msg, "box": row.get("datev_kategorie") or row.get("dropbox_ordner")})
+            mark_done(row["id"], f"Hub ausgeliefert {msg}"
+                                 + (f" · Signatur: {stempel_vermerk}" if stempel_vermerk else ""))
+            det = {"quelle": "bh_send", "ziel": msg,
+                   "box": row.get("datev_kategorie") or row.get("dropbox_ordner")}
+            if stempel_vermerk:
+                det["signatur"] = stempel_vermerk
+            protokoll(row["id"], aktion, det)
             done += 1
         elif not ok:
             fail += 1

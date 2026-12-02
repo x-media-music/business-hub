@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-title" content="Business Pilot">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Business Pilot</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243347; --line:#334155;
+    --txt:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8;
+    --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --violet:#a78bfa;
+    --kat-t:#38bdf8; --kat-b:#0b2b3a; --kat-l:#0e5a7a;
+    --amb-t:#f59e0b; --amb-b:#3a2c0b; --amb-l:#7a5410;
+    --rot-t:#fca5a5; --rot-b:#3a1010; --rot-l:#7a2b2b;
+    --vio-t:#a78bfa; --vio-b:#241d3a; --vio-l:#4c3a7a;
+    --schatten:0 8px 24px rgba(0,0,0,.4);
+  }
+  :root[data-theme="hell"]{
+    --bg:#f1f5f9; --card:#ffffff; --card2:#f8fafc; --line:#dbe3ec;
+    --txt:#0f172a; --muted:#5b6b80; --accent:#0284c7;
+    --green:#15803d; --red:#dc2626; --amber:#b45309; --violet:#6d28d9;
+    --kat-t:#0369a1; --kat-b:#e0f2fe; --kat-l:#bae6fd;
+    --amb-t:#b45309; --amb-b:#fef3c7; --amb-l:#fcd34d;
+    --rot-t:#b91c1c; --rot-b:#fee2e2; --rot-l:#fca5a5;
+    --vio-t:#6d28d9; --vio-b:#ede9fe; --vio-l:#c4b5fd;
+    --schatten:0 8px 24px rgba(15,23,42,.12);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+       background:var(--bg);color:var(--txt);padding-bottom:60px}
+  a{color:var(--accent)}
+  header{position:sticky;top:0;z-index:20;background:var(--bg);backdrop-filter:blur(8px);
+         border-bottom:1px solid var(--line);padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
+  .htop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{font-weight:700;font-size:17px;letter-spacing:.3px}
+  .brand small{color:var(--muted);font-weight:500;display:block;font-size:11.5px}
+  .hbtn{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;
+        padding:7px 11px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+  .hbtn:active{transform:scale(.96)}
+  .wrap{max-width:760px;margin:0 auto;padding:14px 12px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;
+       text-align:center;cursor:pointer;text-decoration:none;color:var(--txt)}
+  .kpi b{display:block;font-size:19px}
+  .kpi span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .kpi.on{outline:2px solid var(--accent)}
+  .tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tab{white-space:nowrap;background:var(--card);border:1px solid var(--line);color:var(--muted);
+       border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;font-weight:600}
+  .tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .wartet{opacity:.6;filter:grayscale(.7);border-left:3px dashed var(--line);padding-left:10px;margin:6px 0 14px}
+  .wartet:hover{opacity:.9}
+  .gh.ext{color:var(--muted);margin-top:22px;border-top:1px dashed var(--line);padding-top:12px}
+  .nr{font-weight:700;color:var(--accent);margin-right:2px}
+  .card.ueberfaellig{border-color:var(--rot-l)}
+  .who{font-weight:700;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+  .who.done{text-decoration:line-through;color:var(--muted)}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 2px}
+  .bdg{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .bdg.faellig{color:var(--amb-t);border-color:var(--amb-l);background:var(--amb-b)}
+  .bdg.rot{color:var(--rot-t);border-color:var(--rot-l);background:var(--rot-b)}
+  .bdg.kat{color:var(--kat-t);border-color:var(--kat-l);background:var(--kat-b)}
+  .bdg.dirk{color:var(--vio-t);border-color:var(--vio-l);background:var(--vio-b)}
+  .notiz{font-size:12.5px;color:var(--txt);margin-top:8px;line-height:1.5;white-space:pre-wrap;
+         max-height:0;overflow:hidden;transition:max-height .25s}
+  .notiz.open{max-height:1400px;overflow:auto}
+  .toglink{font-size:12.5px;color:var(--accent);cursor:pointer;margin-top:8px;display:inline-block;
+           background:none;border:none;padding:6px 0;font-family:inherit}
+  .verlauf{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+  .vz{font-size:12.5px;color:var(--txt);line-height:1.45;margin-bottom:7px}
+  .vz b{color:var(--muted);font-weight:600}
+  .vz.neu{color:var(--amber)}
+  .note{width:100%;min-height:52px;background:var(--card2);border:1px solid var(--line);color:var(--txt);
+        border-radius:8px;padding:9px;font-size:14px;margin-top:8px;font-family:inherit;resize:vertical}
+  input,select{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;
+               padding:10px;font-size:14px;font-family:inherit;width:100%}
+  .btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .btn{flex:1 1 auto;min-width:104px;background:var(--card2);border:1px solid var(--line);color:var(--txt);
+       border-radius:9px;padding:11px 10px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn:active{transform:scale(.97)}
+  .btn.prim{background:var(--green);border-color:var(--green);color:#fff}
+  .btn.acc{background:var(--accent);border-color:var(--accent);color:#fff}
+  .row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;
+       margin-bottom:7px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+  .row:active{background:var(--card2)}
+  .row .dt{flex:0 0 52px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.3;padding-top:1px}
+  .row.spaet .dt{color:var(--rot-t)}
+  .row .tt{flex:1;min-width:0;font-size:14px;line-height:1.35;overflow:hidden;
+           display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .row .zz{flex:0 0 auto;font-size:11px;color:var(--muted);display:flex;gap:5px;align-items:center}
+  .row .pt{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+  .row .pt.hoch{background:var(--red)}
+  .suche{margin-bottom:12px}
+  .gh{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);
+      font-weight:700;margin:18px 2px 8px;display:flex;gap:8px;align-items:center}
+  .gh span{background:var(--card2);border:1px solid var(--line);border-radius:999px;
+           padding:1px 8px;font-size:11px;letter-spacing:0}
+  .btn.del{color:var(--rot-t)}
+  .btn.del.scharf{background:var(--red);border-color:var(--red);color:#fff}
+  .xbtn{background:none;border:none;color:var(--rot-t);font-size:13px;cursor:pointer;padding:0 4px}
+  .leer{text-align:center;color:var(--muted);padding:40px 10px;font-size:14px}
+  .lbl{font-size:12px;color:var(--muted);margin:12px 0 5px;display:block;text-transform:uppercase;letter-spacing:.5px}
+  #login{max-width:360px;margin:60px auto;padding:20px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--card2);
+         border:1px solid var(--line);border-radius:10px;padding:11px 16px;font-size:13.5px;z-index:60;
+         box-shadow:var(--schatten)}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  /* Anhaenge / Entwurfs-Vorschau (#200, 21.09.2026) */
+  .anh{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+  .anhk{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:6px}
+  .anhk b{color:var(--txt);font-weight:600;overflow-wrap:anywhere}
+  .anhk a,.anhk button{font-size:12px;color:var(--accent);background:none;border:none;padding:0;cursor:pointer;font-family:inherit}
+  .mailkopf{font-size:13px;line-height:1.5;background:var(--card2);border:1px solid var(--line);
+            border-radius:8px 8px 0 0;border-bottom:none;padding:7px 10px;overflow-wrap:anywhere}
+  .mailkopf b{color:var(--muted);font-weight:600}
+  iframe.entwurf{width:100%;height:320px;border:1px solid var(--line);border-radius:0 0 8px 8px;
+                 background:#fff;display:block}
+  iframe.entwurf.gross{height:75vh}
+  .anh embed{width:100%;height:420px;border:1px solid var(--line);border-radius:8px}
+  .anh img{max-width:100%;max-height:360px;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;display:block}
+  .anh audio{width:100%}
+  .anhlade{font-size:12px;color:var(--muted);padding:6px 0}
+</style>
+</head>
+<body>
+
+<div id="login" hidden>
+  <div class="brand" style="margin-bottom:14px">Business Pilot <small>x-media · Anmelden</small></div>
+  <input id="mail" type="email" placeholder="E-Mail" autocomplete="username">
+  <div style="height:8px"></div>
+  <input id="pw" type="password" placeholder="Passwort" autocomplete="current-password">
+  <div class="btns"><button class="btn acc" id="loginBtn">Anmelden</button></div>
+  <div class="hint" id="loginMsg"></div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div class="htop">
+      <div class="brand">Business Pilot <small id="stand">lädt …</small></div>
+      <div style="display:flex;gap:6px">
+        <button class="hbtn" style="background:var(--accent);color:#fff;font-weight:700" id="neuBtn">+ Neu</button>
+        <button class="hbtn" id="refreshBtn" title="Liste neu laden">⟳</button>
+        <a class="hbtn" href="https://buchhaltung.xmedia24.com" target="_blank">→ Belege</a>
+        <button class="hbtn" id="theme" title="Hell / Dunkel">☀︎</button>
+        <button class="hbtn" id="logout">Abmelden</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi" data-tab="ueberfaellig"><b id="kpi1">–</b><span>überfällig</span></div>
+      <div class="kpi" data-tab="woche"><b id="kpi2">–</b><span>7 Tage</span></div>
+      <div class="kpi" data-tab="dirk"><b id="kpi3">–</b><span>bei mir</span></div>
+      <a class="kpi" id="kBelege" href="https://buchhaltung.xmedia24.com" target="_blank"><b id="kpi4">–</b><span>Belege</span></a>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-tab="freigabe">🚦 Freigaben <b id="kfrei"></b></button>
+      <button class="tab" data-tab="heute">Heute</button>
+      <button class="tab" data-tab="woche">Diese Woche</button>
+      <button class="tab" data-tab="dirk">Ball bei mir</button>
+      <button class="tab" data-tab="claude">🤖 Bei Claude <b id="kclaude"></b></button>
+      <button class="tab" data-tab="besprechen">Besprechen</button>
+      <button class="tab" data-tab="meins">Meins</button>
+      <button class="tab" data-tab="alle">Alle offenen</button>
+      <button class="tab" data-tab="zuruf">+ Zuruf</button>
+      <button class="tab" data-tab="erledigt">Erledigt &amp; gelöscht</button>
+    </div>
+
+    <input class="suche" id="suche" type="search" placeholder="Suchen … Nummer (z. B. 294), Titel, Notiz, Bezug" oninput="zeichne()">
+    <div id="schnell" style="display:flex;gap:8px;margin-bottom:6px">
+      <button class="btn acc" id="recBtn" style="flex:2">🎤 Sprachnachricht</button>
+      <button class="btn" id="mailBtn" style="flex:1">✉️ Mail-Auftrag</button>
+    </div>
+    <div id="pegelbox" hidden style="margin-bottom:14px">
+      <div style="height:10px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden">
+        <div id="pegel" style="height:100%;width:0%;background:var(--green);transition:width .08s"></div>
+      </div>
+      <div class="hint" id="pegeltext">Sprich normal laut — der Balken muss deutlich ausschlagen.</div>
+    </div>
+    <div class="tabs" id="kats"></div>
+    <div id="liste"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL = "https://hsvpjtpzsnfdpibdkxut.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzdnBqdHB6c25mZHBpYmRreHV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0NDUzMjIsImV4cCI6MjA5MDAyMTMyMn0.dcxdX7TDrr2X1Atk_Oaw7V-D6d4GD2auRKZx0TL4xOk";
+const sb = window.supabase.createClient(SB_URL, SB_KEY);
+
+const VERSION = "06.10.c";   // sichtbar im Kopf — zeigt, welcher Stand im Browser laeuft
+const NICHT_CLAUDE = x => x.ball_bei !== "claude";   // Claudes Aufgaben stehen nur im Reiter „Bei Claude"
+let TAB = "freigabe", AUFG = [], VERL = {}, ANH = {}, OFFEN = new Set(), KAT = "";
+
+/* Hell/Dunkel — Wunsch bleibt auf diesem Geraet gespeichert */
+function themaSetzen(w){
+  document.documentElement.setAttribute("data-theme", w === "hell" ? "hell" : "dunkel");
+  const b = document.getElementById("theme");
+  if (b) b.textContent = w === "hell" ? "☾" : "☀︎";
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", w === "hell" ? "#f1f5f9" : "#0f172a");
+  try { localStorage.setItem("pilot-thema", w); } catch(e){}
+}
+(function(){ let w = "dunkel"; try { w = localStorage.getItem("pilot-thema") || "dunkel"; } catch(e){}
+  document.documentElement.setAttribute("data-theme", w); })();
+const $ = s => document.querySelector(s);
+const heute = () => new Date().toISOString().slice(0,10);
+const plus = d => { const t = new Date(); t.setDate(t.getDate()+d); return t.toISOString().slice(0,10); };
+const esc = s => (s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function toast(t){ const e=document.createElement("div"); e.className="toast"; e.textContent=t;
+  document.body.appendChild(e); setTimeout(()=>e.remove(), 2200); }
+
+/* ---------------------------------------------------------------- Login */
+async function start(){
+  const { data } = await sb.auth.getSession();
+  if (data.session){ $("#login").hidden = true; $("#app").hidden = false; laden(); }
+  else { $("#login").hidden = false; $("#app").hidden = true; }
+}
+$("#loginBtn").onclick = async () => {
+  $("#loginMsg").textContent = "…";
+  const { error } = await sb.auth.signInWithPassword({ email: $("#mail").value.trim(), password: $("#pw").value });
+  $("#loginMsg").textContent = error ? ("Anmeldung fehlgeschlagen: " + error.message) : "";
+  if (!error) start();
+};
+$("#pw").addEventListener("keydown", e => { if (e.key === "Enter") $("#loginBtn").click(); });
+$("#logout").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+$("#theme").onclick = () => themaSetzen(
+  document.documentElement.getAttribute("data-theme") === "hell" ? "dunkel" : "hell");
+(function(){ let w = "dunkel"; try { w = localStorage.getItem("pilot-thema") || "dunkel"; } catch(e){}
+  themaSetzen(w); })();
+
+/* ------------------------------------------------- Entwurfsschutz (16.09.2026)
+   Ein getippter Kommentar lebte bis zum Klick auf "Absenden" nur im DOM. Jeder
+   Button, der laden() aufruft, hat das Textfeld neu gezeichnet und den Text
+   damit geloescht (Fall Goetz Buam / TSV Weiler, 15.09.2026: Text + Anhang
+   zusammen abgeschickt -> Text weg). Zwei Sicherungen:
+   1) entwurfSichern() legt jeden Tastenanschlag in localStorage ab und
+      entwurfHolen() stellt ihn nach dem Neuzeichnen wieder her.
+   2) kommentarStill() speichert einen vorhandenen Text in die Datenbank,
+      BEVOR eine Aktion die Liste neu laedt.                                   */
+const ENTWURF_KEY = id => "pilot-entwurf-" + id;
+function entwurfSichern(id, text){
+  try { text ? localStorage.setItem(ENTWURF_KEY(id), text) : localStorage.removeItem(ENTWURF_KEY(id)); } catch(e){}
+}
+function entwurfHolen(id){
+  try { return localStorage.getItem(ENTWURF_KEY(id)) || ""; } catch(e){ return ""; }
+}
+function entwuerfeWiederherstellen(){
+  document.querySelectorAll("textarea.note[id^='kom']").forEach(el => {
+    const id = el.id.slice(3);
+    if (!el.value) el.value = entwurfHolen(id);
+  });
+}
+/* Speichert einen offenen Kommentar still weg. Gibt true zurueck, wenn etwas
+   gespeichert wurde — damit der Aufrufer den Hinweis im Toast mitnehmen kann. */
+async function kommentarStill(id){
+  const el = document.getElementById("kom" + id);
+  const text = (el ? el.value : entwurfHolen(id)).trim();
+  if (!text) return false;
+  try {
+    const { error } = await sb.from("pilot_verlauf").insert({ aufgabe_id: id, autor: "dirk", text });
+    if (error){ toast("Kommentar konnte nicht gespeichert werden: " + error.message); return false; }
+  } catch(e){ toast("Kommentar konnte nicht gespeichert werden."); return false; }
+  if (el) el.value = "";
+  entwurfSichern(id, "");
+  return true;
+}
+
+/* ---------------------------------------------------------------- Laden */
+async function laden(){
+  const { data: a, error } = await sb.from("pilot_aufgaben").select("*")
+        .order("faellig", { ascending: true, nullsFirst: false }).order("id");
+  if (error){ toast("Fehler: " + error.message); return; }
+  AUFG = a || [];
+  const { data: v } = await sb.from("pilot_verlauf").select("*").order("erstellt_am");
+  VERL = {}; (v||[]).forEach(e => { (VERL[e.aufgabe_id] = VERL[e.aufgabe_id] || []).push(e); });
+  const { data: an, error: anErr } = await sb.from("pilot_anhaenge").select("*").order("erstellt_am", { ascending: false });
+  if (anErr) toast("Anhänge konnten nicht geladen werden: " + anErr.message);
+  ANH = {}; (an||[]).forEach(x => { (ANH[x.aufgabe_id] = ANH[x.aufgabe_id] || []).push(x); });
+
+  const offen = AUFG.filter(x => x.status === "offen" || x.status === "warten");
+  $("#kpi1").textContent = offen.filter(x => NICHT_CLAUDE(x) && x.faellig && x.faellig < heute()).length;
+  $("#kpi2").textContent = offen.filter(x => NICHT_CLAUDE(x) && x.faellig && x.faellig >= heute() && x.faellig <= plus(7)).length;
+  $("#kpi3").textContent = offen.filter(x => x.ball_bei === "dirk").length;
+  { const c = offen.filter(x => x.ball_bei === "claude").length; $("#kclaude").textContent = c ? "(" + c + ")" : "";
+    const n = offen.filter(x => x.kategorie === "freigabe" && x.ball_bei === "dirk").length; $("#kfrei").textContent = n ? "(" + n + ")" : ""; }
+  $("#stand").textContent = offen.length + " offen · Stand " + new Date().toLocaleDateString("de-DE") + " · v" + VERSION;
+  sb.from("bh_belege").select("id", { count: "exact", head: true })
+    .in("status", ["warte_bestaetigung","klassifiziert","eingegangen"])
+    .then(r => { $("#kpi4").textContent = (r.count ?? "–"); }).catch(()=>{});
+  zeichne();
+}
+
+document.querySelectorAll(".kpi[data-tab]").forEach(k => k.onclick = () => setTab(k.dataset.tab));
+$("#tabs").onclick = e => { if (e.target.dataset.tab) setTab(e.target.dataset.tab); };
+function setTab(t){
+  TAB = t;
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.tab === t));
+  zeichne();
+}
+
+/* ---------------------------------------------------------------- Zeichnen */
+/* Wrapper: nach JEDEM Neuzeichnen die offenen Kommentar-Entwuerfe zurueckholen
+   (zeichneIntern hat mehrere Ausstiege, deshalb hier gebuendelt). */
+function zeichne(){
+  const r = zeichneIntern();
+  entwuerfeWiederherstellen();
+  anhaengeFuellen();
+  return r;
+}
+function zeichneIntern(){
+  if (TAB === "zuruf"){ $("#kats").innerHTML = ""; return zurufFormular(); }
+  const q = ($("#suche") && $("#suche").value || "").trim().toLowerCase();
+  let offen = AUFG.filter(x => x.status === "offen" || x.status === "warten");
+  let rows;
+  if (TAB === "meins")        rows = offen.filter(x => x.ebene === "eigen");
+  else if (TAB === "besprechen") rows = offen.filter(x => x.treffen);
+  else if (TAB === "heute")   rows = offen.filter(x => NICHT_CLAUDE(x) && x.faellig === heute());
+  else if (TAB === "woche")   rows = offen.filter(x => NICHT_CLAUDE(x) && x.faellig && x.faellig > heute() && x.faellig <= plus(7));
+  else if (TAB === "dirk")    rows = offen.filter(x => x.ball_bei === "dirk");
+  else if (TAB === "freigabe") rows = offen.filter(x => x.kategorie === "freigabe" && x.ball_bei === "dirk").sort((a,b) => a.id - b.id);
+  else if (TAB === "erledigt")rows = AUFG.filter(x => x.status === "erledigt" || x.status === "verworfen")
+                                        .sort((a,b) => (b.erledigt_am||"").localeCompare(a.erledigt_am||"")).slice(0,60);
+  else if (TAB === "ueberfaellig") rows = offen.filter(x => NICHT_CLAUDE(x) && x.faellig && x.faellig < heute());
+  else if (TAB === "claude")  rows = offen.filter(x => x.ball_bei === "claude");
+  else                        rows = offen;
+  const katsVorhanden = [...new Set(offen.map(x => x.kategorie).filter(Boolean))].sort();
+  const kbox = $("#kats");
+  if (TAB === "zuruf"){ kbox.innerHTML = ""; }
+  else {
+    kbox.innerHTML = [["", "alle Bereiche"]].concat(katsVorhanden.map(k => [k, k]))
+      .map(([v, l]) => `<button class="tab ${KAT === v ? "on" : ""}" onclick="katSetzen('${v}')">${l}</button>`).join("");
+  }
+  if (KAT) rows = rows.filter(x => x.kategorie === KAT);
+  if (/^#?\d+$/.test(q)) rows = (TAB === "erledigt" ? AUFG : offen).filter(x => String(x.id) === q.replace("#",""));
+  else if (q) rows = rows.filter(x => ((x.titel || "") + " " + (x.beschreibung || "") + " " +
+                                  (x.bezug || "") + " " + (x.kategorie || "")).toLowerCase().includes(q));
+  const spaetN = offen.filter(x => NICHT_CLAUDE(x) && x.faellig && x.faellig < heute()).length;
+  const hinweis = (TAB === "heute" && spaetN)
+    ? `<button class="toglink" style="margin:0 0 10px" onclick="setTab('ueberfaellig')">
+         ⚠︎ Außerdem ${spaetN} überfällig — anzeigen</button>` : "";
+  if (!rows.length){
+    $("#liste").innerHTML = hinweis +
+      `<div class="leer">${TAB === "heute" ? "Für heute steht nichts an. 👍" : "Nichts hier. 👍"}</div>`;
+    return;
+  }
+  if (TAB === "besprechen"){
+    const wer = [...new Set(rows.map(x => x.treffen))].sort();
+    $("#liste").innerHTML = wer.length
+      ? wer.map(w => `<div class="gh">mit ${w} <span>${rows.filter(x => x.treffen === w).length}</span></div>`
+             + rows.filter(x => x.treffen === w).map(karte).join("")).join("")
+      : '<div class="leer">Noch nichts zu besprechen.<br><br>Beim Anlegen oder unter ✏️ Ändern<br>ein Stichwort bei „Besprechen mit" eintragen.</div>';
+    return;
+  }
+  if (TAB === "erledigt" || TAB === "dirk" || TAB === "meins" || TAB === "freigabe" || TAB === "claude"){
+    $("#liste").innerHTML = hinweis + rows.map(karte).join("");
+    return;
+  }
+  const grp = [
+    ["Du bist dran",          rows.filter(x => x.ball_bei === "dirk")],
+    ["Claude arbeitet daran", rows.filter(x => x.ball_bei === "claude")],
+    ["Warten auf andere",     rows.filter(x => x.ball_bei !== "dirk" && x.ball_bei !== "claude")]
+  ];
+  $("#liste").innerHTML = hinweis + grp.filter(g => g[1].length)
+    .map(g => g[0] === "Warten auf andere"
+      ? `<div class="gh ext">⏳ ${g[0]} <span>${g[1].length}</span></div><div class="wartet">${g[1].map(karte).join("")}</div>`
+      : `<div class="gh">${g[0]} <span>${g[1].length}</span></div>` + g[1].map(karte).join(""))
+    .join("");
+}
+
+function karte(a){
+  const spaet = a.faellig && a.faellig < heute() && a.status !== "erledigt";
+  const v = VERL[a.id] || [];
+  const neue = v.filter(e => e.autor === "dirk" && !e.gelesen_am).length;
+  if (!OFFEN.has(a.id) && TAB !== "freigabe" && !/^#?\d+$/.test(($("#suche") && $("#suche").value || "").trim())) return zeileKompakt(a, spaet, neue);
+  const dat = a.faellig ? new Date(a.faellig).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}) : "ohne Datum";
+  return `
+  <div class="card ${spaet ? "ueberfaellig" : ""}" id="c${a.id}">
+    <div class="who ${a.status === "erledigt" ? "done" : ""}" onclick="auf(${a.id})"
+         style="cursor:pointer"><span class="nr">#${a.id}</span> ${esc(a.titel)}</div>
+    <div class="badges">
+      <span class="bdg ${spaet ? "rot" : "faellig"}">${dat}</span>
+      ${a.kategorie ? `<span class="bdg kat">${esc(a.kategorie)}</span>` : ""}
+      ${a.ball_bei === "dirk" ? '<span class="bdg dirk">Ball bei mir</span>' : `<span class="bdg">${esc(a.ball_bei)}</span>`}
+      ${a.prioritaet === "hoch" ? '<span class="bdg rot">wichtig</span>' : ""}
+      ${neue ? `<span class="bdg dirk">${neue} × wartet auf Claude</span>` : ""}
+      ${a.ebene === "eigen" ? '<span class="bdg">nur für mich</span>' : ""}
+      ${a.treffen ? `<span class="bdg dirk">mit ${esc(a.treffen)}</span>` : ""}
+    </div>
+    ${a.bezug ? `<div class="vz"><b>Bezug:</b> ${esc(a.bezug)}</div>` : ""}
+    ${a.beschreibung ? `<button class="toglink" onclick="tog(${a.id})">Details anzeigen ▾</button>
+       <div class="notiz" id="n${a.id}">${esc(a.beschreibung)}</div>` : ""}
+    ${v.length ? `<div class="verlauf">${v.map(e => `<div class="vz ${e.autor==="dirk"&&!e.gelesen_am?"neu":""}">
+        <b>${e.erstellt_am.slice(8,10)}.${e.erstellt_am.slice(5,7)}. ${e.autor === "dirk" ? "ich" : "Claude"}:</b>
+        ${esc(e.text)}${e.autor === "dirk" && !e.gelesen_am
+          ? ` <button class="xbtn" onclick="kommentarWeg(${e.id})" title="zurücknehmen">✕</button>` : ""}
+        </div>`).join("")}</div>` : ""}
+    ${anhangBlock(a)}
+    <textarea class="note" id="kom${a.id}" placeholder="Dazu sagen … (Claude liest das)"
+              oninput="entwurfSichern(${a.id}, this.value)"></textarea>
+    <div class="btns">
+      <button class="btn acc" onclick="kommentar(${a.id})">Absenden</button>
+      ${a.status === "offen" || a.status === "warten"
+        ? `<button class="btn prim" onclick="fertig(${a.id})">Erledigt</button>
+           <button class="btn" onclick="schieben(${a.id},7)">+1 Woche</button>
+           <button class="btn" onclick="ball(${a.id},'${a.ball_bei === "dirk" ? "claude" : "dirk"}')">
+             ${a.ball_bei === "dirk" ? "→ an Claude" : "→ zu mir"}</button>`
+        : `<button class="btn" onclick="wiederauf(${a.id})">Wieder öffnen</button>`}
+      <button class="btn" onclick="bearbeiten(${a.id})">✏️ Ändern</button>
+      <button class="btn" onclick="document.getElementById('f${a.id}').click()">📎 Anhang + Text</button>
+      <button class="btn del" id="d${a.id}" onclick="loeschen(${a.id})">🗑 Löschen</button>
+      <input type="file" id="f${a.id}" hidden onchange="hochladen(${a.id}, this)">
+    </div>
+  </div>`;
+}
+function zeileKompakt(a, spaet, neue){
+  const d = a.faellig
+    ? a.faellig.slice(8,10) + "." + a.faellig.slice(5,7) + "."
+    : "—";
+  return `<div class="row ${spaet ? "spaet" : ""}" onclick="auf(${a.id})">
+    <div class="dt">${d}</div>
+    <div class="tt"><span class="nr">#${a.id}</span> ${esc(a.titel)}</div>
+    <div class="zz">
+      ${a.treffen ? "👥" : ""}${a.ebene === "eigen" ? "🔒" : ""}${neue ? "💬" : ""}${
+        (ANH[a.id] || []).some(istHtml) ? "📄" : (ANH[a.id] || []).length ? "📎" : ""}
+      <span class="pt ${a.prioritaet === "hoch" ? "hoch" : ""}"></span>
+    </div>
+  </div>`;
+}
+function katSetzen(k){ KAT = (KAT === k ? "" : k); zeichne(); }
+function auf(id){ OFFEN.has(id) ? OFFEN.delete(id) : OFFEN.add(id); zeichne(); }
+function tog(id){ document.getElementById("n"+id).classList.toggle("open"); }
+
+/* ------------------------------------------------- Anhaenge & Entwurfs-Vorschau (#200)
+   Anhaenge wurden bis 21.09.2026 nirgends angezeigt. Jetzt direkt in der Karte:
+   HTML (Mailentwurf) gerendert im sandbox-iframe ohne Skripte, PDF eingebettet
+   (iPhone: Link), Bilder, Sprachnachrichten, sonst Download-Link.
+   Der Bucket bleibt privat — Zugriff nur ueber signierte URLs (1 h).
+   Inhalte werden im Speicher gehalten, damit Neuzeichnen nicht neu laedt.        */
+const ANHCACHE = {};   // pfad -> { url, t, html }
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const istHtml = x => /^text\/html/i.test(x.mime || "") || /\.html?$/i.test(x.dateiname || "");
+const aid = pfad => "an_" + pfad.replace(/[^\w]/g, "_");
+
+function mailKopf(a){
+  const b = a.beschreibung || "";
+  const an = (b.match(/^An:\s*(.+)$/m) || [])[1], be = (b.match(/^Betreff:\s*(.+)$/m) || [])[1];
+  if (!an && !be) return "";
+  return `<div class="mailkopf">${an ? `<div><b>An:</b> ${esc(an)}</div>` : ""}${be ? `<div><b>Betreff:</b> ${esc(be)}</div>` : ""}</div>`;
+}
+function anhangBlock(a){
+  const liste = ANH[a.id] || [];
+  if (!liste.length) return "";
+  let ersteHtml = true;
+  return `<div class="anh">` + liste.map(x => {
+    const id = aid(x.pfad), html = istHtml(x);
+    const titel = html ? (x.hochgeladen_von === "claude" ? "📄 Entwurf" : "📄 HTML") : "📎 Anhang";
+    const datum = x.erstellt_am ? x.erstellt_am.slice(8,10) + "." + x.erstellt_am.slice(5,7) + "." : "";
+    const kopf = `<div class="anhk"><span>${titel}</span><b>${esc(x.dateiname)}</b><span>${datum}</span>
+      ${html ? `<button onclick="entwurfGross('${id}', this)">⤢ größer</button>` : ""}
+      <a href="#" onclick="anhangOeffnen('${esc(x.pfad)}', '${esc(x.dateiname).replace(/'/g, "")}');return false">⬇︎ öffnen</a></div>`;
+    let inhalt;
+    if (html){
+      /* Nur die neueste HTML-Fassung ist aufgeklappt, aeltere per Klick */
+      if (ersteHtml){ ersteHtml = false;
+        inhalt = mailKopf(a) + `<iframe class="entwurf" id="${id}" data-pfad="${esc(x.pfad)}" data-art="html"
+                  sandbox referrerpolicy="no-referrer" title="Entwurf"></iframe>`;
+      } else {
+        inhalt = `<button class="toglink" style="padding:0 0 4px" data-id="${id}" data-pfad="${esc(x.pfad)}"
+                   onclick="aeltereZeigen(this)">ältere Fassung anzeigen ▾</button>`;
+      }
+    } else {
+      const m = x.mime || "";
+      const art = /^image\//.test(m) ? "bild" : /^audio\//.test(m) ? "audio"
+                : (/pdf/.test(m) && !IOS) ? "pdf" : "";
+      inhalt = art ? `<div id="${id}" data-pfad="${esc(x.pfad)}" data-art="${art}" class="anhlade">lädt …</div>` : "";
+    }
+    return `<div style="margin-bottom:10px">${kopf}${inhalt}</div>`;
+  }).join("") + `</div>`;
+}
+async function signiert(pfad){
+  const c = ANHCACHE[pfad];
+  if (c && c.url && Date.now() - c.t < 50 * 60 * 1000) return c.url;
+  const { data, error } = await sb.storage.from("pilot-anhaenge").createSignedUrl(pfad, 3600);
+  if (error || !data) throw (error || new Error("keine URL"));
+  ANHCACHE[pfad] = Object.assign(ANHCACHE[pfad] || {}, { url: data.signedUrl, t: Date.now() });
+  return data.signedUrl;
+}
+function einsetzen(el, art, c){
+  if (art === "html"){ el.srcdoc = c.html; return; }
+  if (art === "bild")  el.outerHTML = `<img src="${esc(c.url)}" alt="" onclick="window.open(this.src,'_blank')">`;
+  if (art === "audio") el.outerHTML = `<audio controls preload="none" src="${esc(c.url)}"></audio>`;
+  if (art === "pdf")   el.outerHTML = `<embed type="application/pdf" src="${esc(c.url)}">`;
+}
+/* Wird nach jedem Neuzeichnen aufgerufen: fuellt sofort aus dem Speicher,
+   laedt nur, was noch fehlt. */
+function anhaengeFuellen(){
+  document.querySelectorAll("#liste [data-pfad][data-art]").forEach(async el => {
+    const pfad = el.dataset.pfad, art = el.dataset.art, c = ANHCACHE[pfad];
+    if (c && (art === "html" ? c.html != null : c.url && Date.now() - c.t < 50 * 60 * 1000))
+      return einsetzen(el, art, c);
+    try {
+      const url = await signiert(pfad);
+      if (art === "html"){
+        const r = await fetch(url);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        ANHCACHE[pfad].html = await r.text();
+      }
+      const ziel = document.getElementById(el.id) || el;   // evtl. inzwischen neu gezeichnet
+      if (ziel.isConnected) einsetzen(ziel, art, ANHCACHE[pfad]);
+    } catch(e){
+      const ziel = document.getElementById(el.id) || el;
+      if (ziel.isConnected) ziel.outerHTML = `<div class="anhlade">Anhang konnte nicht geladen werden (${esc(e.message || String(e))}).</div>`;
+    }
+  });
+}
+function aeltereZeigen(b){
+  const f = document.createElement("iframe");
+  f.className = "entwurf"; f.id = b.dataset.id; f.title = "ältere Fassung";
+  f.setAttribute("sandbox", ""); f.dataset.pfad = b.dataset.pfad; f.dataset.art = "html";
+  b.replaceWith(f);
+  anhaengeFuellen();
+}
+function entwurfGross(id, b){
+  const f = document.getElementById(id); if (!f) return;
+  const g = f.classList.toggle("gross");
+  b.textContent = g ? "⤡ kleiner" : "⤢ größer";
+}
+async function anhangOeffnen(pfad, name){
+  /* Eigenes Fenster sofort oeffnen (Safari blockiert Pop-ups nach await) */
+  const w = window.open("", "_blank");
+  try {
+    const { data, error } = await sb.storage.from("pilot-anhaenge").createSignedUrl(pfad, 3600, { download: name || true });
+    if (error) throw error;
+    if (w) w.location = data.signedUrl; else location.href = data.signedUrl;
+  } catch(e){ if (w) w.close(); toast("Konnte nicht geöffnet werden: " + (e.message || e)); }
+}
+
+/* ---------------------------------------------------------------- Aktionen */
+async function kommentar(id){
+  const el = document.getElementById("kom" + id);
+  if (!el) return toast("Feld nicht gefunden — bitte Seite neu laden.");
+  const text = el.value.trim();
+  if (!text) return;
+  let error = null;
+  try {
+    ({ error } = await sb.from("pilot_verlauf").insert({ aufgabe_id: id, autor: "dirk", text }));
+  } catch(e){ error = e; }
+  if (error) return toast("Konnte nicht gespeichert werden: " + (error.message || error));
+  el.value = ""; entwurfSichern(id, "");
+  toast("Gespeichert — Claude liest es beim nächsten Lauf."); laden();
+}
+async function fertig(id){
+  const mit = await kommentarStill(id);
+  await sb.from("pilot_aufgaben").update({ status: "erledigt", erledigt_am: new Date().toISOString() }).eq("id", id);
+  toast(mit ? "Erledigt — dein Text wurde mitgespeichert." : "Erledigt."); laden();
+}
+async function wiederauf(id){
+  await sb.from("pilot_aufgaben").update({ status: "offen", erledigt_am: null }).eq("id", id);
+  laden();
+}
+async function schieben(id, tage){
+  const mit = await kommentarStill(id);
+  const a = AUFG.find(x => x.id === id);
+  const basis = a.faellig && a.faellig > heute() ? new Date(a.faellig) : new Date();
+  basis.setDate(basis.getDate() + tage);
+  await sb.from("pilot_aufgaben").update({ faellig: basis.toISOString().slice(0,10) }).eq("id", id);
+  toast(mit ? "Verschoben — dein Text wurde mitgespeichert." : "Verschoben."); laden();
+}
+async function ball(id, wer){
+  const mit = await kommentarStill(id);
+  await sb.from("pilot_aufgaben").update({ ball_bei: wer }).eq("id", id);
+  if (mit) toast("Dein Text wurde mitgespeichert.");
+  laden();
+}
+/* ------------------------------------------------- Ändern / Löschen */
+function bearbeiten(id){
+  const a = AUFG.find(x => x.id === id);
+  const kats = ["booking","crm","zahlung","wiedervorlage","akquise","event-orga","technik",
+                "frist","gema","buchhaltung","sonstiges","zuruf","mail-auftrag","sprachnachricht"];
+  if (a.kategorie && !kats.includes(a.kategorie)) kats.unshift(a.kategorie);
+  document.getElementById("c"+id).innerHTML = `
+    <span class="lbl">Titel</span>
+    <input id="e_t${id}" value="${esc(a.titel).replace(/"/g,"&quot;")}">
+    <span class="lbl">Details / Notiz</span>
+    <textarea class="note" id="e_b${id}" style="min-height:130px">${esc(a.beschreibung || "")}</textarea>
+    <span class="lbl">Fällig</span>
+    <input id="e_d${id}" type="date" value="${a.faellig || ""}">
+    <span class="lbl">Kategorie</span>
+    <select id="e_k${id}">${kats.map(k =>
+      `<option ${k === a.kategorie ? "selected" : ""}>${k}</option>`).join("")}</select>
+    <span class="lbl">Wichtigkeit / Ball</span>
+    <div style="display:flex;gap:8px">
+      <select id="e_p${id}">
+        ${["normal","mittel","hoch"].map(p => `<option ${p === a.prioritaet ? "selected" : ""}>${p}</option>`).join("")}
+      </select>
+      <select id="e_l${id}">
+        ${["claude","dirk","kunde","extern"].map(b => `<option ${b === a.ball_bei ? "selected" : ""}>${b}</option>`).join("")}
+      </select>
+    </div>
+    <span class="lbl">Art / Besprechen mit</span>
+    <div style="display:flex;gap:8px">
+      <select id="e_e${id}">
+        <option value="hub" ${a.ebene !== "eigen" ? "selected" : ""}>Hub — Claude arbeitet mit</option>
+        <option value="eigen" ${a.ebene === "eigen" ? "selected" : ""}>nur für mich</option>
+      </select>
+      <input id="e_m${id}" placeholder="z. B. Alex" value="${esc(a.treffen || "").replace(/"/g,"&quot;")}">
+    </div>
+    <div class="btns">
+      <button class="btn acc" onclick="speichern(${id})">Speichern</button>
+      <button class="btn" onclick="zeichne()">Abbrechen</button>
+      <button class="btn" onclick="auf(${id})">Zuklappen</button>
+    </div>`;
+}
+
+async function speichern(id){
+  const g = s => document.getElementById(s + id).value;
+  const titel = g("e_t").trim();
+  if (!titel) return toast("Der Titel darf nicht leer sein.");
+  const { error } = await sb.from("pilot_aufgaben").update({
+      titel, beschreibung: g("e_b").trim() || null, faellig: g("e_d") || null,
+      kategorie: g("e_k"), prioritaet: g("e_p"), ball_bei: g("e_l"),
+      ebene: g("e_e"), treffen: g("e_m").trim() || null
+    }).eq("id", id);
+  if (error) return toast("Fehler: " + error.message);
+  toast("Geändert — Claude sieht die neue Fassung."); laden();
+}
+
+async function loeschen(id){
+  const b = document.getElementById("d" + id);
+  if (!b.classList.contains("scharf")){
+    b.classList.add("scharf"); b.textContent = "Wirklich löschen?";
+    setTimeout(() => { if (b){ b.classList.remove("scharf"); b.textContent = "🗑 Löschen"; } }, 5000);
+    return;
+  }
+  const a = AUFG.find(x => x.id === id);
+  const frisch = a.quelle === "dirk" && !a.claude_gesehen_am;   // Claude hat es noch nicht gesehen
+  const { data: anh } = await sb.from("pilot_anhaenge").select("pfad").eq("aufgabe_id", id);
+  if (frisch){
+    if (anh && anh.length) await sb.storage.from("pilot-anhaenge").remove(anh.map(x => x.pfad));
+    const { error } = await sb.from("pilot_aufgaben").delete().eq("id", id);
+    if (error) return toast("Fehler: " + error.message);
+    toast("Gelöscht.");
+  } else {
+    const { error } = await sb.from("pilot_aufgaben").update({ status: "verworfen" }).eq("id", id);
+    if (error) return toast("Fehler: " + error.message);
+    toast("In den Papierkorb — steht unter „Erledigt & gelöscht\".");
+  }
+  laden();
+}
+
+async function kommentarWeg(vid){
+  const { error } = await sb.from("pilot_verlauf").delete().eq("id", vid);
+  if (error) return toast("Fehler: " + error.message);
+  toast("Zurückgenommen."); laden();
+}
+
+async function hochladen(id, input){
+  const f = input.files[0]; if (!f) return;
+  /* Zuerst den getippten Text sichern — danach laedt laden() die Liste neu und
+     wuerde das Textfeld sonst leeren (Fehler vom 15.09.2026). */
+  const mit = await kommentarStill(id);
+  toast("Lade hoch …");
+  const pfad = id + "/" + Date.now() + "_" + f.name.replace(/[^\w.\-]/g, "_");
+  const { error } = await sb.storage.from("pilot-anhaenge").upload(pfad, f);
+  if (error) return toast("Fehler: " + error.message);
+  await sb.from("pilot_anhaenge").insert({ aufgabe_id: id, pfad, dateiname: f.name,
+                                           mime: f.type, groesse: f.size, hochgeladen_von: "dirk" });
+  toast(mit ? "Anhang und Text gespeichert." : "Anhang gespeichert."); laden();
+}
+
+/* ---------------------------------------------------------------- Sprachnachricht */
+let REC = null, CHUNKS = [], RECSTART = 0;
+$("#recBtn").onclick = () => REC && REC.state === "recording" ? stoppeAufnahme() : starteAufnahme();
+$("#neuBtn").onclick = () => setTab("zuruf");
+$("#refreshBtn").onclick = async (e) => {
+  const b = e.currentTarget;
+  b.disabled = true; b.textContent = "…";
+  try { await laden(); toast("Aktualisiert."); }
+  finally { b.disabled = false; b.textContent = "⟳"; }
+};
+$("#mailBtn").onclick = () => { setTab("zuruf"); setTimeout(() => { $("#zTyp").value = "mail"; typWechsel(); }, 30); };
+
+async function starteAufnahme(){
+  if (!navigator.mediaDevices || !window.MediaRecorder)
+    return toast("Aufnahme geht in diesem Browser nicht — bitte Text diktieren.");
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    pegelStart(stream);
+    REC = new MediaRecorder(stream); CHUNKS = []; RECSTART = Date.now();
+    REC.ondataavailable = e => { if (e.data.size) CHUNKS.push(e.data); };
+    REC.onstop = () => speichereAufnahme(stream);
+    REC.start();
+    $("#recBtn").textContent = "⏹ Aufnahme läuft — tippen zum Beenden";
+    $("#recBtn").style.background = "#ef4444"; $("#recBtn").style.borderColor = "#ef4444";
+  } catch(e){ toast("Kein Mikrofon-Zugriff: " + e.message); }
+}
+function stoppeAufnahme(){ REC.stop(); $("#recBtn").textContent = "… wird gespeichert"; }
+
+/* Pegelanzeige — zeigt, ob das Mikrofon dich wirklich hoert */
+let AUDIOCTX = null, PEGELMAX = 0, PEGELTIMER = null;
+function pegelStart(stream){
+  PEGELMAX = 0;
+  try {
+    AUDIOCTX = new (window.AudioContext || window.webkitAudioContext)();
+    const src = AUDIOCTX.createMediaStreamSource(stream);
+    const an = AUDIOCTX.createAnalyser(); an.fftSize = 512;
+    src.connect(an);
+    const buf = new Uint8Array(an.fftSize);
+    $("#pegelbox").hidden = false;
+    PEGELTIMER = setInterval(() => {
+      an.getByteTimeDomainData(buf);
+      let s = 0;
+      for (let i = 0; i < buf.length; i++){ const v = (buf[i] - 128) / 128; s += v * v; }
+      const rms = Math.sqrt(s / buf.length);
+      PEGELMAX = Math.max(PEGELMAX, rms);
+      const pct = Math.min(100, Math.round(rms * 400));
+      const bar = $("#pegel");
+      bar.style.width = pct + "%";
+      bar.style.background = pct < 8 ? "var(--red)" : (pct < 20 ? "var(--amber)" : "var(--green)");
+    }, 80);
+  } catch(e){}
+}
+function pegelStop(){
+  if (PEGELTIMER) clearInterval(PEGELTIMER);
+  PEGELTIMER = null;
+  try { if (AUDIOCTX) AUDIOCTX.close(); } catch(e){}
+  AUDIOCTX = null;
+  $("#pegelbox").hidden = true;
+  $("#pegel").style.width = "0%";
+}
+
+async function speichereAufnahme(stream){
+  stream.getTracks().forEach(t => t.stop());
+  const leise = PEGELMAX < 0.02;
+  pegelStop();
+  const sek = Math.round((Date.now() - RECSTART) / 1000);
+  if (leise && !confirm("Die Aufnahme war fast lautlos — vermutlich hat das Mikrofon nichts aufgenommen.\n\nTrotzdem speichern?")){
+    resetRec(); return;
+  }
+  const typ = (CHUNKS[0] && CHUNKS[0].type) || "audio/mp4";
+  const blob = new Blob(CHUNKS, { type: typ });
+  const endung = typ.includes("webm") ? "webm" : (typ.includes("ogg") ? "ogg" : "m4a");
+  const jetzt = new Date();
+  const titel = "Sprachnachricht " + jetzt.toLocaleDateString("de-DE") + " " +
+                jetzt.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}) + " (" + sek + " s)";
+  const { data: a, error } = await sb.from("pilot_aufgaben")
+    .insert({ titel, typ: "info", quelle: "dirk", ball_bei: "claude", kategorie: "sprachnachricht",
+              beschreibung: "Sprachnachricht — Claude hört sie beim nächsten Lauf ab und schreibt den Inhalt hier hinein."
+                             + (leise ? "\n\n⚠️ Aufnahme war sehr leise." : "") })
+    .select().single();
+  if (error){ toast("Fehler: " + error.message); return resetRec(); }
+  const pfad = a.id + "/" + Date.now() + "_sprachnachricht." + endung;
+  const up = await sb.storage.from("pilot-anhaenge").upload(pfad, blob, { contentType: typ });
+  if (up.error){ toast("Upload-Fehler: " + up.error.message); return resetRec(); }
+  await sb.from("pilot_anhaenge").insert({ aufgabe_id: a.id, pfad, dateiname: "sprachnachricht." + endung,
+                                           mime: typ, groesse: blob.size, hochgeladen_von: "dirk" });
+  toast("Sprachnachricht gespeichert (" + sek + " s).");
+  resetRec(); laden();
+}
+function resetRec(){
+  REC = null; $("#recBtn").textContent = "🎤 Sprachnachricht";
+  $("#recBtn").style.background = ""; $("#recBtn").style.borderColor = "";
+  $("#recBtn").classList.add("acc");
+}
+
+/* ---------------------------------------------------------------- Zuruf */
+function zurufFormular(){
+  $("#liste").innerHTML = `
+  <div class="card">
+    <div class="who">Zuruf an Claude</div>
+    <span class="lbl">Was ist das?</span>
+    <select id="zTyp" onchange="typWechsel()">
+      <option value="aufgabe">Aufgabe — bitte kümmern</option>
+      <option value="mail">Mail-Auftrag — bitte schreib eine E-Mail</option>
+      <option value="info">Info — nur zur Kenntnis (z. B. Telefonat)</option>
+      <option value="idee">Idee — für später</option>
+      <option value="frage">Frage an Claude</option>
+    </select>
+    <div id="mailFelder" hidden>
+      <span class="lbl">An wen?</span>
+      <input id="zAn" placeholder="Name oder E-Mail — Adresse suche ich selbst">
+      <span class="lbl">Betreff (optional)</span>
+      <input id="zBetreff" placeholder="worum es geht">
+    </div>
+    <span class="lbl">Worum geht es?</span>
+    <input id="zTitel" placeholder="Kurz in einem Satz">
+    <span class="lbl">Details (diktieren geht auch)</span>
+    <textarea class="note" id="zText" style="min-height:110px" placeholder="Alles, was Claude dazu wissen muss …"></textarea>
+    <span class="lbl">Für wen?</span>
+    <select id="zEbene" onchange="typWechsel()">
+      <option value="hub">Claude soll sich kümmern</option>
+      <option value="eigen">nur für mich — meine eigene To-do</option>
+    </select>
+    <span class="lbl">Besprechen mit (optional)</span>
+    <input id="zTreffen" placeholder="z. B. Alex, Emily, Werkstatt">
+    <span class="lbl">Bereich</span>
+    <select id="zKat">
+      <option value="">— ohne —</option>
+      ${["crm","booking","zahlung","wiedervorlage","akquise","event-orga","technik","frist","sonstiges"]
+        .map(k => `<option>${k}</option>`).join("")}
+    </select>
+    <span class="lbl">Bis wann? (optional)</span>
+    <input id="zDatum" type="date">
+    <div class="btns"><button class="btn acc" onclick="zurufSenden()">Absenden</button>
+      <button class="btn" onclick="$('#recBtn').click()">🎤 lieber sprechen</button>
+      <button class="btn" onclick="zurufFormular()">Zurücksetzen</button></div>
+    <div class="hint" id="zHint">Landet sofort im Hub-Eingang. Claude arbeitet es beim nächsten Lauf ein.</div>
+  </div>`;
+}
+function typWechsel(){
+  const mail = $("#zTyp").value === "mail";
+  $("#mailFelder").hidden = !mail;
+  $("#zTitel").placeholder = mail ? "Worum geht es in der Mail?" : "Kurz in einem Satz";
+  $("#zText").placeholder  = mail ? "Was soll drinstehen? Stichpunkte reichen."
+                                  : "Alles, was Claude dazu wissen muss …";
+  const eigenSel = $("#zEbene") && $("#zEbene").value === "eigen";
+  if (eigenSel){
+    $("#zHint").textContent = "Landet nur in deiner Liste unter „Meins“. Claude bekommt es nicht in den Eingang und fasst es nicht an.";
+    return;
+  }
+  $("#zHint").textContent = mail
+    ? "Claude schreibt den Entwurf und legt ihn dir zur Freigabe vor — gesendet wird nichts ohne dein Ja."
+    : "Landet sofort im Hub-Eingang. Claude arbeitet es beim nächsten Lauf ein.";
+}
+async function zurufSenden(){
+  const titel = $("#zTitel").value.trim();
+  if (!titel) return toast("Bitte einen Satz eintragen.");
+  const istMail = $("#zTyp").value === "mail";
+  let text = $("#zText").value.trim();
+  if (istMail){
+    const an = $("#zAn").value.trim(), be = $("#zBetreff").value.trim();
+    text = "MAIL-AUFTRAG\nAn: " + (an || "(offen)") +
+           (be ? "\nBetreff: " + be : "") + "\n\nInhalt:\n" + text +
+           "\n\n(Entwurf bauen, KEIN Versand ohne OWNER-GATE.)";
+  }
+  const eigen = $("#zEbene").value === "eigen";
+  const row = { ebene: eigen ? "eigen" : "hub",
+                treffen: $("#zTreffen").value.trim() || null,
+                titel: (istMail ? "Mail an " + ($("#zAn").value.trim() || "…") + ": " + titel : titel),
+                typ: istMail ? "aufgabe" : $("#zTyp").value,
+                beschreibung: text || null,
+                faellig: $("#zDatum").value || null, quelle: "dirk",
+                ball_bei: eigen ? "dirk" : "claude",
+                kategorie: ($("#zKat").value || (istMail ? "mail-auftrag" : "zuruf")), prioritaet: istMail ? "mittel" : "normal" };
+  const { error } = await sb.from("pilot_aufgaben").insert(row);
+  if (error) return toast("Fehler: " + error.message);
+  toast("Ist drin. Claude sieht es beim nächsten Lauf.");
+  await laden(); setTab("heute");
+}
+
+start();
+</script>
+</body>
+</html>

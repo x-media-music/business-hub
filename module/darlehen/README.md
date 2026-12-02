@@ -11,7 +11,15 @@ finanzamtfähiges Datenblatt (PDF) mit vollständigem Zins-/Tilgungsverlauf.
 
 | Darlehensnehmer | Slug | Geber | Betrag | Ausgereicht | Zins | Stand 31.08.2026 |
 |---|---|---|---|---|---|---|
-| Janis Herb | `janis_herb` | x-media music GmbH | 4.000,00 € | 01.04.2026 | 3,0 % p. a. | **2.037,82 €** offen |
+| Pascal Göpel | `pascal_goepel` | x-media music GmbH | 1.800,00 € | 18.11.2026 | 3,0 % p. a. | 1.800,00 € offen · Raten 200 €/Monat ab 01.12.2026, Schlussrate 20,16 € am 01.09.2027 · Tilgung monatlich 200 € durch Verrechnung mit der Vorauszahlung (Dirk 02.12.2026) · Rate 01.12.2026 gebucht, Restschuld 1.601,92 € · Pilot #488 |
+
+---
+
+## ABGESCHLOSSENE DARLEHEN
+
+| Darlehensnehmer | Slug | Betrag | Ausgereicht | Ende |
+|---|---|---|---|---|
+| Janis Herb | `janis_herb` | 4.000,00 € | 01.04.2026 | vollständig getilgt 31.10.2026 (Zinsen gesamt 45,62 €) · von Dirk am 02.12.2026 als erledigt bestätigt |
 
 ---
 

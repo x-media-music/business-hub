@@ -28,7 +28,7 @@ from __future__ import annotations
 import os, sys, re, json, ssl, imaplib, email, hashlib, subprocess, urllib.request, urllib.parse, csv
 from email.header import decode_header, make_header
 from email.utils import parsedate_to_datetime
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -132,6 +132,17 @@ def rgnr_exists(rgnr, firma):
     st,d=sb("GET","/rest/v1/bh_belege?select=id&rechnungsnummer=eq."+urllib.parse.quote(rgnr)+f"&firma=eq.{firma}")
     return isinstance(d,list) and len(d)>0
 
+
+def rgnr_betrag_abweichend(rgnr, firma, betrag):
+    """12.10.2026: True, wenn der Bestand zur RgNr einen ANDEREN Betrag hat -> keine echte Dublette."""
+    if not rgnr or betrag is None: return False
+    st,d=sb("GET","/rest/v1/bh_belege?select=betrag_brutto&rechnungsnummer=eq."+urllib.parse.quote(rgnr)+f"&firma=eq.{firma}")
+    try:
+        werte=[float(r["betrag_brutto"]) for r in d if r.get("betrag_brutto") is not None]
+    except Exception:
+        return False
+    return bool(werte) and all(abs(w-float(betrag))>0.01 for w in werte)
+
 def box_from_route(route, firma):
     z=(route.get("Zielbox") or "").lower() if route else ""
     zw=(route.get("Zahlweg") or "").lower() if route else ""
@@ -209,19 +220,34 @@ def extract_fields(pdf_path):
             t="\n".join((p.extract_text() or "") for p in pdf.pages)
     except Exception:
         return {}
+    # 25.10.2026 (Anthropic/Stripe-PDFs): Bindestriche kommen als \x00 aus pdfplumber
+    # ("RTYEUGJQ\x000015") -> RgNr wurde nie erkannt, Invoice+Receipt galten nicht als Dublette.
+    t=t.replace("\x00","-")
     out={}
     # Kein Label-Wort als Rechnungsnummer uebernehmen (Tabellenkopf "Rechnungsnr.: Kundennr.: Datum:")
     _bad=re.compile(r'^(kunden|datum|leistung|seite|rechnung|belegn|auftrag)',re.I)
-    m=re.search(r'(?:rechnungs\-?\s*(?:nr|nummer)|invoice\s*(?:no|number))[:.\s]*([A-Z0-9][A-Z0-9/\-]{3,})',t,re.I)
+    # 12.10.2026 (Udo Seiler): Fusszeile "Bei Bezahlung bitte Rechnungsnummer angeben." lieferte
+    # "angeben" als RgNr -> jede Seiler-Rechnung galt als Dublette. Seine Kopfzeile ist
+    # gesperrt gesetzt: "R E C H N U N G Nr. 26045". Regeln jetzt: (1) Kopfzeile "RECHNUNG Nr."
+    # auch gesperrt, (2) eine RgNr MUSS mindestens eine Ziffer enthalten.
+    _num=r'([A-Z0-9](?=[A-Z0-9/\-]*\d)[A-Z0-9/\-]{3,})'
+    m=(re.search(r'R\s*E\s*C\s*H\s*N\s*U\s*N\s*G\s+Nr\.?\s*:?\s*'+_num,t,re.I)
+       or re.search(r'(?:rechnungs\-?\s*(?:nr|nummer)|invoice\s*(?:no|number))[:.\s]*'+_num,t,re.I))
     if m and not _bad.match(m.group(1)):
         out["rechnungsnummer"]=m.group(1).strip()
     else:
         # Tabellen-Layout: Labelzeile, Werte erst in der naechsten Zeile
-        m2=re.search(r'(?:rechnungs\-?\s*(?:nr|nummer)|invoice\s*(?:no|number))[^\n]*\n\s*([A-Z0-9][A-Z0-9/\-]{3,})',t,re.I)
+        m2=re.search(r'(?:rechnungs\-?\s*(?:nr|nummer)|invoice\s*(?:no|number))[^\n]*\n\s*'+_num,t,re.I)
         if m2 and not _bad.match(m2.group(1)):
             out["rechnungsnummer"]=m2.group(1).strip()
     md=re.search(r'(\d{1,2}\.\s*\d{1,2}\.\s*\d{4}|\d{1,2}\.\s*[A-Za-zäöü]+\s*\d{4}|\d{4}-\d{2}-\d{2})',t)
     val=extract_total(t)
+    if val is None:
+        # US-Format (Stripe/Anthropic): "Total €180.00" / "Amount paid €180.00"
+        for line in t.split("\n"):
+            if re.search(r'\b(total|amount\s+(?:paid|due))\b',line,re.I):
+                am=re.findall(r'€\s?(\d{1,3}(?:,\d{3})*\.\d{2})',line)
+                if am: val=float(am[-1].replace(",","")); break
     if val is not None:
         out["betrag_brutto"]=val
     # Rechnungsempfaenger-Firma (fuer geteilte Absender)
@@ -252,6 +278,288 @@ def _upload(path,content):
     try:
         with urllib.request.urlopen(r) as x: return x.status
     except urllib.error.HTTPError as e: return e.code
+
+# ── Bewirtungsbelege (iPhone-Kurzbefehl „Bewirtungsbeleg") ──────────────────
+# Seit 11.09.2026 laufen sie NICHT mehr per Direktversand an DATEV, sondern
+# als normaler Beleg in die App: Hub baut das Zusatzblatt (§4 Abs.5 EStG),
+# merged es mit dem Scan und legt den Beleg unter „Wartend" ab. Dirk korrigiert
+# dort Firma/Box/Betrag und gibt frei -> bh_send.py liefert aus.
+BEW_LABELS = {
+    "ort":        ("ort der bewirtung","gaststaette","gaststätte","restaurant","lokal","ort"),
+    "datum":      ("tag der bewirtung","datum","tag"),
+    "betrag":     ("hoehe der aufwendungen","höhe der aufwendungen","gesamtbetrag","betrag","summe","gesamt"),
+    "teilnehmer": ("bewirtete personen","bewertete personen","teilnehmer","personen","wer war dabei"),
+    "anlass":     ("anlass der bewirtung","anlass","grund"),
+    "zahlweg":    ("bezahlt mit","zahlweg","bezahlt","zahlung"),
+}
+_BEW_ALTS = sorted(((v,k) for k,vs in BEW_LABELS.items() for v in vs), key=lambda x: -len(x[0]))
+_BEW_RE = re.compile(r'^\s*(' + "|".join(re.escape(v) for v,_ in _BEW_ALTS) +
+                     r')(?=[\s:]|$)\s*:{0,2}\s*(.*)$', re.I)
+_BEW_KEY = {v.lower(): k for v,k in _BEW_ALTS}
+
+def _bew_zahlweg(text):
+    """bar oder ec — Betreff schlaegt Body, Body schlaegt Beleg (Regel 03_buchhaltung)."""
+    t=(text or "").lower()
+    if re.search(r'\bbar\b|kasse|barzahlung', t): return "bar"
+    if re.search(r'\bec\b|giro|karte|maestro|debit', t): return "ec"
+    return None
+
+# --- Datumserkennung auf Belegen -------------------------------------------------------
+# Kassenbons drucken das Datum in sehr unterschiedlichen Formaten. Bis 21.09.2026 suchte
+# der Ingest NUR nach "TT.MM.JJJJ" — der Gottlieb-Bon vom 21.09.2026 druckt aber
+# "21 September 2026" (ausgeschriebener Monat, ohne Trenner). Ergebnis: falsche Warnung
+# "Datum weder im Mailtext noch im Beleg", obwohl es gut lesbar auf dem Beleg stand.
+# (Dirk, 21.09.2026: "Das stimmt nicht. Datum steht auf dem Beleg!")
+_MONATE = {}
+for _i, _namen in enumerate([
+        ("januar", "january", "jan"),
+        ("februar", "february", "feb"),
+        ("maerz", "märz", "march", "mrz", "mär", "mar"),
+        ("april", "apr"),
+        ("mai", "may"),
+        ("juni", "june", "jun"),
+        ("juli", "july", "jul"),
+        ("august", "aug"),
+        ("september", "sept", "sep"),
+        ("oktober", "october", "okt", "oct"),
+        ("november", "nov"),
+        ("dezember", "december", "dez", "dec")], start=1):
+    for _n in _namen:
+        _MONATE[_n] = _i
+
+_MON_ALT = "|".join(sorted(_MONATE, key=len, reverse=True))
+_DATUM_MUSTER = [
+    # 21.09.2026 · 21-9-26 · 21/09/2026 · 21,09,2026
+    (re.compile(r'\b(\d{1,2})\s*[.,\-/]\s*(\d{1,2})\s*[.,\-/]\s*(\d{2,4})\b'), "dmy"),
+    # 2026-09-21 (ISO)
+    (re.compile(r'\b(\d{4})-(\d{1,2})-(\d{1,2})\b'), "ymd"),
+    # 21 September 2026 · 21. Sept 2026 · 21.Sep.2026
+    (re.compile(r'\b(\d{1,2})\.?\s*[.\-/ ]\s*(' + _MON_ALT + r')\.?\s*[.\-/ ]?\s*(\d{2,4})\b', re.I), "dMy"),
+    # September 21, 2026
+    (re.compile(r'\b(' + _MON_ALT + r')\.?\s+(\d{1,2})(?:st|nd|rd|th)?\s*,?\s*(\d{4})\b', re.I), "Mdy"),
+]
+
+
+def datum_aus_text(text):
+    """Erstes plausibles Datum aus einem Belegtext -> 'TT.MM.JJJJ' oder None.
+
+    Deckt Ziffern-, ISO- und Klartext-Monatsformate ab (deutsch + englisch).
+    Plausibel = Jahr 2015..heute+1, Monat 1-12, Tag 1-31 und nicht in der Zukunft.
+    Die Kandidaten werden in Textreihenfolge geprueft — auf einem Bon steht das
+    Belegdatum oben, spaetere Treffer (z. B. Kartenzeilen) kommen erst danach.
+    """
+    if not text:
+        return None
+    jetzt = datetime.now()
+    treffer = []
+    for rx, art in _DATUM_MUSTER:
+        for m in rx.finditer(text):
+            a, b, c = m.groups()
+            try:
+                if art == "dmy":
+                    d, mo, y = int(a), int(b), int(c)
+                elif art == "ymd":
+                    y, mo, d = int(a), int(b), int(c)
+                elif art == "dMy":
+                    d, mo, y = int(a), _MONATE[b.lower().rstrip(".")], int(c)
+                else:  # Mdy
+                    mo, d, y = _MONATE[a.lower().rstrip(".")], int(b), int(c)
+            except (ValueError, KeyError):
+                continue
+            if y < 100:
+                y += 2000
+            if not (1 <= mo <= 12 and 1 <= d <= 31 and 2015 <= y <= jetzt.year + 1):
+                continue
+            try:
+                dt = datetime(y, mo, d)
+            except ValueError:
+                continue
+            if dt > jetzt + timedelta(days=1):
+                continue
+            treffer.append((m.start(), dt))
+    if not treffer:
+        return None
+    treffer.sort(key=lambda t: t[0])
+    return treffer[0][1].strftime("%d.%m.%Y")
+
+
+def ort_aus_beleg_kopf(pdftext):
+    """Vorschlag 'Name, Stadt' aus dem Kopf eines Belegs mit Text-Layer. None, wenn unsicher."""
+    zeilen=[z.strip() for z in (pdftext or "").splitlines() if z.strip()][:15]
+    if not zeilen: return None
+    stadt=None; idx=None
+    for i,z in enumerate(zeilen):
+        m=re.search(r'\b\d{5}\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\.\-]+(?:\s[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-]+)?)', z)
+        if m: stadt=m.group(1); idx=i; break
+    if not stadt: return None
+    name=None
+    for z in zeilen[:idx+1]:
+        if len(re.findall(r'[A-Za-zÄÖÜäöüß]',z))>=4 and not re.search(r'\d{3,}|rechnung|beleg|kassenbon|tel|www|@',z,re.I):
+            name=re.sub(r'\s{2,}',' ',z)[:60]; break
+    return f"{name}, {stadt}" if name else None
+
+def bewirtung_felder(body, pdftext, subj, maildatum):
+    """Angaben aus Mailtext (fuehrend) + Beleg-PDF (Ort/Datum/Betrag als Rueckfall)."""
+    f={"ort":None,"datum":None,"betrag":None,"teilnehmer":None,"anlass":None}
+    warn=[]
+    lines=[l.rstrip() for l in (body or "").splitlines()]
+    # 12.10.2026: Diktat-Varianten glaetten ("Bewirtete  Personen:" mit Doppelleerzeichen,
+    # "Ort, Beim Benz Stuttgart" mit Komma statt Doppelpunkt) — sonst gehen Pflichtangaben verloren.
+    def _norm(ln):
+        ln=re.sub(r'^(\s*[A-Za-zÄÖÜäöüß]+)\s{2,}(?=[A-Za-zÄÖÜäöüß])', r'\1 ', ln)
+        ln=re.sub(r'^(\s*(?:ort|datum|tag|betrag|anlass|teilnehmer|zahlweg)\b)\s*,\s*', r'\1: ', ln, flags=re.I)
+        return ln
+    lines=[_norm(l) for l in lines]
+    for i,ln in enumerate(lines):
+        m=_BEW_RE.match(ln)
+        if not m: continue
+        key=_BEW_KEY[m.group(1).lower()]; rest=m.group(2).strip().strip(":").strip()
+        if key=="zahlweg": continue
+        if not rest:                      # Wert steht in den Folgezeilen
+            blk=[]
+            for nxt in lines[i+1:]:
+                if not nxt.strip():
+                    if blk: break
+                    continue
+                if _BEW_RE.match(nxt): break
+                blk.append(nxt.strip())
+            rest="; ".join(blk)
+        if rest and not f.get(key): f[key]=rest
+
+    # Zahlweg: Betreff hat Vorrang (maßgeblich), dann Mailtext, dann Beleg
+    zw=_bew_zahlweg(subj) or _bew_zahlweg(body)
+    if not zw:
+        zw=_bew_zahlweg(pdftext) or "bar"
+        warn.append("Zahlweg weder im Betreff noch im Mailtext — aus dem Beleg geraten "
+                    f"({zw}). Box in der App bitte pruefen.")
+
+    # Betrag
+    if f["betrag"]:
+        m=re.search(_AMOUNT_RE+r'|\d+', f["betrag"].replace(".",","))
+        f["betrag"]=m.group(0) if m else None
+    if not f["betrag"]:
+        b=extract_total(pdftext or "")
+        f["betrag"]=b if b else None
+        warn.append("Betrag nicht im Mailtext — aus dem Beleg gelesen.")
+    betrag_val=None
+    if f["betrag"]:
+        try: betrag_val=_amount_val(f["betrag"]) if "," in str(f["betrag"]) else float(f["betrag"])
+        except Exception: betrag_val=None
+
+    # Datum — Mailtext fuehrend, dann Beleg, erst zuletzt das Maildatum.
+    # Alle drei Stufen ueber datum_aus_text(): erkennt Ziffern-, ISO- und
+    # Klartext-Monatsformate ("21 September 2026"), siehe Kommentar dort.
+    if f["datum"]:
+        f["datum"]=datum_aus_text(f["datum"])
+    if not f["datum"]:
+        f["datum"]=datum_aus_text(pdftext or "")
+    if not f["datum"]:
+        f["datum"]=datetime.strptime(maildatum,"%Y-%m-%d").strftime("%d.%m.%Y")
+        warn.append("Datum weder im Mailtext noch im Beleg — Maildatum verwendet.")
+
+    # Ort: aus dem Beleg-Kopf nur als Rueckfall, OCR ist unzuverlaessig
+    # Ort: NICHT aus dem Beleg raten. Handy-Scans sind per OCR unzuverlaessig
+    # (11.09.2026: "Buschpilot" wurde als "Athoht,Magesko" gelesen) — falsche
+    # Gaststaettennamen auf dem Zusatzblatt sind schlimmer als ein Verweis.
+    f["ort_bekannt"]=bool(f["ort"])
+    if not f["ort"]:
+        # 07.10.2026 (Dirk): Mailtext fuehrend. NUR wenn dort kein Ort steht, wird
+        # der Beleg-Kopf (Text-Layer) als Vorschlag gelesen und mit ⚠️ markiert.
+        vorschlag=ort_aus_beleg_kopf(pdftext or "")
+        if vorschlag:
+            f["ort"]=vorschlag
+            f["ort_bekannt"]=True
+            warn.append(f"⚠️ Ort aus dem Beleg-Kopf gelesen ({vorschlag}) — bitte in der App pruefen "
+                        "(Name Gaststaette/Stadt). Falsch? Beleg ablehnen und mit \"Ort: ...\" neu schicken.")
+        else:
+            f["ort"]="laut beigefuegtem Beleg"
+            warn.append("Ort nicht im Mailtext und im Beleg nicht sicher lesbar — im Zusatzblatt steht der "
+                        "Verweis auf den Beleg. Fuer ein sauberes Zusatzblatt im Kurzbefehl eine Zeile "
+                        "\"Ort: <Gaststaette, Stadt>\" mitdiktieren.")
+    for pflicht in ("teilnehmer","anlass"):
+        if not f[pflicht]:
+            warn.append(f"PFLICHTANGABE {pflicht.upper()} fehlt (§4 Abs.5 EStG) — "
+                        "Beleg in der App bitte ablehnen und Angaben nachreichen.")
+            f[pflicht]="— fehlt, bitte ergaenzen —"
+
+    rgnr=None
+    m=re.search(r'Rech\w*\s*(?:Nr|Nummer)\.?\s*:?\s*([A-Za-z0-9][\w\-/]{2,})', pdftext or "", re.I)
+    if m: rgnr=m.group(1)
+    return f, zw, betrag_val, rgnr, warn
+
+def bewirtung_beleg(msg, subj, scan_bytes, scan_name, h, maildatum,
+                    firma, box, addr, u, frm, femail, dry, report):
+    """Zusatzblatt + Scan -> ein PDF -> bh_belege (Wartend). Kein Versand."""
+    import io, types
+    from pypdf import PdfWriter, PdfReader
+    import bewirtung as bewmod
+    try:
+        body=h2p.mail_body_text(msg)
+    except Exception:
+        body=""
+    tmp=WORK/f"{box}_{u}_bewirtung_scan.pdf"; tmp.write_bytes(scan_bytes)
+    try:
+        pdftext=subprocess.run(["pdftotext","-layout",str(tmp),"-"],
+                               capture_output=True,text=True,timeout=60).stdout
+    except Exception:
+        pdftext=""
+    f, zw, betrag_val, rgnr, warn = bewirtung_felder(body, pdftext, subj, maildatum)
+
+    kat = "kasse" if zw=="bar" else "bank"
+    boxinfo = box_from_kategorie(kat, firma, zw)
+    boxinfo["zahlungsstatus"] = "bezahlt_bar" if zw=="bar" else "bezahlt_ec"
+
+    args=types.SimpleNamespace(firma=firma, datum=f["datum"], ort=f["ort"],
+                               teilnehmer=f["teilnehmer"], anlass=f["anlass"],
+                               betrag=(f"{betrag_val:.2f} €".replace(".",",") if betrag_val else str(f["betrag"] or "—")),
+                               zahlweg=zw)
+    zus=WORK/f"{box}_{u}_zusatzblatt.pdf"
+    bewmod.make_zusatzblatt(zus, args)
+    w=PdfWriter()
+    for pg in PdfReader(str(zus)).pages: w.add_page(pg)
+    try:
+        for pg in PdfReader(io.BytesIO(scan_bytes)).pages: w.add_page(pg)
+    except Exception as e:
+        warn.append(f"Scan konnte nicht angehaengt werden ({e}) — nur Zusatzblatt.")
+    buf=io.BytesIO(); w.write(buf); merged=buf.getvalue()
+
+    kurzort = f["ort"] if f.get("ort_bekannt") else "Ort-offen"
+    fname=f"Bewirtung_{f['datum'].replace('.','-')}_{bewmod.slug(kurzort)}.pdf"
+    store=f"eingang/{datetime.now():%Y-%m}/bewirtung_{u}_{re.sub(r'[^A-Za-z0-9]','',kurzort)[:24]}.pdf"
+    notiz=(f"HUB-INGEST {box} UID{u} {datetime.now():%Y-%m-%d %H:%M}. BEWIRTUNGSBELEG. "
+           f"Zusatzblatt vom Hub erzeugt und mit dem Scan gemerged. "
+           f"Ort: {f['ort']} · Tag: {f['datum']} · Zahlweg: {zw} -> Box {kat} · "
+           f"Teilnehmer: {f['teilnehmer']} · Anlass: {f['anlass']}. "
+           f"Original: Mail vom {maildatum} in {addr}.")
+    if warn: notiz += "  ⚠️ " + "  ⚠️ ".join(warn)
+
+    row=dict(firma=firma, typ="bewirtung", status="warte_bestaetigung", eingangskanal=addr,
+             absender_name=(f["ort"] if f.get("ort_bekannt") else f"Bewirtung {f['datum']}")[:80],
+             absender_email=femail, rechnungsnummer=rgnr,
+             betrag_brutto=betrag_val, rechnungsdatum=_iso_datum(f["datum"]),
+             pdf_dateiname_original=fname, pdf_storage_path=store, pdf_hash=h,
+             ki_konfidenz=(0.6 if warn else 0.9), notizen=notiz,
+             ki_ergebnis=dict(quelle="hub-ingest-bewirtung", postfach=box, detektor="BEWIRTUNG",
+                              zahlweg=zw, box=kat, ort=f["ort"], tag=f["datum"],
+                              teilnehmer=f["teilnehmer"], anlass=f["anlass"],
+                              warnungen=warn))
+    row.update(boxinfo)
+    kurz=f"{firma} | Bewirtung {f['datum']} {kurzort[:24]} | {betrag_val} € | {kat} ({zw})"
+    if dry:
+        report.append(f"    ✎ [DRY] {kurz} | Wartend")
+    else:
+        us=_upload(store,merged)
+        st,b=sb("POST","/rest/v1/bh_belege",data=row)
+        report.append(f"    ✓ {kurz} | Wartend (Bewirtung) | storage={us} db={st}")
+        if st>=300: report.append(f"        ❌ DB-Fehler: {str(b)[-300:]}")
+    for wln in warn:
+        report.append(f"        ⚠️ {wln}")
+
+def _iso_datum(dstr):
+    try:
+        d,m,y=dstr.split("."); return f"{y}-{int(m):02d}-{int(d):02d}"
+    except Exception:
+        return None
 
 def pull_box(box, dry, report, from_uid=None, only_uid=None):
     prefix,firma,offensiv=BOXES[box]
@@ -287,7 +595,9 @@ def pull_box(box, dry, report, from_uid=None, only_uid=None):
         # --- Kein PDF im Anhang: Belegmail (Apple, PayPal & Co.) selbst rendern ---
         html_beleg=None
         if not pdfs:
-            if "bewirtung" in subj.lower(): continue
+            if "bewirtung" in subj.lower():
+                report.append(f"    · {subj[:40]} — Bewirtungsbeleg OHNE Scan-Anhang, "
+                              f"nicht verarbeitbar (Mail vom {maildatum} in {addr})"); continue
             try:
                 body=h2p.mail_body_text(msg)
                 treffer=h2p.erkenne_beleg(femail,subj,body)
@@ -335,7 +645,11 @@ def pull_box(box, dry, report, from_uid=None, only_uid=None):
             if hash_exists(h):
                 report.append(f"    · {subj[:40]} — Dedup (schon im Bestand)"); continue
             if "bewirtung" in subj.lower():
-                report.append(f"    · {subj[:40]} — Bewirtungsbeleg -> eigener Workflow (bewirtung.py), uebersprungen"); continue
+                try:
+                    bewirtung_beleg(msg,subj,content,fname,h,maildatum,firma,box,addr,u,frm,femail,dry,report)
+                except Exception as e:
+                    report.append(f"    ✗ {subj[:40]} — Bewirtungsbeleg FEHLER: {e}")
+                continue
             if html_beleg:
                 verdict="HTML-BELEG"
             else:
@@ -354,8 +668,15 @@ def pull_box(box, dry, report, from_uid=None, only_uid=None):
                 eff_firma = fields.get("_empf") or firma
                 boxinfo=box_from_route(route,eff_firma)
             rgnr=merge_rgnr or fields.get("rechnungsnummer")
+            rg_warn=[]
             if rgnr_exists(rgnr, eff_firma):
-                report.append(f"    · {subj[:40]} — Dedup (RgNr {rgnr} schon im Bestand)"); continue
+                if rgnr_betrag_abweichend(rgnr, eff_firma, fields.get("betrag_brutto")):
+                    rg_warn.append(f"⚠️ RgNr {rgnr} existiert schon im Bestand, aber mit ANDEREM Betrag "
+                                   f"({fields.get('betrag_brutto')} €) — vermutlich falsch erkannte Nummer, KEINE Dublette. Bitte pruefen.")
+                else:
+                    report.append(f"    · {subj[:40]} — Dedup (RgNr {rgnr} schon im Bestand)"); continue
+            elif not rgnr and not html_beleg and mergekey!="uta":
+                rg_warn.append("⚠️ Rechnungsnummer nicht erkannt — bitte in der App pruefen/eintragen.")
             store=f"eingang/{datetime.now():%Y-%m}/{box}_{u}_{re.sub(r'[^A-Za-z0-9]','',(rgnr or fname))[:30]}.pdf"
             tr=html_beleg["treffer"] if html_beleg else None
             row=dict(firma=eff_firma,typ="tankbeleg" if mergekey=="uta" else "eingangsrechnung",
@@ -374,7 +695,8 @@ def pull_box(box, dry, report, from_uid=None, only_uid=None):
                              + (f" PDF vom Hub aus der {tr['quelle']}-Belegmail erzeugt"
                                 f" (kein PDF-Anhang), Zahlweg {tr.get('zahlweg')}."
                                 f" Original: Mail vom {maildatum} in {addr}." if tr else "")
-                             + ("" if (route or tr) else " Absender UNBEKANNT — Box bitte in der App waehlen."),
+                             + ("" if (route or tr) else " Absender UNBEKANNT — Box bitte in der App waehlen.")
+                             + ("  " + "  ".join(rg_warn) if rg_warn else ""),
                      ki_ergebnis=dict(quelle=("hub-ingest-html" if tr else "hub-ingest"),
                                       postfach=box,detektor=verdict,
                                       route=(route.get("Rechnungssteller") if route else None),
@@ -388,11 +710,14 @@ def pull_box(box, dry, report, from_uid=None, only_uid=None):
             tag = "AUTO-FREIGABE" if mergekey=="uta" else ("Wartend (HTML-Beleg)" if html_beleg else "Wartend")
             if dry:
                 report.append(f"    ✎ [DRY] {eff_firma} | {row['absender_name'][:28]:28} | {row.get('betrag_brutto')} € | {row.get('datev_kategorie') or row.get('dropbox_ordner')} | {tag}")
+                for w_ in rg_warn: report.append(f"        {w_}")
             else:
                 us=_upload(store,content)
                 st,b=sb("POST","/rest/v1/bh_belege",data=row)
                 ok = isinstance(b,list)
                 report.append(f"    ✓ {eff_firma} | {row['absender_name'][:28]:28} | {row.get('betrag_brutto')} € | {row.get('datev_kategorie') or row.get('dropbox_ordner')} | {tag} | storage={us} db={st}")
+                if st>=300: report.append(f"        ❌ DB-Fehler: {str(b)[-300:]}")
+                for w_ in rg_warn: report.append(f"        {w_}")
     M.logout()
     if not dry:
         cur=cursors()                       # Cursor nie zurueckdrehen (--from-uid-Nachlauf)

@@ -1,0 +1,1316 @@
+{
+ "stand": "2026-11-29T19:41:15.401301+00:00",
+ "seit": "01-Mar-2026",
+ "postfaecher": [
+  "info/INBOX: 5121",
+  "info/Sent Items: 745",
+  "info_event/INBOX: 2217",
+  "info_event/Sent Items: 165",
+  "anfrage/INBOX: 226",
+  "anfrage/Sent: 13",
+  "ninox/INBOX: 182",
+  "ninox/Sent Items: 1",
+  "rechnung/INBOX: 115",
+  "rechnung/Sent Items: 14",
+  "rechnung_event/INBOX: 65",
+  "rechnung_event/Sent Items: 5"
+ ],
+ "vorgaenge": {
+  "517": {
+   "letzter_eingang": {
+    "datum": "2026-08-16T10:12:47+00:00",
+    "richtung": "ein",
+    "postfach": "info",
+    "ordner": "INBOX",
+    "von": "event@0711-soundworks.de",
+    "an": "info@xmedia24.com",
+    "betreff": "AW: Angebot Hofbräu-Regiment – Jubiläum 150 Jahre Feuerwehr Neuhausen"
+   },
+   "letzter_ausgang": {
+    "datum": "2026-08-16T08:18:27+00:00",
+    "richtung": "aus",
+    "postfach": "info",
+    "ordner": "Sent Items",
+    "von": "info@xmedia24.com",
+    "an": "event@0711-soundworks.de",
+    "betreff": "AW: Angebot Hofbräu-Regiment – Jubiläum 150 Jahre Feuerwehr Neuhausen"
+   },
+   "anzahl": 9,
+   "verlauf": [
+    {
+     "datum": "2026-08-16T10:12:47+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "event@0711-soundworks.de",
+     "an": "info@xmedia24.com",
+     "betreff": "AW: Angebot Hofbräu-Regiment – Jubiläum 150 Jahre Feuerwehr Neuhausen"
+    },
+    {
+     "datum": "2026-08-16T08:18:27+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "event@0711-soundworks.de",
+     "betreff": "AW: Angebot Hofbräu-Regiment – Jubiläum 150 Jahre Feuerwehr Neuhausen"
+    },
+    {
+     "datum": "2026-08-15T16:09:56+00:00",
+     "richtung": "ein",
+     "postfach": "anfrage",
+     "ordner": "INBOX",
+     "von": "event@0711-soundworks.de",
+     "an": "anfrage@xmedia24.com",
+     "betreff": "AW: Erinnerung: Unser Angebot Hofbräu-Regiment – Jubiläum 150 Jahre Feuerwehr Neuhausen – Reservierung läuft aus"
+    },
+    {
+     "datum": "2026-08-14T07:07:07+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "event@0711-soundworks.de",
+     "betreff": "Erinnerung: Unser Angebot Hofbräu-Regiment – Jubiläum 150 Jahre Feuerwehr Neuhausen – Reservierung läuft aus"
+    },
+    {
+     "datum": "2026-04-10T09:38:11+00:00",
+     "richtung": "ein",
+     "postfach": "anfrage",
+     "ordner": "INBOX",
+     "von": "event@0711-soundworks.de",
+     "an": "anfrage@xmedia24.com",
+     "betreff": "AW: Erinnerung: Unser Angebot {Hofbräu-Regiment – Jubiläum 150 Jahre Feuerwehr Neuhausen} – Reservierung läuft aus"
+    },
+    {
+     "datum": "2026-04-09T17:50:14+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "event@0711-soundworks.de",
+     "betreff": "Erinnerung: Unser Angebot {Hofbräu-Regiment – Jubiläum 150 Jahre Feuerwehr Neuhausen} – Reservierung läuft aus"
+    },
+    {
+     "datum": "2026-03-18T08:15:59+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "event@0711-soundworks.de",
+     "betreff": "Angebot XM-2523 – Hofbräu-Regiment – Jubiläum 150 Jahre Feuerwehr Neuhausen"
+    },
+    {
+     "datum": "2026-03-17T12:59:37+00:00",
+     "richtung": "ein",
+     "postfach": "anfrage",
+     "ordner": "INBOX",
+     "von": "event@0711-soundworks.de",
+     "an": "anfrage@xmedia24.com",
+     "betreff": "AW: Jubiläum 150 Jahre Feuerwehr Neuhausen"
+    }
+   ]
+  },
+  "687": {
+   "letzter_eingang": {
+    "datum": "2026-11-24T07:55:00+00:00",
+    "richtung": "ein",
+    "postfach": "info",
+    "ordner": "INBOX",
+    "von": "sophia.faass@vrbank-hsh.de",
+    "an": "info@xmedia24.com, planung@psm3.com",
+    "betreff": "AW: Weihnachtsfeier 11.12.2026"
+   },
+   "letzter_ausgang": {
+    "datum": "2026-11-27T11:05:33+00:00",
+    "richtung": "aus",
+    "postfach": "info",
+    "ordner": "Sent Items",
+    "von": "info@xmedia24.com",
+    "an": "sophia.faass@vrbank-hsh.de",
+    "betreff": "AW: Weihnachtsfeier 11.12.2026"
+   },
+   "anzahl": 17,
+   "verlauf": [
+    {
+     "datum": "2026-11-27T11:05:33+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "sophia.faass@vrbank-hsh.de",
+     "betreff": "AW: Weihnachtsfeier 11.12.2026"
+    },
+    {
+     "datum": "2026-11-24T07:55:00+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "sophia.faass@vrbank-hsh.de",
+     "an": "info@xmedia24.com, planung@psm3.com",
+     "betreff": "AW: Weihnachtsfeier 11.12.2026"
+    },
+    {
+     "datum": "2026-11-24T07:28:35+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "sophia.faass@vrbank-hsh.de",
+     "an": "info@xmedia24.com",
+     "betreff": "AW: Weihnachtsfeier 11.12.2026"
+    },
+    {
+     "datum": "2026-11-23T14:26:34+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "sophia.faass@vrbank-hsh.de",
+     "betreff": "AW: Weihnachtsfeier 11.12.2026"
+    },
+    {
+     "datum": "2026-11-23T13:15:42+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "sophia.faass@vrbank-hsh.de",
+     "an": "info@xmedia24.com, planung@psm3.com",
+     "betreff": "Weihnachtsfeier 11.12.2026"
+    },
+    {
+     "datum": "2026-09-23T06:32:10+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "sophia.faass@vrbank-hsh.de",
+     "an": "info@xmedia24.com",
+     "betreff": "AW: Engagementvertrag Hofbräu-Regiment — Weihnachtsfeier VR Bank am 11.12.2026"
+    },
+    {
+     "datum": "2026-09-22T14:37:07+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "sophia.faass@vrbank-hsh.de",
+     "betreff": "Engagementvertrag Hofbräu-Regiment — Weihnachtsfeier VR Bank am 11.12.2026"
+    },
+    {
+     "datum": "2026-09-22T08:59:07+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "sophia.faass@vrbank-hsh.de",
+     "an": "info@xmedia24.com",
+     "betreff": "Anfrage Weihnachtsfeier 11.12.2026"
+    }
+   ]
+  },
+  "603": {
+   "letzter_eingang": {
+    "datum": "2026-10-02T06:13:35+00:00",
+    "richtung": "ein",
+    "postfach": "info_event",
+    "ordner": "INBOX",
+    "von": "eduard@schumachertech.com",
+    "an": "info@xmedia-event.de",
+    "betreff": "AW: Unser Angebot XE-2026-033 – 100 Jahre TSV Weiler"
+   },
+   "letzter_ausgang": {
+    "datum": "2026-10-06T14:34:16+00:00",
+    "richtung": "aus",
+    "postfach": "info_event",
+    "ordner": "Sent Items",
+    "von": "info@xmedia-event.de",
+    "an": "eduard@schumachertech.com",
+    "betreff": "AW: Unser Angebot XE-2026-033 – 100 Jahre TSV Weiler"
+   },
+   "anzahl": 12,
+   "verlauf": [
+    {
+     "datum": "2026-10-06T14:34:16+00:00",
+     "richtung": "aus",
+     "postfach": "info_event",
+     "ordner": "Sent Items",
+     "von": "info@xmedia-event.de",
+     "an": "eduard@schumachertech.com",
+     "betreff": "AW: Unser Angebot XE-2026-033 – 100 Jahre TSV Weiler"
+    },
+    {
+     "datum": "2026-10-02T06:13:35+00:00",
+     "richtung": "ein",
+     "postfach": "info_event",
+     "ordner": "INBOX",
+     "von": "eduard@schumachertech.com",
+     "an": "info@xmedia-event.de",
+     "betreff": "AW: Unser Angebot XE-2026-033 – 100 Jahre TSV Weiler"
+    },
+    {
+     "datum": "2026-09-30T08:48:11+00:00",
+     "richtung": "aus",
+     "postfach": "info_event",
+     "ordner": "Sent Items",
+     "von": "info@xmedia-event.de",
+     "an": "eduard@schumachertech.com",
+     "betreff": "Unser Angebot XE-2026-033 – 100 Jahre TSV Weiler"
+    },
+    {
+     "datum": "2026-09-16T08:41:40+00:00",
+     "richtung": "aus",
+     "postfach": "info_event",
+     "ordner": "Sent Items",
+     "von": "info@xmedia-event.de",
+     "an": "eduard@schumachertech.com",
+     "betreff": "Angebot XE-2026-033 – Bühne und Veranstaltungstechnik · 100 Jahre TSV Weiler"
+    },
+    {
+     "datum": "2026-08-26T14:08:32+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "eduard@schumachertech.com",
+     "an": "info@xmedia24.com",
+     "betreff": "AW: Unser Angebot VIPS Partyband – 100 Jahre TSV Weiler"
+    },
+    {
+     "datum": "2026-08-25T15:05:15+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "eduard@schumachertech.com",
+     "betreff": "AW: Unser Angebot VIPS Partyband – 100 Jahre TSV Weiler"
+    },
+    {
+     "datum": "2026-08-25T14:09:10+00:00",
+     "richtung": "ein",
+     "postfach": "anfrage",
+     "ordner": "INBOX",
+     "von": "eduard@schumachertech.com",
+     "an": "anfrage@xmedia24.com",
+     "betreff": "AW: Erinnerung: Unser Angebot VIPS Partyband – 100 Jahre TSV Weiler ( wird noch dran gearbeitet)  – Reservierung läuft aus"
+    },
+    {
+     "datum": "2026-08-14T07:08:38+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "eduard@schumachertech.com",
+     "betreff": "Erinnerung: Unser Angebot VIPS Partyband – 100 Jahre TSV Weiler ( wird noch dran gearbeitet)  – Reservierung läuft aus"
+    }
+   ]
+  },
+  "631": {
+   "letzter_eingang": {
+    "datum": "2026-09-25T11:14:19+00:00",
+    "richtung": "ein",
+    "postfach": "info",
+    "ordner": "INBOX",
+    "von": "lang.mich@gmx.de",
+    "an": "info@xmedia24.com",
+    "betreff": "TV Stetten Anfrage Pfingsten27 Technik Gesamtangebot !"
+   },
+   "letzter_ausgang": {
+    "datum": "2026-11-03T15:28:32+00:00",
+    "richtung": "aus",
+    "postfach": "ninox",
+    "ordner": "INBOX",
+    "von": "anfrage@xmedia24.com",
+    "an": "lang.mich@gmx.de",
+    "betreff": "Buchungsbestätigung: V.I.P.S. Partyband – 51. Stetten - Stetten Turnier  am 16.05.2027"
+   },
+   "anzahl": 8,
+   "verlauf": [
+    {
+     "datum": "2026-11-03T15:28:32+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "lang.mich@gmx.de",
+     "betreff": "Buchungsbestätigung: V.I.P.S. Partyband – 51. Stetten - Stetten Turnier  am 16.05.2027"
+    },
+    {
+     "datum": "2026-09-30T08:37:43+00:00",
+     "richtung": "aus",
+     "postfach": "info_event",
+     "ordner": "Sent Items",
+     "von": "info@xmedia-event.de",
+     "an": "lang.mich@gmx.de",
+     "betreff": "Angebot XE-2026-022-T – Licht- und Tontechnik 51. Stetten-Stetten-Turnier 14.–16.05.2027"
+    },
+    {
+     "datum": "2026-09-25T11:14:19+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "lang.mich@gmx.de",
+     "an": "info@xmedia24.com",
+     "betreff": "TV Stetten Anfrage Pfingsten27 Technik Gesamtangebot !"
+    },
+    {
+     "datum": "2026-09-25T11:14:14+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "lang.mich@gmx.de",
+     "an": "info@xmedia24.com",
+     "betreff": "TV Stetten Anfrage Pfingsten27 Technik Gesamtangebot !"
+    },
+    {
+     "datum": "2026-09-25T11:13:40+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "lang.mich@gmx.de",
+     "an": "info@xmedia24.com",
+     "betreff": "TV Stetten Anfrage Pfingsten27 Technik Gesamtangebot !"
+    },
+    {
+     "datum": "2026-08-14T06:58:29+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "lang.mich@gmx.de",
+     "betreff": "Erinnerung: Unser Angebot VIPS Partyband – 51. Stetten - Stetten Turnier  – Reservierung läuft aus"
+    },
+    {
+     "datum": "2026-07-01T17:55:46+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "lang.mich@gmx.de",
+     "betreff": "Angebot XE-2026-022 – V.I.P.S. Partyband – 51. Stetten - Stetten Turnier "
+    },
+    {
+     "datum": "2026-06-29T10:36:07+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "lang.mich@gmx.de",
+     "an": "info@xmedia24.com",
+     "betreff": "Anfrage Auftritt Pfingsten 2027"
+    }
+   ]
+  },
+  "449": {
+   "letzter_eingang": {
+    "datum": "2026-08-13T08:50:17+00:00",
+    "richtung": "ein",
+    "postfach": "info",
+    "ordner": "INBOX",
+    "von": "tobi.wischnewski@web.de",
+    "an": "info@xmedia24.com",
+    "betreff": "Re: Telefonnummer"
+   },
+   "letzter_ausgang": {
+    "datum": "2026-08-24T13:30:40+00:00",
+    "richtung": "aus",
+    "postfach": "info",
+    "ordner": "Sent Items",
+    "von": "info@xmedia24.com",
+    "an": "tobi.wischnewski@web.de",
+    "betreff": "Rechnungen Neu"
+   },
+   "anzahl": 8,
+   "verlauf": [
+    {
+     "datum": "2026-08-24T13:30:40+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "tobi.wischnewski@web.de",
+     "betreff": "Rechnungen Neu"
+    },
+    {
+     "datum": "2026-08-23T09:53:15+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "tobi.wischnewski@web.de",
+     "betreff": "Rechnung VIPS und Technik"
+    },
+    {
+     "datum": "2026-08-13T08:50:17+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "tobi.wischnewski@web.de",
+     "an": "info@xmedia24.com",
+     "betreff": "Re: Telefonnummer"
+    },
+    {
+     "datum": "2026-08-13T08:45:05+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "tobi.wischnewski@web.de",
+     "betreff": "Telefonnummer"
+    },
+    {
+     "datum": "2026-07-22T13:11:31+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "tobi.wischnewski@web.de",
+     "betreff": "Re: Landjugendtreffen Sauldorf"
+    },
+    {
+     "datum": "2026-07-16T19:59:41+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "tobi.wischnewski@web.de",
+     "an": "info@xmedia24.com",
+     "betreff": "Landjugendtreffen Sauldorf"
+    },
+    {
+     "datum": "2026-04-02T09:13:45+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "tobi.wischnewski@web.de",
+     "betreff": "Buchungsbestätigung: V.I.P.S. Partyband – Landjugendtreffen am 22.08.2026"
+    },
+    {
+     "datum": "2026-03-13T09:50:34+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "tobi.wischnewski@web.de",
+     "betreff": "Landjugendtreffen 2026 - VIPS Partyband"
+    }
+   ]
+  },
+  "658": {
+   "letzter_eingang": {
+    "datum": "2026-11-16T08:38:26+00:00",
+    "richtung": "ein",
+    "postfach": "info",
+    "ordner": "INBOX",
+    "von": "daniel.matt1997@outlook.de",
+    "an": "info@xmedia24.com",
+    "betreff": "Re: Angebot XM-2026-040 – Tannenzäpfle Partyband – 100-jähriges Vereinsjubiläum SV Höchenschwand"
+   },
+   "letzter_ausgang": {
+    "datum": "2026-11-20T09:19:49+00:00",
+    "richtung": "aus",
+    "postfach": "info",
+    "ordner": "Sent Items",
+    "von": "info@xmedia24.com",
+    "an": "organisation@sv-hoechenschwand.de",
+    "betreff": "Re: Angebot XM-2026-040 – Tannenzäpfle Partyband – 100-jähriges Vereinsjubiläum SV Höchenschwand"
+   },
+   "anzahl": 8,
+   "verlauf": [
+    {
+     "datum": "2026-11-20T09:19:49+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "organisation@sv-hoechenschwand.de",
+     "betreff": "Re: Angebot XM-2026-040 – Tannenzäpfle Partyband – 100-jähriges Vereinsjubiläum SV Höchenschwand"
+    },
+    {
+     "datum": "2026-11-16T08:38:26+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "daniel.matt1997@outlook.de",
+     "an": "info@xmedia24.com",
+     "betreff": "Re: Angebot XM-2026-040 – Tannenzäpfle Partyband – 100-jähriges Vereinsjubiläum SV Höchenschwand"
+    },
+    {
+     "datum": "2026-11-10T19:35:12+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "organisation@sv-hoechenschwand.de",
+     "betreff": "Re: Angebot XM-2026-040 – Tannenzäpfle Partyband – 100-jähriges Vereinsjubiläum SV Höchenschwand"
+    },
+    {
+     "datum": "2026-11-10T10:22:18+00:00",
+     "richtung": "ein",
+     "postfach": "anfrage",
+     "ordner": "INBOX",
+     "von": "daniel.matt1997@outlook.de",
+     "an": "anfrage@xmedia24.com",
+     "betreff": "Re: Angebot XM-2026-040 – Tannenzäpfle Partyband – 100-jähriges Vereinsjubiläum SV Höchenschwand"
+    },
+    {
+     "datum": "2026-08-13T11:29:49+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "daniel.matt1997@outlook.de",
+     "betreff": "Angebot XM-2026-040 – Tannenzäpfle Partyband – 100-jähriges Vereinsjubiläum SV Höchenschwand"
+    },
+    {
+     "datum": "2026-08-13T11:10:03+00:00",
+     "richtung": "ein",
+     "postfach": "anfrage",
+     "ordner": "INBOX",
+     "von": "daniel.matt1997@outlook.de",
+     "an": "anfrage@xmedia24.com",
+     "betreff": "Re: Angebot XM-2026-040 – Tannenzäpfle Partyband – 100-jähriges Vereinsjubiläum SV Höchenschwand"
+    },
+    {
+     "datum": "2026-08-13T10:56:18+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "daniel.matt1997@outlook.de",
+     "betreff": "Angebot XM-2026-040 – Tannenzäpfle Partyband – 100-jähriges Vereinsjubiläum SV Höchenschwand"
+    },
+    {
+     "datum": "2026-08-12T11:16:21+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "daniel.matt1997@outlook.de",
+     "an": "info@xmedia24.com, pulver7911@gmail.com",
+     "betreff": "Anfrage Rothaus-Band – 100-jähriges Jubiläum SV Höchenschwand, 30.06.–02.07.2028"
+    }
+   ]
+  },
+  "576": {
+   "letzter_eingang": {
+    "datum": "2026-09-18T07:45:08+00:00",
+    "richtung": "ein",
+    "postfach": "anfrage",
+    "ordner": "INBOX",
+    "von": "m.koch6@gmx.de",
+    "an": "anfrage@xmedia24.com",
+    "betreff": "Aw: Ihr 125-jähriges Vereinsjubiläum 2030 — unser Angebot XE-2026-007"
+   },
+   "letzter_ausgang": {
+    "datum": "2026-08-14T07:09:36+00:00",
+    "richtung": "aus",
+    "postfach": "ninox",
+    "ordner": "INBOX",
+    "von": "anfrage@xmedia24.com",
+    "an": "m.koch6@gmx.de",
+    "betreff": "Erinnerung: Unser Angebot VIPS Partyband – +491724186229 – Reservierung läuft aus"
+   },
+   "anzahl": 3,
+   "verlauf": [
+    {
+     "datum": "2026-09-18T07:45:08+00:00",
+     "richtung": "ein",
+     "postfach": "anfrage",
+     "ordner": "INBOX",
+     "von": "m.koch6@gmx.de",
+     "an": "anfrage@xmedia24.com",
+     "betreff": "Aw: Ihr 125-jähriges Vereinsjubiläum 2030 — unser Angebot XE-2026-007"
+    },
+    {
+     "datum": "2026-08-14T07:09:36+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "m.koch6@gmx.de",
+     "betreff": "Erinnerung: Unser Angebot VIPS Partyband – +491724186229 – Reservierung läuft aus"
+    },
+    {
+     "datum": "2026-04-07T07:15:33+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "m.koch6@gmx.de",
+     "betreff": "Angebot XE-2026-007 – V.I.P.S. Partyband – +491724186229"
+    }
+   ]
+  },
+  "686": {
+   "letzter_eingang": {
+    "datum": "2026-10-14T11:35:29+00:00",
+    "richtung": "ein",
+    "postfach": "info",
+    "ordner": "INBOX",
+    "von": "mischaeifler135@gmail.com",
+    "an": "info@xmedia24.com",
+    "betreff": "Re: Termin 25.09.2027 wieder freigegeben – Bendorfer Oktoberfest"
+   },
+   "letzter_ausgang": {
+    "datum": "2026-11-20T11:43:43+00:00",
+    "richtung": "aus",
+    "postfach": "info",
+    "ordner": "Sent Items",
+    "von": "info@xmedia24.com",
+    "an": "mischaeifler135@gmail.com",
+    "betreff": "Re: Termin 25.09.2027 wieder freigegeben – Bendorfer Oktoberfest"
+   },
+   "anzahl": 8,
+   "verlauf": [
+    {
+     "datum": "2026-11-20T11:43:43+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "mischaeifler135@gmail.com",
+     "betreff": "Re: Termin 25.09.2027 wieder freigegeben – Bendorfer Oktoberfest"
+    },
+    {
+     "datum": "2026-10-14T14:55:24+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "mischaeifler135@gmail.com",
+     "betreff": "Re: Termin 25.09.2027 wieder freigegeben – Bendorfer Oktoberfest"
+    },
+    {
+     "datum": "2026-10-14T11:35:29+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "mischaeifler135@gmail.com",
+     "an": "info@xmedia24.com",
+     "betreff": "Re: Termin 25.09.2027 wieder freigegeben – Bendorfer Oktoberfest"
+    },
+    {
+     "datum": "2026-10-14T09:57:00+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "mischaeifler135@gmail.com",
+     "betreff": "Termin 25.09.2027 wieder freigegeben – Bendorfer Oktoberfest"
+    },
+    {
+     "datum": "2026-09-21T10:42:12+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "mischaeifler135@gmail.com",
+     "betreff": "Angebot XM-2026-046 – Hofbräu-Regiment – Bendorfer Oktoberfest 2027"
+    },
+    {
+     "datum": "2026-09-21T09:46:20+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "mischaeifler135@gmail.com",
+     "an": "info@xmedia24.com",
+     "betreff": "Re: Anfrage Bendorfer Oktoberfest 2027"
+    },
+    {
+     "datum": "2026-09-21T09:32:43+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "mischaeifler135@gmail.com",
+     "betreff": "Re: Anfrage Bendorfer Oktoberfest 2027"
+    },
+    {
+     "datum": "2026-09-21T08:38:37+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "mischaeifler135@gmail.com",
+     "an": "info@xmedia24.com",
+     "betreff": "Anfrage Bendorfer Oktoberfest 2027"
+    }
+   ]
+  },
+  "677": {
+   "letzter_eingang": {
+    "datum": "2026-11-26T07:52:28+00:00",
+    "richtung": "ein",
+    "postfach": "anfrage",
+    "ordner": "INBOX",
+    "von": "tglaesser18@gmail.com",
+    "an": "anfrage@xmedia24.com",
+    "betreff": "Re: Buchungsbestätigung: V.I.P.S. Partyband – 80. Mäschder Quätschekärmes / Kirmes in Großmaischeid am 11.09.2027 // Rückfragen zum Vertrag"
+   },
+   "letzter_ausgang": {
+    "datum": "2026-11-27T11:05:32+00:00",
+    "richtung": "aus",
+    "postfach": "info",
+    "ordner": "Sent Items",
+    "von": "info@xmedia24.com",
+    "an": "tglaesser18@gmail.com",
+    "betreff": "Re: Buchungsbestätigung: V.I.P.S. Partyband – 80. Mäschder Quätschekärmes / Kirmesin Großmaischeid am 11.09.2027 // Rückfragen zum Vertrag"
+   },
+   "anzahl": 9,
+   "verlauf": [
+    {
+     "datum": "2026-11-27T11:05:32+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "tglaesser18@gmail.com",
+     "betreff": "Re: Buchungsbestätigung: V.I.P.S. Partyband – 80. Mäschder Quätschekärmes / Kirmesin Großmaischeid am 11.09.2027 // Rückfragen zum Vertrag"
+    },
+    {
+     "datum": "2026-11-26T07:52:28+00:00",
+     "richtung": "ein",
+     "postfach": "anfrage",
+     "ordner": "INBOX",
+     "von": "tglaesser18@gmail.com",
+     "an": "anfrage@xmedia24.com",
+     "betreff": "Re: Buchungsbestätigung: V.I.P.S. Partyband – 80. Mäschder Quätschekärmes / Kirmes in Großmaischeid am 11.09.2027 // Rückfragen zum Vertrag"
+    },
+    {
+     "datum": "2026-11-09T05:14:52+00:00",
+     "richtung": "ein",
+     "postfach": "anfrage",
+     "ordner": "INBOX",
+     "von": "tglaesser18@gmail.com",
+     "an": "anfrage@xmedia24.com",
+     "betreff": "Re: Buchungsbestätigung: V.I.P.S. Partyband – 80. Mäschder Quätschekärmes / Kirmes in Großmaischeid am 11.09.2027"
+    },
+    {
+     "datum": "2026-11-02T11:40:51+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "tglaesser18@gmail.com",
+     "betreff": "Buchungsbestätigung: V.I.P.S. Partyband – 80. Mäschder Quätschekärmes / Kirmes in Großmaischeid am 11.09.2027"
+    },
+    {
+     "datum": "2026-10-28T19:45:47+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "tglaesser18@gmail.com",
+     "an": "info@xmedia24.com",
+     "betreff": "Re: Angebot XE-2026-031 — V.I.P.S. Partyband, 80. Mäschder Quätschekärmes am 11.09.2027"
+    },
+    {
+     "datum": "2026-09-22T08:02:19+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "tglaesser18@gmail.com",
+     "betreff": "Re: Angebot XE-2026-031 — V.I.P.S. Partyband, 80. Mäschder Quätschekärmes am 11.09.2027"
+    },
+    {
+     "datum": "2026-09-22T04:56:55+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "tglaesser18@gmail.com",
+     "an": "info@xmedia24.com",
+     "betreff": "Re: Angebot XE-2026-031 — V.I.P.S. Partyband, 80.Mäschder Quätschekärmes am 11.09.2027"
+    },
+    {
+     "datum": "2026-09-21T14:06:17+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "tglaesser18@gmail.com",
+     "betreff": "Angebot XE-2026-031 — V.I.P.S. Partyband, 80.Mäschder Quätschekärmes am 11.09.2027"
+    }
+   ]
+  },
+  "682": {
+   "letzter_eingang": {
+    "datum": "2026-10-01T11:23:07+00:00",
+    "richtung": "ein",
+    "postfach": "anfrage",
+    "ordner": "INBOX",
+    "von": "fussball@vfk-diedesheim.de",
+    "an": "anfrage@xmedia24.com",
+    "betreff": "Re: Angebot XM-2026-045 – Hofbräu-Regiment – 125 Jahre VfK Diedesheim"
+   },
+   "letzter_ausgang": {
+    "datum": "2026-10-06T14:34:19+00:00",
+    "richtung": "aus",
+    "postfach": "info",
+    "ordner": "Sent Items",
+    "von": "info@xmedia24.com",
+    "an": "fussball@vfk-diedesheim.de",
+    "betreff": "Re: Angebot XM-2026-045 – Hofbräu-Regiment – 125 Jahre VfK Diedesheim"
+   },
+   "anzahl": 3,
+   "verlauf": [
+    {
+     "datum": "2026-10-06T14:34:19+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "fussball@vfk-diedesheim.de",
+     "betreff": "Re: Angebot XM-2026-045 – Hofbräu-Regiment – 125 Jahre VfK Diedesheim"
+    },
+    {
+     "datum": "2026-10-01T11:23:07+00:00",
+     "richtung": "ein",
+     "postfach": "anfrage",
+     "ordner": "INBOX",
+     "von": "fussball@vfk-diedesheim.de",
+     "an": "anfrage@xmedia24.com",
+     "betreff": "Re: Angebot XM-2026-045 – Hofbräu-Regiment – 125 Jahre VfK Diedesheim"
+    },
+    {
+     "datum": "2026-09-21T09:22:39+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "fussball@vfk-diedesheim.de",
+     "betreff": "Angebot XM-2026-045 – Hofbräu-Regiment – 125 Jahre VfK Diedesheim"
+    }
+   ]
+  },
+  "702": {
+   "letzter_eingang": {
+    "datum": "2026-11-20T09:11:35+00:00",
+    "richtung": "ein",
+    "postfach": "info",
+    "ordner": "INBOX",
+    "von": "ch.schneider01@googlemail.com",
+    "an": "info@xmedia24.com",
+    "betreff": "Re: Ihre Anfrage, Hofbräu-Regiment/VIPS Partyband bei ihrem Jubiläum."
+   },
+   "letzter_ausgang": {
+    "datum": "2026-11-20T11:03:58+00:00",
+    "richtung": "aus",
+    "postfach": "ninox",
+    "ordner": "INBOX",
+    "von": "anfrage@xmedia24.com",
+    "an": "ch.schneider01@googlemail.com",
+    "betreff": "Angebot XM-2026-069 – Hofbräu-Regiment – 25 Jahre Jubiläum SV Orsingen-Nenzingen"
+   },
+   "anzahl": 6,
+   "verlauf": [
+    {
+     "datum": "2026-11-20T11:03:58+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "ch.schneider01@googlemail.com",
+     "betreff": "Angebot XM-2026-069 – Hofbräu-Regiment – 25 Jahre Jubiläum SV Orsingen-Nenzingen"
+    },
+    {
+     "datum": "2026-11-20T09:43:05+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "ch.schneider01@googlemail.com",
+     "betreff": "Re: Ihre Anfrage, Hofbräu-Regiment/VIPS  Partyband bei ihrem Jubiläum."
+    },
+    {
+     "datum": "2026-11-20T09:11:35+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "ch.schneider01@googlemail.com",
+     "an": "info@xmedia24.com",
+     "betreff": "Re: Ihre Anfrage, Hofbräu-Regiment/VIPS Partyband bei ihrem Jubiläum."
+    },
+    {
+     "datum": "2026-11-03T19:10:35+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "ch.schneider01@googlemail.com",
+     "an": "info@xmedia24.com",
+     "betreff": "Re: Ihre Anfrage, Hofbräu-Regiment/VIPS Partyband bei ihrem Jubiläum."
+    },
+    {
+     "datum": "2026-10-19T18:17:19+00:00",
+     "richtung": "ein",
+     "postfach": "info",
+     "ordner": "INBOX",
+     "von": "ch.schneider01@googlemail.com",
+     "an": "info@xmedia24.com",
+     "betreff": "Re: Ihre Anfrage, Hofbräu-Regiment/VIPS Partyband bei ihrem Jubiläum."
+    },
+    {
+     "datum": "2026-10-19T11:59:43+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "ch.schneider01@googlemail.com",
+     "betreff": "Ihre Anfrage, Hofbräu-Regiment/VIPS  Partyband bei ihrem Jubiläum."
+    }
+   ]
+  },
+  "712": {
+   "letzter_eingang": {
+    "datum": "2026-11-06T08:10:35+00:00",
+    "richtung": "ein",
+    "postfach": "anfrage",
+    "ordner": "INBOX",
+    "von": "a.meissner@wafios.de",
+    "an": "anfrage@xmedia24.com",
+    "betreff": "AW: [EXT] Angebot XM-2026-067 – Hofbräu-Regiment – Messeabend - WAFIOS meets WASEN"
+   },
+   "letzter_ausgang": {
+    "datum": "2026-11-06T08:45:33+00:00",
+    "richtung": "aus",
+    "postfach": "info",
+    "ordner": "Sent Items",
+    "von": "info@xmedia24.com",
+    "an": "a.meissner@wafios.de",
+    "betreff": "AW: Angebot XM-2026-067 – Hofbräu-Regiment – Messeabend - WAFIOS meets WASEN"
+   },
+   "anzahl": 3,
+   "verlauf": [
+    {
+     "datum": "2026-11-06T08:45:33+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "a.meissner@wafios.de",
+     "betreff": "AW: Angebot XM-2026-067 – Hofbräu-Regiment – Messeabend - WAFIOS meets WASEN"
+    },
+    {
+     "datum": "2026-11-06T08:10:35+00:00",
+     "richtung": "ein",
+     "postfach": "anfrage",
+     "ordner": "INBOX",
+     "von": "a.meissner@wafios.de",
+     "an": "anfrage@xmedia24.com",
+     "betreff": "AW: [EXT] Angebot XM-2026-067 – Hofbräu-Regiment – Messeabend - WAFIOS meets WASEN"
+    },
+    {
+     "datum": "2026-11-05T18:20:07+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "a.meissner@wafios.de",
+     "betreff": "Angebot XM-2026-067 – Hofbräu-Regiment – Messeabend - WAFIOS meets WASEN"
+    }
+   ]
+  },
+  "710": {
+   "letzter_eingang": {
+    "datum": "2026-11-09T13:49:37+00:00",
+    "richtung": "ein",
+    "postfach": "anfrage",
+    "ordner": "INBOX",
+    "von": "seidel@wendlingen.de",
+    "an": "anfrage@xmedia24.com",
+    "betreff": "AW: Angebot XM-2026-068 – Hofbräu-Regiment – 75. Vinzenzifest "
+   },
+   "letzter_ausgang": {
+    "datum": "2026-11-05T18:27:31+00:00",
+    "richtung": "aus",
+    "postfach": "ninox",
+    "ordner": "INBOX",
+    "von": "anfrage@xmedia24.com",
+    "an": "seidel@wendlingen.de",
+    "betreff": "Angebot XM-2026-068 – Hofbräu-Regiment – 75. Vinzenzifest "
+   },
+   "anzahl": 2,
+   "verlauf": [
+    {
+     "datum": "2026-11-09T13:49:37+00:00",
+     "richtung": "ein",
+     "postfach": "anfrage",
+     "ordner": "INBOX",
+     "von": "seidel@wendlingen.de",
+     "an": "anfrage@xmedia24.com",
+     "betreff": "AW: Angebot XM-2026-068 – Hofbräu-Regiment – 75. Vinzenzifest "
+    },
+    {
+     "datum": "2026-11-05T18:27:31+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "seidel@wendlingen.de",
+     "betreff": "Angebot XM-2026-068 – Hofbräu-Regiment – 75. Vinzenzifest "
+    }
+   ]
+  },
+  "719": {
+   "letzter_eingang": {
+    "datum": "2026-11-27T08:34:45+00:00",
+    "richtung": "ein",
+    "postfach": "anfrage",
+    "ordner": "INBOX",
+    "von": "wirtschaftsteam@tv-bezgenriet.de",
+    "an": "anfrage@xmedia24.com",
+    "betreff": "Re: Angebot XM-2026-070 – Hofbräu-Regiment – 100 Jahre TV Bezgenriet (Jubiläumsfest, Name noch nicht endgültig)"
+   },
+   "letzter_ausgang": {
+    "datum": "2026-11-27T09:07:22+00:00",
+    "richtung": "aus",
+    "postfach": "info",
+    "ordner": "Sent Items",
+    "von": "info@xmedia24.com",
+    "an": "wirtschaftsteam@tv-bezgenriet.de",
+    "betreff": "Re: Angebot XM-2026-070 – Hofbräu-Regiment – 100 Jahre TV Bezgenriet (Jubiläumsfest, Name noch nicht endgültig)"
+   },
+   "anzahl": 3,
+   "verlauf": [
+    {
+     "datum": "2026-11-27T09:07:22+00:00",
+     "richtung": "aus",
+     "postfach": "info",
+     "ordner": "Sent Items",
+     "von": "info@xmedia24.com",
+     "an": "wirtschaftsteam@tv-bezgenriet.de",
+     "betreff": "Re: Angebot XM-2026-070 – Hofbräu-Regiment – 100 Jahre TV Bezgenriet (Jubiläumsfest, Name noch nicht endgültig)"
+    },
+    {
+     "datum": "2026-11-27T08:34:45+00:00",
+     "richtung": "ein",
+     "postfach": "anfrage",
+     "ordner": "INBOX",
+     "von": "wirtschaftsteam@tv-bezgenriet.de",
+     "an": "anfrage@xmedia24.com",
+     "betreff": "Re: Angebot XM-2026-070 – Hofbräu-Regiment – 100 Jahre TV Bezgenriet (Jubiläumsfest, Name noch nicht endgültig)"
+    },
+    {
+     "datum": "2026-11-24T09:02:35+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "wirtschaftsteam@tv-bezgenriet.de",
+     "betreff": "Angebot XM-2026-070 – Hofbräu-Regiment – 100 Jahre TV Bezgenriet (Jubiläumsfest, Name noch nicht endgültig)"
+    }
+   ]
+  },
+  "698": {
+   "letzter_eingang": {
+    "datum": "2026-10-20T13:56:06+00:00",
+    "richtung": "ein",
+    "postfach": "info_event",
+    "ordner": "INBOX",
+    "von": "marxfabi2000@t-online.de",
+    "an": "info@xmedia-event.de",
+    "betreff": "AW: Ihre Anfrage V.I.P.S. Partyband – Maifest Obermaubach"
+   },
+   "letzter_ausgang": {
+    "datum": "2026-10-21T07:27:57+00:00",
+    "richtung": "aus",
+    "postfach": "ninox",
+    "ordner": "INBOX",
+    "von": "anfrage@xmedia24.com",
+    "an": "marxfabi2000@t-online.de",
+    "betreff": "Angebot XM-2026-061 – Hofbräu-Regiment – Maifest Obermaubach 2027"
+   },
+   "anzahl": 3,
+   "verlauf": [
+    {
+     "datum": "2026-10-21T07:27:57+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "marxfabi2000@t-online.de",
+     "betreff": "Angebot XM-2026-061 – Hofbräu-Regiment – Maifest Obermaubach 2027"
+    },
+    {
+     "datum": "2026-10-20T13:56:06+00:00",
+     "richtung": "ein",
+     "postfach": "info_event",
+     "ordner": "INBOX",
+     "von": "marxfabi2000@t-online.de",
+     "an": "info@xmedia-event.de",
+     "betreff": "AW: Ihre Anfrage V.I.P.S. Partyband – Maifest Obermaubach"
+    },
+    {
+     "datum": "2026-10-19T12:00:06+00:00",
+     "richtung": "aus",
+     "postfach": "info_event",
+     "ordner": "Sent Items",
+     "von": "info@xmedia-event.de",
+     "an": "marxfabi2000@t-online.de",
+     "betreff": "Ihre Anfrage V.I.P.S. Partyband – Maifest Obermaubach"
+    }
+   ]
+  },
+  "649": {
+   "letzter_eingang": null,
+   "letzter_ausgang": {
+    "datum": "2026-08-11T13:27:22+00:00",
+    "richtung": "aus",
+    "postfach": "ninox",
+    "ordner": "INBOX",
+    "von": "anfrage@xmedia24.com",
+    "an": "nick.bayer@tsvwolfschlugenfussball.onmicrosoft.com",
+    "betreff": "Angebot XM-2026-037 – Hofbräu-Regiment – Sennerpokal 2028"
+   },
+   "anzahl": 1,
+   "verlauf": [
+    {
+     "datum": "2026-08-11T13:27:22+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "nick.bayer@tsvwolfschlugenfussball.onmicrosoft.com",
+     "betreff": "Angebot XM-2026-037 – Hofbräu-Regiment – Sennerpokal 2028"
+    }
+   ]
+  },
+  "692": {
+   "letzter_eingang": null,
+   "letzter_ausgang": {
+    "datum": "2026-10-09T10:02:11+00:00",
+    "richtung": "aus",
+    "postfach": "ninox",
+    "ordner": "INBOX",
+    "von": "anfrage@xmedia24.com",
+    "an": "ratsschreiberin@zigeunerinsel.de",
+    "betreff": "Angebot XE-2026-038 – V.I.P.S. Partyband – Prunkfestsitzung 2027"
+   },
+   "anzahl": 1,
+   "verlauf": [
+    {
+     "datum": "2026-10-09T10:02:11+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "ratsschreiberin@zigeunerinsel.de",
+     "betreff": "Angebot XE-2026-038 – V.I.P.S. Partyband – Prunkfestsitzung 2027"
+    }
+   ]
+  },
+  "703": {
+   "letzter_eingang": null,
+   "letzter_ausgang": {
+    "datum": "2026-10-20T07:20:48+00:00",
+    "richtung": "aus",
+    "postfach": "ninox",
+    "ordner": "INBOX",
+    "von": "anfrage@xmedia24.com",
+    "an": "kirmesinrodheim@yahoo.de",
+    "betreff": "Angebot XM-2026-059 – Tannenzäpfle Partyband – Kirmes in Rodheim"
+   },
+   "anzahl": 1,
+   "verlauf": [
+    {
+     "datum": "2026-10-20T07:20:48+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "kirmesinrodheim@yahoo.de",
+     "betreff": "Angebot XM-2026-059 – Tannenzäpfle Partyband – Kirmes in Rodheim"
+    }
+   ]
+  },
+  "708": {
+   "letzter_eingang": null,
+   "letzter_ausgang": {
+    "datum": "2026-10-26T08:24:25+00:00",
+    "richtung": "aus",
+    "postfach": "ninox",
+    "ordner": "INBOX",
+    "von": "anfrage@xmedia24.com",
+    "an": "info@na1.de",
+    "betreff": "Angebot XM-2026-065 – Hofbräu-Regiment – Oktoberfest Limburg "
+   },
+   "anzahl": 1,
+   "verlauf": [
+    {
+     "datum": "2026-10-26T08:24:25+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "info@na1.de",
+     "betreff": "Angebot XM-2026-065 – Hofbräu-Regiment – Oktoberfest Limburg "
+    }
+   ]
+  },
+  "709": {
+   "letzter_eingang": null,
+   "letzter_ausgang": {
+    "datum": "2026-10-27T08:07:05+00:00",
+    "richtung": "aus",
+    "postfach": "ninox",
+    "ordner": "INBOX",
+    "von": "anfrage@xmedia24.com",
+    "an": "andy.grathwohl@web.de",
+    "betreff": "Angebot XM-2026-066 – V.I.P.S. Partyband – Oktoberfest"
+   },
+   "anzahl": 1,
+   "verlauf": [
+    {
+     "datum": "2026-10-27T08:07:05+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "andy.grathwohl@web.de",
+     "betreff": "Angebot XM-2026-066 – V.I.P.S. Partyband – Oktoberfest"
+    }
+   ]
+  },
+  "720": {
+   "letzter_eingang": null,
+   "letzter_ausgang": {
+    "datum": "2026-11-24T11:17:44+00:00",
+    "richtung": "aus",
+    "postfach": "ninox",
+    "ordner": "INBOX",
+    "von": "anfrage@xmedia24.com",
+    "an": "dirkwoehrle@gmail.com",
+    "betreff": "Angebot XM-2026-071 – Hofbräu-Regiment – Testanfrage99"
+   },
+   "anzahl": 1,
+   "verlauf": [
+    {
+     "datum": "2026-11-24T11:17:44+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "dirkwoehrle@gmail.com",
+     "betreff": "Angebot XM-2026-071 – Hofbräu-Regiment – Testanfrage99"
+    }
+   ]
+  },
+  "721": {
+   "letzter_eingang": null,
+   "letzter_ausgang": {
+    "datum": "2026-11-26T07:25:47+00:00",
+    "richtung": "aus",
+    "postfach": "ninox",
+    "ordner": "INBOX",
+    "von": "anfrage@xmedia24.com",
+    "an": "kassier@szfzhemmingen.de",
+    "betreff": "Angebot XM-2026-072 – Hofbräu-Regiment – Göckelesfest "
+   },
+   "anzahl": 1,
+   "verlauf": [
+    {
+     "datum": "2026-11-26T07:25:47+00:00",
+     "richtung": "aus",
+     "postfach": "ninox",
+     "ordner": "INBOX",
+     "von": "anfrage@xmedia24.com",
+     "an": "kassier@szfzhemmingen.de",
+     "betreff": "Angebot XM-2026-072 – Hofbräu-Regiment – Göckelesfest "
+    }
+   ]
+  }
+ }
+}

@@ -37,3 +37,48 @@ module/booking/wohnzimmerkonzerte/_extern_export/
 
 # Schreibtest-Marker der Regel-Pruefung
 .claude/rules/.schreibtest.weg
+
+# --- Obsidian (seit 03.09.2026) ---
+# Nur der Fenster-/Arbeitszustand bleibt lokal (aendert sich bei jedem Klick).
+# Plugins + Einstellungen werden BEWUSST mitgesichert -> Umzug auf neuen Mac.
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# --- Unterschriftsbild (seit 17.09.2026) ---
+# Dirks eingescannte Unterschrift fuer Bewirtungs-Zusatzblaetter. Bleibt LOKAL —
+# eine Unterschrift gehoert nicht in ein Repo, auch nicht in ein privates.
+module/signaturen/unterschrift_*.png
+module/signaturen/unterschrift_*.jpg
+module/signaturen/stempel_*.png
+module/signaturen/stempel_*.jpg
+
+# --- Seit 02.12.2026: GitHub sichert nur das "Gehirn" (Regeln, Skripte, Notizen) ---
+# Dokumente, Belege, Vertraege, Medien und Privates bleiben lokal.
+# Bereits frueher gesicherte Dateien bleiben auf GitHub unveraendert erhalten.
+*.pdf
+*.PDF
+*.mov
+*.MOV
+*.mp4
+*.m4a
+*.zip
+*.docx
+*.xlsx
+*.jpg
+*.jpeg
+*.JPG
+*.heic
+Ansicht Dokumente/
+module/emily_ksk/
+module/entwuerfe/
+module/pilot/anhaenge/
+module/pilot/anhaenge_download/
+module/buchhaltung/review/
+module/booking/vertraege/
+module/booking/_anhaenge_*/
+module/darlehen/*.csv
+module/crm_zentrale/_lage_tmp/
+reports/_stempeltest/
+*_BACKUP_*.html

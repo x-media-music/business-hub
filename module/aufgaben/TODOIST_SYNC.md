@@ -1,3 +1,8 @@
+> ⛔ **RUHT seit 03.09.2026.** Die Aufgabenführung läuft jetzt über Obsidian —
+> siehe `module/aufgaben/AUFGABEN_OBSIDIAN.md` und `Aufgaben/LIESMICH.md`.
+> Dieser Ablauf bleibt als Rückweg dokumentiert, wird aber nicht mehr ausgeführt.
+> Das Todoist-Projekt „Für Claude" ist davon NICHT betroffen und bleibt aktiv.
+
 # Todoist-Sync „Hub Aufgaben"
 
 **Eingerichtet:** 15.07.2026 · **Todoist-Projekt:** „Hub Aufgaben" (ID `6h5pJ7fgQrJqM9C4`, orange, Favorit)

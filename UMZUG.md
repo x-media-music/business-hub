@@ -84,8 +84,12 @@ weder im Git noch (falls Documents-Sync genutzt wird) in iCloud:
 |---|---|---|
 | apple-calendar | `~/apple-calendar-mcp` | iCloud-Kalender „Dirk" lesen/schreiben |
 | macos-contacts | `~/macos-contacts-mcp` | Kontakte live lesen/anlegen |
-| xmedia-crm | (Pfad prüfen) | CRM-Anfragen, Angebote, Verträge |
-| pdf-viewer | (Pfad prüfen) | PDFs anzeigen |
+| xmedia-crm | `~/Documents/Claude/Projects/x-media/mcp-crm-server` | CRM-Anfragen, Angebote, Verträge |
+| pdf-viewer | (Pfad noch nicht ermittelt) | PDFs anzeigen |
+
+**Achtung:** `mcp-crm-server` ist im x-media-Repo **nicht** versioniert (untracked).
+Ohne Time-Machine-Backup ist dieser MCP-Server bei einem Geräteverlust weg und
+muss neu gebaut werden.
 
 Dazu die Konfiguration, welche MCPs geladen werden:
 `~/Library/Application Support/Claude/` — ebenfalls nicht synchronisiert.
@@ -98,10 +102,24 @@ Kontakte und Kalender kommen über den iCloud-Login von selbst zurück.
 Danach einmal `python3 scripts/kontakte_export.py` laufen lassen, damit der
 lokale Cache wieder da ist.
 
-### 8. Das „Dach" nicht vergessen
-Die Routing-Datei `~/Documents/Claude/Projects/_dach/CLAUDE.md` und das
-technische Gehirn `x-media` liegen **außerhalb dieses Repos**.
-→ Prüfen, ob die ebenfalls versioniert/gesichert sind. Wenn nicht: nachholen.
+### 8. Das „Dach" und die Nachbar-Projekte
+Geprüft am 02.09.2026:
+
+- **`_dach/`** — eigenes Repo `x-media-music/ki-betriebssystem-dach`, mit GitHub
+  in sync, nur 160 KB. **Gesichert, nichts zu tun** (4 offene Änderungen).
+  Inhaltlich ist das Dach seit 16.07.2026 aber abgelöst: die führende Ebene ist
+  `~/Alfred-Wissensbasis/` — Status dieses Ordners noch **ungeprüft**.
+- **`x-media/`** (technisches Gehirn) — Repo `x-media-music/x-media-hub`, aber
+  von 3,6 GB sind nur **10 Dateien** versioniert. `crm/`, `mcp-crm-server/`,
+  `buchhaltungsassistent`, `creative-studio`, `API-KEYS.md` und die
+  Sicherungsordner sind alle per `.gitignore` ausgeschlossen.
+  **Faktisch nicht über GitHub gesichert.** 1 Commit ist zudem ungepusht.
+- **Ganz ohne Git:** `musiker-gesucht` (716 MB), `vips-partyband 2026` (722 MB),
+  `site-platform` (125 MB), `hofbraeu-regiment 2026`, `paar-kalender`, `tools`,
+  `uploads`.
+
+→ Für diese Menge ist Git das falsche Werkzeug. **Time Machine ist hier die
+Antwort** (siehe Teil D, Punkt 2), nicht weitere Repositories.
 
 ---
 

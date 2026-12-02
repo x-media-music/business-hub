@@ -67,6 +67,7 @@ MAILBOXES = {
     "rechnung": "RECHNUNG",            # rechnung@xmedia24.com (music)
     "info_event": "INFO_EVENT",        # info@xmedia-event.de (event)
     "rechnung_event": "RECHNUNG_EVENT",# rechnung@xmedia-event.de (event)
+    "anfrage": "ANFRAGE",              # anfrage@xmedia24.com (CRM-Postfach)
 }
 
 
@@ -215,6 +216,13 @@ def main() -> int:
     ap.add_argument("--save-sent-only", action="store_true",
                     help="NICHT per SMTP senden, nur eine Kopie im Gesendet-Ordner ablegen (Nachtrag)")
     args = ap.parse_args()
+
+    # anfrage@ ist das CRM-Postfach: Versand laeuft ausschliesslich ueber den
+    # CRM-Workflow (mcp xmedia-crm sende_mail), damit Thread und Kontaktverlauf
+    # zusammenbleiben. Hier nur Sent-Kopien nachtragen.
+    if args.mailbox == "anfrage" and not args.save_sent_only:
+        sys.exit("❌ Postfach 'anfrage' ist nur fuer --save-sent-only (Nachtrag der "
+                 "Gesendet-Kopie) zugelassen. Versand laeuft ueber den CRM-Workflow.")
 
     body_path = Path(args.body_file)
     if not body_path.exists():

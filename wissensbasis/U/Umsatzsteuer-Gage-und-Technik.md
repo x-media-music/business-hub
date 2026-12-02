@@ -1,7 +1,7 @@
 # Umsatzsteuer — Künstlergage & Technik (7 % vs. 19 %)
 
 **Typ:** Thema (Buchhaltung / Rechnungsstellung)
-**Zuletzt_gesynct:** 2026-08-23 20:05
+**Zuletzt_gesynct:** 2026-09-22 10:30
 
 ## Das Wichtigste
 
@@ -10,18 +10,31 @@ Dirks Arbeitsregel für Ausgangsrechnungen mit Gage **und** Technik:
 | Konstellation | Satz auf die Technik | Begründung (Dirk, 23.08.2026) |
 |---|---|---|
 | Technik wird **zusammen mit der Band** verkauft (Technik als notwendiges Betriebsmittel der Show) | **7 %** — die Technik „erbt" den ermäßigten Satz der Künstlerleistung | einheitliche Leistung, Technik dient der Aufführung |
-| Technik steht **eigenständig länger** (z. B. Anlage bleibt 3 Tage stehen, andere Nutzer/Programmpunkte) | vermutlich **19 %** — eigenständige Vermietung | Vermietung ist dann nicht mehr Nebenleistung zur Show |
+| Technik steht **eigenständig länger** — Ausdehnung auf weitere Tage, an denen **keine Band von uns spielt** | **19 %** — eigenständige Vermietung | Vermietung ist dann nicht mehr Nebenleistung zur Show |
+| **Nur Technik** verkauft, ohne Band von uns | **19 %** | reine Vermietungsleistung |
 
-> ⚠️ **Kein Steuerrat des Hubs.** Die Zuordnung im Grenzfall trifft der Steuerberater.
-> Bei gemischten Rechnungen (Gage + mehrtägige Technik) daher **vor Versand** kurz prüfen
-> bzw. Rückfrage stellen — nicht automatisch 7 % auf alles rechnen.
+> ✅ **GEKLÄRT — Dirk am 22.09.2026:** *„Wenn wir die Technik in Verbindung mit der Band verkaufen,
+> 7 % auch für die Technik. Wenn wir nur Technik anbieten, oder ob die Technik auf weitere Tage
+> ausdehnen, in denen keine Band von uns spielt, 19 % Mehrwertsteuer."*
+> Damit ist die Regel **entscheidbar geworden** — der Hub muss nicht mehr bei jedem gemischten
+> Dokument rückfragen, sondern wendet sie an und **nennt die Einordnung im Bericht**.
+>
+> **Das Unterscheidungsmerkmal ist nicht die Dauer, sondern die Band:** Steht an einem Technik-Tag
+> keine eigene Band auf der Bühne, ist dieser Anteil eigenständige Vermietung → 19 %.
+> Ein zweitägiger Auftritt mit unserer Band an beiden Tagen bleibt komplett bei 7 %.
+>
+> ⚠️ Weiterhin gilt: Der Hub gibt **keinen Steuerrat**. Bei einer Konstellation, die sich mit dieser
+> Regel nicht eindeutig zuordnen lässt, wird **vor Versand** gefragt.
 
-## Praxis-Check vor jeder gemischten Ausgangsrechnung
+## Praxis-Check vor jedem gemischten Angebot / jeder gemischten Rechnung
 
-1. Steht auf der Rechnung eine Technik-Position **neben** der Künstlergage?
-2. Ist die Technik an die Show gebunden (Auf-/Abbau am Veranstaltungstag) → 7 % plausibel.
-3. Läuft die Technik über die Show hinaus (mehrere Veranstaltungstage) → 19 % prüfen, splitten.
-4. Im Zweifel: Rechnung **nicht** rausschicken, sondern Dirk fragen.
+1. Steht eine Technik-Position **neben** einer Künstlergage von uns?
+2. **Spielt an jedem Tag, für den Technik berechnet wird, eine Band von uns?**
+   - **Ja** → gesamte Technik **7 %**, eine Rechnung zusammen mit der Gage.
+   - **Nein** (Technik-Tage ohne eigene Band, oder gar keine Band) → dieser Anteil **19 %**,
+     **eigene Rechnung** (siehe „Arbeitsweise ab 24.08.2026").
+3. Die gewählte Einordnung im Abschlussbericht **ausdrücklich nennen**, damit Dirk sie sieht.
+4. Lässt sich Schritt 2 nicht eindeutig beantworten → **nicht rausschicken**, Dirk fragen.
 
 ## Verlauf
 
@@ -31,6 +44,7 @@ Dirks Arbeitsregel für Ausgangsrechnungen mit Gage **und** Technik:
 | 23.08.2026 | Dirk | Erklärt die Grundregel (Technik mit Band = notwendiges Betriebsmittel → erbt 7 %), hält im vorliegenden Fall wegen der 3-tägigen Standzeit aber **19 %** für richtig. Klärt final mit dem Steuerberater. |
 | 24.08.2026 | Dirk / Steuerberater | **Ergebnis der Steuerberater-Auskunft: Die Technik ist mit 19 % zu berechnen.** |
 | 24.08.2026 | Dirk | Korrektur selbst im CRM umgesetzt — **zwei getrennte Rechnungen** statt einer gemischten: **XE-26024** nur noch Künstlergage V.I.P.S. 5.720,00 + 7 % = **6.120,40 €**, neu **XE-26025** Licht-/Tonanlage 3 Tage 7.397,00 + 19 % = **8.802,43 €**. Summe brutto **14.922,83 €** (statt 14.035,19 €) — Netto unverändert, die Differenz von 887,64 € trägt der Kunde. Nach Telefonat am 24.08. 15:30 per Mail an tobi.wischnewski@web.de raus (info@ Sent UID 5369, „Rechnungen Neu"). |
+| 22.09.2026 | Dirk | **Regel final geklärt** (Anlass: Angebot XE-2026-034, V.I.P.S. + Licht/Ton, Maifest Liggersdorf 05.05.2027): Technik **mit** Band = 7 %; **nur** Technik oder Technik an Tagen **ohne** eigene Band = 19 %. Kriterium ist die Band, nicht die Dauer. Für XE-2026-034 (eintägig, Band spielt) gilt damit **7 % auf den Gesamtbetrag** — 5.850,00 Gage + 2.943,00 Technik = 8.793,00 netto → 9.408,51 brutto. |
 | 24.08.2026 | Dirk | Entscheidung: **CRM wird dafür NICHT umgebaut.** Gemischte Steuersätze werden künftig über **zwei getrennte Rechnungen** gelöst (je Rechnung ein einheitlicher Satz). |
 
 ## Arbeitsweise ab 24.08.2026 (bindend)

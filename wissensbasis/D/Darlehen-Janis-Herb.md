@@ -5,6 +5,8 @@
 
 ## Das Wichtigste
 
+- ✅ **ERLEDIGT:** Darlehen am 31.10.2026 vollständig zurückgezahlt (getilgt 4.045,62 €, davon Zinsen 45,62 €). Dirk bestätigt am 02.12.2026: erledigt. Keine Tilgungen mehr.
+
 - **x-media music GmbH** hat Janis Herb (Schlagzeuger, janis.herb@googlemail.com) am
   **01.04.2026 ein Darlehen über 4.000,00 €** ausgereicht, **3 % Zinsen p. a.**
 - Getilgt wird **unregelmäßig durch Verrechnung mit seinen Gagenrechnungen** — Janis meldet
