@@ -5,10 +5,13 @@
     <key>Label</key>
     <string>com.xmedia.hub.kontakte</string>
 
+    <!-- Seit 02.12.2026 ueber /bin/bash gestartet (bash hat Festplattenvollzugriff).
+         Der direkte Start ueber python3 endete mit Fehler 78 (EX_CONFIG). -->
     <key>ProgramArguments</key>
     <array>
-        <string>/usr/bin/python3</string>
-        <string>/Users/dirkwoehrle/Documents/Claude/Projects/business_hub_Dirk_STARTER/scripts/kontakte_export.py</string>
+        <string>/bin/bash</string>
+        <string>-c</string>
+        <string>/usr/bin/python3 "/Users/dirkwoehrle/Documents/Claude/Projects/business_hub_Dirk_STARTER/scripts/kontakte_export.py"</string>
     </array>
 
     <key>StartCalendarInterval</key>
@@ -23,8 +26,8 @@
     <false/>
 
     <key>StandardOutPath</key>
-    <string>/Users/dirkwoehrle/Documents/Claude/Projects/business_hub_Dirk_STARTER/logs/kontakte_export.log</string>
+    <string>/Users/dirkwoehrle/Documents/Claude/Projects/business_hub_Dirk_STARTER/logs/kontakte_export_launchd.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/dirkwoehrle/Documents/Claude/Projects/business_hub_Dirk_STARTER/logs/kontakte_export.log</string>
+    <string>/Users/dirkwoehrle/Documents/Claude/Projects/business_hub_Dirk_STARTER/logs/kontakte_export_launchd.log</string>
 </dict>
 </plist>

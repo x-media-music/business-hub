@@ -261,3 +261,7 @@
 - [ ] BW-Bank (Remesal Velasco) — Kontokorrentlinie: Uhrzeit Telefonat Fr 04.12. + Unterlagen Storm abwarten, dann an Bank 📅 2026-12-03 ⏫ #wiedervorlage
   **Bezug:** Pilot #541 · info UID 141852 · sent 5724/5725/5726
   **Notiz:** Bank braucht JA (mind. 2024) + BWA/SuSa Dez 2025; bei Storm angefordert 01.12.
+
+- [ ] Ralf · Stadtfest Möglingen — Rücklauf Angebot XM-2026-074 (Hofbräu-Regiment) 📅 2026-12-12 🔼 #wiedervorlage
+  - **Bezug:** Pilot #545 · ninox UID 582 · versandt 02.12.2026 13:31 über anfrage@
+  - **Notiz:** Reservierung bis 23.12.2026; ~12.12. nachfassen, falls kein Rücklauf.
