@@ -302,14 +302,19 @@
   **Bezug:** info~inbox:141472 (20.11.2026 10:07 UTC) · Pilot #501 · Entwurf module/entwuerfe/2026-11-20_hansch_weinfest_nenzenheim.html
   **Notiz:** 5 h inkl. Pausen, mit/ohne Technik. HBR frei 01.+02.05., VIPS frei alle 3 Tage. Sitzung Sa 21.11.
 - [x] 🆕 **Neue Anfrage TV Bezgenriet e.V. (Jan Zuckriegl)** — Hofbräu-Regiment am 14.07.2029, Angebot erstellen 📅 2026-11-23 ⏫ #booking ✅ 2026-11-24 [Angebot XM-2026-070 am 24.11. über CRM versandt (ninox~inbox:578) — Hub nachgezogen]
-- [ ] TV Bezgenriet (Jan Zuckriegl) — Rücklauf Angebot XM-2026-070 (Gültigkeit/Reservierung verlängert bis 31.01.2027) 📅 2027-01-26 🔼 #booking
+- [ ] TV Bezgenriet (Jan Zuckriegl) — Rücklauf Angebot XM-2026-070 (Telefonat 02.12., Vereinsbesprechung Ende Januar; Reservierung bis 31.01.2027) 📅 2027-02-01 🔼 #booking
     - **Bezug:** ninox~inbox:578 · CRM-Anfrage 719 · Pilot #521 (erledigt) + Wiedervorlage
     - **Notiz:** Angebot 24.11.2026 versandt; ohne Antwort ab 04.12. Nachfass prüfen.
     - **Notiz:** 27.11.2026 Rückfrage Zuckriegl (info~inbox:141710): Gültigkeit bis nach Vereinssitzung 24.01.2027 + Full-Service-Modell wie Denkendorf → Pilot-Freigabe #535. → 27.11. 10:07 auf Dirks „ja“ versendet (Gültigkeit bis 31.01.2027 zugesagt, Telefonat Full-Service angeboten).
     - **Bezug:** anfrage~inbox:608 · CRM-Anfrage 719 (NEU) · Pilot-Freigabe (Wächter 23.11.2026 17:0x UTC)
     - **Notiz:** 100 Jahre TV Bezgenriet · **Sa. 14.07.2029** · Festplatz am Sportgelände Bezgenriet (Bierzelt 25×30 m) · Spielzeit **19:00–01:00 Uhr** · ca. **450 Gäste** · Licht/Ton **nicht** vorhanden · Variante „Regiment – Liveband“. **Termin geprüft: Band 22 FREI.** Kontakt: wirtschaftsteam@tv-bezgenriet.de, 0170 9646592. Angebot über CRM → OWNER-GATE, keine Preisnennung durch den Hub.
-- [ ] SLK-Kliniken Heilbronn (Sissi Mattis) — Anfrage VIPS Partyband Mitarbeiter-Sommerfest Fr 02.07.2027 (Waldheim Gaffenberg): Eingang bestätigen, Angebot über CRM 📅 2026-12-01 🔼 #booking [Pilot #538]
+- [ ] SLK-Kliniken Heilbronn (Sissi Mattis) — Anfrage VIPS Partyband Mitarbeiter-Sommerfest Fr 02.07.2027 (Waldheim Gaffenberg): Rückmeldung zur Preisinformation abwarten (Preisinfo per CRM 03.12. raus) 📅 2026-12-14 🔼 #booking [Pilot #538 — Warten]
     - **Bezug:** info@ UID 141842, sissi.mattis@slk-kliniken.de, 01.12.2026 09:37 · Entwurf module/entwuerfe/2026-12-01_slk_vips_eingang.html (Gate 6791c8f4…)
     - **Notiz:** 17:00–01:00, 2 Sets à 45 Min (ca. 20:30 + 21:45), 1.200–1.500 Gäste, Technik gestellt, kein Podest. VIPS (band 25) laut CRM am 02.07.2027 FREI. CRM 01.12.: Veranstalter 1123, Anfrage 723 (NEU), Kalender 450 (A). Angebot XE-2026-044 (id 691, Entwurf) 3.900 € netto + 7 % = 4.173,00 € brutto (gesenkt, FATE spielte für ca. 1.800 €); Alternative Knallerbande in Vorbereitung – noch NICHT versenden (Dirk will evtl. vorher mit Sissi sprechen). Vorjahresband: FATE Music Covers.
 - [ ] DJ Silverhead (Jürgen Biniasch) — Treffen Di 08.12. ab 18 Uhr Stuttgart: genauen Treffpunkt schicken (er parkt B&B Parkhaus Jägerstr.) 📅 2026-12-07 #booking [Pilot #539]
 - [ ] Mariia Khomenko (Gesang/Frontfrau) — Bewerbung per info@ 01.12. sichten + Rückmeldung 📅 2026-12-08 #booking [Pilot #540]
+- [ ] Musikverein Upfingen (Andreas Schweizer) — Hofbräu-Regiment Hammelessen Eppenzill 24.05.2028: Eingangsbestätigung freigeben, dann Angebot 📅 2026-12-02 ⏫ #booking
+  - **Bezug:** Pilot #547 · info-UID 141917 / anfrage-UID 615 · CRM-Anfrage 725
+  - **Notiz:** Termin laut CRM frei (band 22). Bierzelt ca. 1.800 Gäste, 21:00–1:30, Licht/Ton Nein.
+- [ ] MV Grünmettstetten (Manuel Jung) — Teams-Einladung „Abstimmung MV Grünmettstetten – x-media“ Di 08.12.2026 16:30–17:30: annehmen + Kalendereintrag 📅 2026-12-03 🔼 #booking [Pilot #548]
+  - **Bezug:** info-UID 141915 (02.12. 18:23), Teams-ID 325 303 393 836 866 · angelegt Morgen-Briefing 03.12.2026
