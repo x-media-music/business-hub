@@ -5,10 +5,14 @@
     <key>Label</key>
     <string>com.xmedia.hub.ansichtcleanup</string>
 
+    <!-- Seit 04.12.2026 ueber /bin/bash gestartet (bash hat Festplattenvollzugriff),
+         wie der Kontakte-Abgleich. Der direkte Start ueber python3 endete auf dem
+         MacBook mit Fehler 78 (EX_CONFIG). -->
     <key>ProgramArguments</key>
     <array>
-        <string>/usr/bin/python3</string>
-        <string>/Users/dirkwoehrle/Documents/Claude/Projects/business_hub_Dirk_STARTER/scripts/ansicht_dokumente_cleanup.py</string>
+        <string>/bin/bash</string>
+        <string>-c</string>
+        <string>/usr/bin/python3 "/Users/dirkwoehrle/Documents/Claude/Projects/business_hub_Dirk_STARTER/scripts/ansicht_dokumente_cleanup.py"</string>
     </array>
 
     <key>StartCalendarInterval</key>
