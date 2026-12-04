@@ -14,3 +14,5 @@ type: feedback
 - Wenn letzte Anrede auf uns „Hi/Hallo Vorname" → Rück-Anrede „Hi/Hallo Vorname".
 - Wenn letzte Anrede auf uns „Sehr geehrte/r Frau/Herr X" → Rück-Anrede klassisch SIE mit Frau/Herr.
 - Wissensbasis-Eintrag updaten, wenn die Anrede sich verschiebt (z.B. „Anrede: Hamburger Sie — Kontakt schreibt uns mit Vornamen"), sonst springt der Stil bei der nächsten Mail wieder zurück.
+
+**Ausnahme Musiker/Bands (Dirk, 04.12.2026):** Antworten auf Bewerbungen von Musikern und Bands (z. B. Formular-Bewerbungen über xmedia24.com / musiker-gesucht.com) grundsätzlich in der **DU-Form** mit Vornamen — auch wenn der Bewerber nur das Formular ausgefüllt hat und kein Anredesignal gibt. Begründung Dirk: „Musiker duzen sich normalerweise." Die Default-Regel „unklar → SIE" gilt hier NICHT.

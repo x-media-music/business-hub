@@ -193,3 +193,6 @@
 - [x] Hostinger Reach-2500-Plan (wasen-warmup.de) läuft 30.11.2026 ab — verlängern oder auslaufen lassen? [Pilot #515] 📅 2026-11-30 🔼 #technik ✅ 2026-11-29 [Pilot #515 von Dirk abgehakt — Hub nachgezogen]
 - [ ] Hostinger: CDN-Aktivierung 01.12.2026 für alle Domains (inkl. buchhaltung.xmedia24.com, hofbraeu-regiment.de) — eigene A/AAAA-Records prüfen, ggf. Opt-out im hPanel [Pilot #525] 📅 2026-11-30 🔼 #technik
     - **Bezug:** info_event UID 8885 (23.11.2026 06:18), Verlängerung lt. Mail 95,88 EUR — Entscheidung Dirk, nichts bezahlt.
+- [ ] Melina Buchert (I-VENTS) — HBR-Setliste Heiner Wiesn (06.+07.11.2026) als Excel oder GEMA-Setlisten-ID schicken 📅 2026-12-11 🔼 #gema
+    - **Bezug:** info~inbox:141977 (04.12.2026 11:17) · Pilot #552
+    - **Notiz:** Nur tatsaechlich gespielte Titel. Im Hub keine Setliste vorhanden.

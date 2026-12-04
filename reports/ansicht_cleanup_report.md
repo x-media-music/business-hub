@@ -1,5 +1,5 @@
 # Ansicht-Cleanup — Report
-**Lauf:** 03.12.2026 06:24
+**Lauf:** 04.12.2026 06:22
 
 - Archiviert: 0
 - Geloescht (Archiv >30T): 0
